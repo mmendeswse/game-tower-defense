@@ -1022,7 +1022,7 @@ function updSnd(){const im=$('#snd img');if(im)im.src=pic('snd'+(S.snd|0));const
 function cellBox(c,r,col,fillA){const X=bxw(c),Y=byw(r),x=V.x;if(fillA){x.globalAlpha=fillA;x.fillStyle=col;x.fillRect(X+1,Y+1,P-2,P-2);x.globalAlpha=1}
   x.fillStyle=col;x.fillRect(X,Y,P,1);x.fillRect(X,Y+P-1,P,1);x.fillRect(X,Y,1,P);x.fillRect(X+P-1,Y,1,P);
   x.fillStyle='#fff6d0';for(const[a,b]of[[0,0],[P-2,0],[0,P-2],[P-2,P-2]])x.fillRect(X+a,Y+b,2,2)}
-function rangeView(cx,cy,R,col){disc(cx,cy,R,col,2);ring(cx,cy,R,'#fff6d0',3)}
+function rangeView(cx,cy,R,col){V.x.globalAlpha=.5;disc(cx,cy,R,col,2);V.x.globalAlpha=1;ring(cx,cy,R,'#fff6d0',3)}
 const FIRE=['#fff0b0','#ffd84a','#ffa040','#e0501a','#8a2a10'];
 function renderScene(g,v,ens){
   const prev=V;V=v;const x=v.x,isG=g===G,por=v.por,tm=g.time;
@@ -1111,6 +1111,7 @@ makeIcon();paintPics();document.querySelectorAll('.orb').forEach(o=>o.style.back
 function demo(m){S.tut=1;startLevel(3,'n');G.tut=-1;G.gold=5000;const ks=['mg','cn','cr','sn','ts','ms'],b=G.lv.block;let n=0;
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(b[r][c]!==0||n>=12)continue;let adj=0;for(const[dc,dr]of[[1,0],[-1,0],[0,1],[0,-1]]){const R=b[r+dr];if(R&&R[c+dc]===1)adj=1}if(adj&&(r+c)%2===0&&build(ks[n%6],c,r))n++}
   G.towers.forEach((t,i)=>{if(i%2===0)upgrade(t);if(i%3===0)upgrade(t)});G.gold=640;callWave();callWave();G.speed=2;$('#spd').textContent='2x';
+  if(m==='3'){const b2=G.lv.block;let best=null,bd=1e9;for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(b2[r][c])continue;const q=Math.hypot(c-5.5,r-4);if(q<bd){bd=q;best={c,r}}}if(best)setTimeout(()=>select({type:'tile',c:best.c,r:best.r,pick:'cn'}),400)}
   if(m==='2'){const t=G.towers.find(t=>t.lvl===2)||G.towers[0];if(t)setTimeout(()=>select({type:'tower',t}),400)}}
 {const m=location.search.match(/[?&]demo=(\d)/);if(m)demo(m[1])}
 let mrT=0;new ResizeObserver(()=>{clearTimeout(mrT);mrT=setTimeout(()=>{if(!$('#menu').classList.contains('hidden')){renderMenu();if(HERO.view)sizeHero()}},150)}).observe($('#menu'));
