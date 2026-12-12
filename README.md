@@ -4,7 +4,7 @@
 
 <p align="center"><b><a href="https://mmendeswse.github.io/game-tower-defense/">▶ Jogar agora</a></b></p>
 
-Fortim é um jogo de defesa de torres (tower defense) em português, feito para jogar no navegador e pensado para o iPad. O visual é em pixel art, no estilo dos videogames de 16 bits dos anos 90: mapa, torres, inimigos, explosões, botões e letras, tudo desenhado pixel a pixel. Uma coluna de soldados, motos, blindados, tanques e drones avança por uma trilha até a sua base. Você constrói torres ao lado da trilha, melhora as melhores, usa poderes especiais na hora certa e não deixa ninguém passar.
+Fortim é um jogo de defesa de torres (tower defense) em português, feito para jogar no navegador e pensado para o iPad. O visual é em pixel art, no estilo dos videogames de 16 bits dos anos 90: mapa, torres, inimigos, explosões, botões e letras, tudo desenhado pixel a pixel. Uma coluna de soldados, motos, blindados, tanques, drones, camuflados e transportes avança por uma trilha até a sua base. Você constrói torres ao lado da trilha, melhora as melhores, usa poderes especiais na hora certa e não deixa ninguém passar.
 
 ![Batalha com torres atirando nos inimigos](screenshots/batalha.png)
 
@@ -16,28 +16,34 @@ Cada fase tem de 8 a 15 ondas de inimigos. Cada inimigo que chega ao fim da tril
 
 1. Toque num espaço livre do mapa. Abre um menu redondo com as torres e o preço de cada uma. Toque numa torre para ver o que ela faz e o alcance, e toque de novo para construir.
 2. Toque no botão laranja **Iniciar**, embaixo à direita. Depois ele vira **Onda 2**, **Onda 3**... Se chamar a próxima onda antes da hora, você ganha ouro extra.
-3. Cada inimigo derrubado rende ouro. Use para construir mais torres ou para melhorar as que já existem.
-4. Toque numa torre: a seta de cima **melhora** (até o nível 3) e a moeda de baixo **vende** (devolve 70% do que foi gasto). Toque de novo para confirmar.
+3. Cada inimigo derrubado rende ouro, e cada onda vencida paga mais um tanto no fim. Use para construir mais torres ou para melhorar as que já existem.
+4. Toque numa torre para abrir o menu dela:
+   - **Seta laranja e seta azul:** são os dois caminhos de melhoria, cada um com 3 níveis. Só um dos dois pode passar do nível 1, então você escolhe a especialidade da torre.
+   - **Mira:** escolhe em quem a torre atira: o **primeiro** da fila, o **último**, o mais **forte** ou o mais **perto**.
+   - **Moeda:** vende a torre (devolve 70% do que foi gasto).
+   Toque de novo para confirmar a compra.
 5. Nos apertos, use os poderes nos botões redondos embaixo à esquerda.
 
-Vidas, ouro e onda ficam no canto de cima à esquerda. Velocidade, som, tela cheia e pausa ficam no canto de cima à direita.
+Vidas, ouro e onda ficam no canto de cima à esquerda. Velocidade, som, música, tela cheia e pausa ficam no canto de cima à direita.
 
 A primeira fase tem um tutorial guiado, passo a passo.
 
 ![Menu redondo para construir, com o alcance da torre](screenshots/construir.png)
 
+![Menu da torre com os dois caminhos de melhoria e a escolha de alvo](screenshots/melhorias.png)
+
 ![No iPad em pé](screenshots/ipad-em-pe.png)
 
 ## Torres
 
-| Torre | O que faz |
-|---|---|
-| Metralhadora | Rápida e barata, acerta também os drones |
-| Canhão | Dano em área, só em alvos de terra |
-| Criogênico | Deixa os inimigos em volta mais lentos |
-| Atirador | Longo alcance, fura blindagem (abre na fase 2) |
-| Bobina | Raio que pula de inimigo em inimigo e ignora blindagem (abre na fase 3) |
-| Foguetes | Mísseis teleguiados, dano dobrado em drones (abre na fase 4) |
+| Torre | O que faz | Caminhos de melhoria |
+|---|---|---|
+| Metralhadora | Rápida e barata, acerta também os drones | Cadência (mais tiros) ou Calibre (radar que vê camuflados e bala que atravessa vários) |
+| Canhão | Dano em área, só em alvos de terra, bom contra blindagem | Explosão (área maior e atordoa) ou Artilharia (mais rápido e mais longe) |
+| Criogênico | Deixa os inimigos em volta mais lentos | Gelo (lentidão forte e congelamento) ou Nevasca (alcance, pega drones e deixa os inimigos quebradiços) |
+| Atirador | Longo alcance, fura blindagem e vê camuflados (abre na fase 2) | Precisão (tiros enormes, extra contra chefes) ou Ritmo (atira bem mais rápido) |
+| Bobina | Raio que pula de inimigo em inimigo e ignora blindagem (abre na fase 3) | Cadeia (mais saltos sem perder força) ou Potência (mais dano e atordoa) |
+| Foguetes | Mísseis teleguiados, dano dobrado em drones (abre na fase 4) | Ogivas (explosões maiores) ou Salva (mais mísseis e radar que vê camuflados) |
 
 ## Inimigos
 
@@ -49,6 +55,8 @@ A primeira fase tem um tutorial guiado, passo a passo.
 | Tanque | Muita vida e muita blindagem, tira 2 vidas |
 | Drone | Voa por cima: só Metralhadora, Atirador, Bobina e Foguetes acertam |
 | Médico | Cura os inimigos em volta |
+| Batedor camuflado | Rápido e invisível para a maioria das torres: só o Atirador e as melhorias com radar miram nele, e o frio e as explosões também o pegam |
+| Transporte | Caminhão blindado que solta 3 soldados quando é destruído |
 | Comandante | O chefe da última onda, enorme e resistente |
 
 ## Poderes
@@ -62,14 +70,15 @@ Cada poder precisa de um tempo para recarregar, e o botão mostra a contagem.
 ## Pesquisa e modos
 
 - As estrelas ganhas nas fases compram melhorias permanentes na **Pesquisa**: mais dano, torres mais baratas, mais ouro e mais vidas no início, mais alcance e poderes mais fortes.
-- São **8 mapas**, cada um com uma trilha diferente.
+- São **8 mapas** de 16 por 10 casas, cada um com uma trilha diferente. As fases 5, 7 e 8 têm duas entradas.
 - O modo **Elite** abre em cada fase depois de vencê-la no Normal. Os inimigos têm mais vida e você começa com menos vidas.
 
 ![Menu com a batalha animada e as fases](screenshots/menu.png)
 
 ## Som e tela
 
-- Os sons são no estilo dos videogames antigos (chiptune), para tiros, explosões, construção e ondas. O botão de som, no canto de cima à direita, alterna entre alto, médio e desligado.
+- Os sons imitam os videogames de 16 bits dos anos 90, com ondas quadradas, triangulares e ruído: tiros, explosões, moedas, uma fanfarra a cada onda vencida e músicas curtas de vitória e derrota. O botão de som alterna entre alto, médio e desligado.
+- Há uma música de fundo própria, em loop, no mesmo estilo. Ela tem um botão separado (a nota musical) e toca um pouco mais baixo que os efeitos.
 - O botão de velocidade acelera o jogo para 2x ou 3x.
 - No iPad, deitado ou em pé, o mapa ocupa a tela toda.
 
