@@ -616,7 +616,7 @@ function initHero(){
   Object.assign(HERO,{fx:[],shots:[],parts:[],decals:[],floats:[],strikes:[],freezeT:0,time:0,shake:0});
 }
 function heroFrame(ts){
-  const dt=Math.min(.05,(ts-heroLast)/1000||0);heroLast=ts;const H=HERO,Pt=H.lv.paths[0];H.time+=dt;
+  const dt=Math.max(0,Math.min(.05,(ts-heroLast)/1000||0));heroLast=ts;const H=HERO,Pt=H.lv.paths[0];H.time+=dt;
   for(const e of H.enemies){e.d+=e.def.sp*.8*dt;if(e.d>Pt.len)e.d-=Pt.len+3;const p=posAt(Pt,Math.max(0,e.d));e.x=p.x;e.y=p.y;e.ang=p.ang;e.flash=Math.max(0,e.flash-dt);e.hidden=e.d<=0}
   for(const t of H.towers){t.kick=Math.max(0,t.kick-dt*7);t.cd-=dt;let best=null,bd=1e9;for(const e of H.enemies){const q=Math.hypot(e.x-t.x,e.y-t.y);if(!e.hidden&&q<T[t.k].rng[1]&&q<bd&&(!e.air||T[t.k].air)){bd=q;best=e}}
     if(best){t.ang=Math.atan2(best.y-t.y,best.x-t.x);if(t.cd<=0&&!T[t.k].pulse&&t.k!=='ts'){t.cd=1/T[t.k].rate[0]*1.4;t.kick=1;best.flash=.08;const mx=t.x+Math.cos(t.ang)*.5,my=t.y+Math.sin(t.ang)*.5;
@@ -1031,7 +1031,7 @@ function renderScene(g,v,ens){
   x.fillStyle='#1d3a16';x.fillRect(0,0,v.BW,v.BH);x.drawImage(v.bc,sx,sy);
   const gx0=v.GX,gy0=v.GY;v.GX+=sx;v.GY+=sy;
   for(const d of g.decals){x.globalAlpha=Math.min(1,d.t/4)*.6;disc(bxw(d.x),byw(d.y),d.r*P*.9,'#2a1d0e',1)}x.globalAlpha=1;
-  const ff=Math.floor(tm*3)%2;for(const f of v.flag||[])put(flagS(por,ff),f.x+sx,f.y+sy);
+  const ff=Math.abs(Math.floor(tm*3))%2;for(const f of v.flag||[])put(flagS(por,ff),f.x+sx,f.y+sy);
   const S0=isG?sel:null;
   if(isG&&g.tut===0&&Math.floor(tm*3)%2===0)cellBox(TUT_CELL.c,TUT_CELL.r,'#ff8a2a',.35);
   if(S0&&S0.type==='tile'){cellBox(S0.c,S0.r,'#ffb347',.25);if(S0.pick){const D=T[S0.pick];rangeView(bxw(S0.c+.5),byw(S0.r+.5),D.rng[0]*rngMul()*P,'#fff6d0')}}
@@ -1042,7 +1042,7 @@ function renderScene(g,v,ens){
     if(age<1&&age>.85)disc(bxw(t.x),byw(t.y),9,'#e8dcc0',2);
     if(t.lvl>=3&&Math.floor(tm*5+t.c*3)%9===0){const o=sOff(5,-9);pxl(bxw(t.x)+o.x,byw(t.y)+o.y,'#fff6c8')}}
   const frozen=g.freezeT>0;
-  const drawE=e=>{const air=e.air,dir=dirOf(e.ang),f=e.k==='dr'?Math.floor(tm*14)%2:Math.floor(tm*6+(e.wob||0))%2,s=enemyS(e.k,dir,f,por),X=bxw(e.x),Y=byw(e.y),rp=Math.round(e.def.r*P);
+  const drawE=e=>{const air=e.air,dir=dirOf(e.ang),f=Math.abs(e.k==="dr"?Math.floor(tm*14):Math.floor(tm*6+(e.wob||0)))%2,s=enemyS(e.k,dir,f,por),X=bxw(e.x),Y=byw(e.y),rp=Math.round(e.def.r*P);
     let lift=0;if(air){lift=6+Math.round(Math.sin(tm*4+(e.wob||0)))}
     shadowE(X,Y+(air&&!por?3:0),Math.max(3,rp-(air?2:0)),Math.max(2,Math.round(rp*.55)),air?.22:.3);
     const o=sOff(0,-lift),sv=e.flash>0?variant(s,'w'):(frozen||e.slowT>0)?variant(s,'f'):s;put(sv,X+o.x,Y+o.y);
@@ -1087,7 +1087,7 @@ function render(){
 }
 function loop(ts){
   if(!G)return;
-  const dt=Math.min(.05,(ts-last)/1000);last=ts;
+  const dt=Math.max(0,Math.min(.05,(ts-last)/1000));last=ts;
   if(!G.paused&&!G.over)for(let i=0;i<G.speed;i++){update(dt);if(G.over)break}
   if(!G)return;
   updateHud();refreshAfford();renderPanel();render();
