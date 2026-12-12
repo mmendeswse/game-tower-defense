@@ -26,7 +26,7 @@ No computador: Espaço pausa, Esc cancela a seleção e as teclas 1 a 6 constroe
 
 ## Como abrir
 
-Abra o `index.html` em qualquer navegador. Para jogar no iPad, ele precisa estar num endereço da internet (por exemplo, pelo GitHub Pages, ativado em Settings > Pages deste repositório).
+Abra o `index.html` em qualquer navegador. Para jogar no iPad, ele precisa estar num endereço da internet (por exemplo, pelo GitHub Pages, em Settings > Pages; num repositório privado, o GitHub Pages só funciona nos planos pagos do GitHub).
 
 ## Como pôr na Tela de Início do iPad
 
