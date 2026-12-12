@@ -1030,7 +1030,7 @@ function renderScene(g,v,ens){
   let sx=0,sy=0;if(g.shake>0){const m=Math.min(5,Math.ceil(g.shake*3));sx=Math.round((Math.random()-.5)*m);sy=Math.round((Math.random()-.5)*m)}
   x.fillStyle='#1d3a16';x.fillRect(0,0,v.BW,v.BH);x.drawImage(v.bc,sx,sy);
   const gx0=v.GX,gy0=v.GY;v.GX+=sx;v.GY+=sy;
-  for(const d of g.decals){x.globalAlpha=Math.min(1,d.t/4)*.6;disc(bxw(d.x),byw(d.y),d.r*P*.9,'#2a1d0e',1)}x.globalAlpha=1;
+  for(const d of g.decals){x.globalAlpha=Math.min(1,d.t/4)*.4;disc(bxw(d.x),byw(d.y),d.r*P*.7,'#2a1d0e',1);disc(bxw(d.x),byw(d.y),d.r*P*.4,'#2a1d0e')}x.globalAlpha=1;
   const ff=Math.abs(Math.floor(tm*3))%2;for(const f of v.flag||[])put(flagS(por,ff),f.x+sx,f.y+sy);
   const S0=isG?sel:null;
   if(isG&&g.tut===0&&Math.floor(tm*3)%2===0)cellBox(TUT_CELL.c,TUT_CELL.r,'#ff8a2a',.35);
