@@ -672,6 +672,7 @@ function renderRes(){
   $('#rlist').innerHTML=RES.map(x=>{const l=rl(x.k),c=RCOST[l];return`<div class="ri"><b>${x.n}</b><small>${x.d}</small><div class="pips">${[0,1,2].map(i=>`<span class="${i<l?'on':''}"></span>`).join('')}</div><button class="pri" data-r="${x.k}" ${l>=3||freeStars()<c?'disabled':''}>${l>=3?'Completo':'Pesquisar · '+c+' ★'}</button></div>`}).join('');
 }
 
+if(/[?&]debug\b/.test(location.search)){const sh=m=>{const d=document.createElement('pre');d.style.cssText='position:fixed;left:0;bottom:0;z-index:99999;background:#000;color:#f88;font-size:12px;max-height:40vh;overflow:auto;white-space:pre-wrap;margin:0;padding:6px';d.textContent=m;document.body.appendChild(d)};addEventListener('error',e=>sh('ERR '+e.message+' @'+e.lineno+':'+e.colno+'\n'+(e.error&&e.error.stack||'')))}
 /* ---------- sound ---------- */
 let AC=null,MASTER=null,NOISE=null;const lastSnd={};
 const volOf=()=>[1.35,.6,0][S.snd|0];
