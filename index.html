@@ -136,7 +136,7 @@ details li{margin:5px 0}
 .card p{margin:0;color:#ddd5bf}
 .card .cols{display:flex;gap:10px;flex-wrap:wrap}
 .card .cols button{flex:1}
-@media (max-width:1300px){.ab{min-width:0;padding:0 12px 0 8px}.ab span small{display:none}#waveBtn{min-width:150px}#waveBtn small{display:none}.st small{font-size:11px}}
+@media (max-width:1300px){.ab{min-width:0;padding:0 12px 0 8px}.ab span small{display:none}#waveBtn{min-width:150px}#waveBtn small{display:none}.st small{font-size:11px}.hud{gap:6px;padding:7px 8px}.st{padding:0 10px 0 7px;gap:6px}.st b{font-size:23px}.ab{gap:6px;padding:0 10px 0 7px}.ab b{font-size:14px}.ab svg{width:28px;height:28px}#waveBtn{min-width:0;padding:0 14px}.ib{width:48px;min-height:48px;height:52px}}
 @media (max-width:900px){.hud .sp{display:none}.abs{order:5;flex:1}.ab{flex:1}#waveBtn{order:6;flex:1}}
 @media (max-width:760px){.hero{grid-template-columns:1fr}.st b{font-size:20px}.st{padding:0 9px 0 7px}.st small{display:none}.ab svg{display:none}.tb{min-width:150px}}
 @media (prefers-reduced-motion:reduce){.screen,#ov{animation:none}#banner.show{animation:none;opacity:1}}
@@ -1101,7 +1101,7 @@ window.FORTIM={get G(){return G},startLevel,build,upgrade,callWave,update,render
 makeIcon();show('menu');renderMenu();if(/[?&]icon\b/.test(location.search))iconPage();
 // página de demonstração para os prints do README: ?demo=1 (batalha) ou ?demo=2 (torre selecionada)
 function demo(m){S.tut=1;startLevel(3,'n');G.tut=-1;G.gold=5000;const ks=['mg','cn','cr','sn','ts','ms'],b=G.lv.block;let n=0;
-  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(b[r][c]!==0||n>=12)continue;let adj=0;for(const[dc,dr]of[[1,0],[-1,0],[0,1],[0,-1]]){const R=b[r+dr];if(R&&R[c+dc]===1)adj=1}if(adj&&(r*7+c*3)%3===0&&build(ks[n%6],c,r))n++}
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(b[r][c]!==0||n>=12)continue;let adj=0;for(const[dc,dr]of[[1,0],[-1,0],[0,1],[0,-1]]){const R=b[r+dr];if(R&&R[c+dc]===1)adj=1}if(adj&&(r+c)%2===0&&build(ks[n%6],c,r))n++}
   G.towers.forEach((t,i)=>{if(i%2===0)upgrade(t);if(i%3===0)upgrade(t)});G.gold=640;callWave();callWave();G.speed=2;$('#spd').textContent='2x';
   if(m==='2'){const t=G.towers.find(t=>t.lvl===2)||G.towers[0];if(t)setTimeout(()=>select({type:'tower',t}),400)}}
 {const m=location.search.match(/[?&]demo=(\d)/);if(m)demo(m[1])}
