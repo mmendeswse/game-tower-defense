@@ -285,7 +285,7 @@ const T={
 };
 const TK=Object.keys(T);
 // two upgrade paths per tower, 3 tiers each; both paths can't go past tier 1 at the same time
-const TG=['PRIMEIRO','ÚLTIMO','FORTE','PERTO'],TGN=['o primeiro da fila','o último da fila','o mais forte','o mais perto'];
+const TG=['PRIMEIRO','ÚLTIMO','FORTE','PERTO'],TGN=['no primeiro da fila','no último da fila','no mais forte','no mais perto'];
 function ST(t){const D=T[t.k],s={dmg:D.dmg[0],rng:D.rng[0],rate:D.rate[0],splash:D.splash||0,slow:D.slow?D.slow[0]:0,chain:D.chain?D.chain[0]:0,pierce:D.pierce||0,det:!!D.det,air:!!D.air,brit:0,stun:0,boss:1,nodecay:0};
   for(const[p,n]of[['pa',t.a||0],['pb',t.b||0]])for(let i=0;i<n;i++){const m=D[p][1][i][3];
     for(const k in m){const v=m[k];if(k==='dmgX')s.dmg*=v;else if(k==='rate')s.rate*=v;else if(k==='slow'||k==='brit'||k==='stun'||k==='boss')s[k]=v;else if(k==='det'||k==='air'||k==='nodecay')s[k]=!!v||s[k];else s[k]+=v}}
@@ -1006,7 +1006,7 @@ function renderPanel(){
       else{const u=ups[n],c=upCost(t,pk),nt={k:t.k,a:t.a+(pk==='a'),b:t.b+(pk==='b')};
         info=`<b>${pn} ${n+1}/3 · ${u[0]}</b>${u[2]}.<br>${statTxt(t.k,ST(nt))}.`+(n+1===2?'<br>Depois disso, o outro caminho para no nível 1.':'')+(G.gold<c?`<i class="bad">Falta ${c-G.gold} de ouro</i>`:`<i>Toque de novo para comprar · ${c} de ouro</i>`)}}
     else if(sel.pick==='sell')info=`<b>Vender</b>Você recebe ${sell} de ouro de volta.<i>Toque de novo para vender</i>`;
-    else info=`<b>${D.name}</b>${statTxt(t.k,st)}.${camoTxt(t.k,st)}${pulse?'':` Mira em ${TGN[t.tg|0]}.`}<i>Setas: dois caminhos de melhoria</i>`;
+    else info=`<b>${D.name}</b>${statTxt(t.k,st)}.${camoTxt(t.k,st)}${pulse?'':` Mira ${TGN[t.tg|0]}.`}<i>Setas: dois caminhos de melhoria</i>`;
     const side=cx>cssW/2?`right:${Math.round(cssW-cx+q+46)}px`:`left:${Math.round(cx+q+46)}px`;
     infoPos=`${side};top:${Math.round(cy)}px;transform:translateY(-50%)`;
   }
