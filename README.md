@@ -1,10 +1,10 @@
-<p align="center"><img src="screenshots/icone.png" width="128" alt="Ícone do jogo: torre de pedra ao pôr do sol"></p>
+<p align="center"><img src="screenshots/icone.png" width="128" alt="Ícone do jogo em pixel art: torre de pedra ao pôr do sol"></p>
 
 <h1 align="center">Fortim: Defesa do Planalto</h1>
 
 <p align="center"><b><a href="https://mmendeswse.github.io/game-tower-defense/">▶ Jogar agora</a></b></p>
 
-Fortim é um jogo de defesa de torres (tower defense) em português, feito para jogar no navegador e pensado para o iPad. Uma coluna de soldados, motos, blindados, tanques e drones avança por uma trilha até a sua base. Você constrói torres ao lado da trilha, melhora as melhores, usa poderes especiais na hora certa e não deixa ninguém passar.
+Fortim é um jogo de defesa de torres (tower defense) em português, feito para jogar no navegador e pensado para o iPad. O visual é em pixel art, no estilo dos videogames de 16 bits dos anos 90: mapa, torres, inimigos, explosões, botões e letras, tudo desenhado pixel a pixel. Uma coluna de soldados, motos, blindados, tanques e drones avança por uma trilha até a sua base. Você constrói torres ao lado da trilha, melhora as melhores, usa poderes especiais na hora certa e não deixa ninguém passar.
 
 ![Batalha com torres atirando nos inimigos](screenshots/batalha.png)
 
@@ -14,15 +14,19 @@ Cada fase tem de 8 a 15 ondas de inimigos. Cada inimigo que chega ao fim da tril
 
 ## Como jogar
 
-1. Toque num espaço livre do mapa e escolha uma torre. Cada torre custa ouro.
-2. Toque em **Iniciar onda** quando estiver pronto. Se chamar a próxima onda antes da hora, você ganha ouro extra.
+1. Toque num espaço livre do mapa. Abre um menu redondo com as torres e o preço de cada uma. Toque numa torre para ver o que ela faz e o alcance, e toque de novo para construir.
+2. Toque no botão laranja **Iniciar**, embaixo à direita. Depois ele vira **Onda 2**, **Onda 3**... Se chamar a próxima onda antes da hora, você ganha ouro extra.
 3. Cada inimigo derrubado rende ouro. Use para construir mais torres ou para melhorar as que já existem.
-4. Toque numa torre para ver os números dela, **Melhorar** (até o nível 3) ou **Vender** (devolve 70% do que foi gasto).
-5. Nos apertos, use os poderes da barra de cima.
+4. Toque numa torre: a seta de cima **melhora** (até o nível 3) e a moeda de baixo **vende** (devolve 70% do que foi gasto). Toque de novo para confirmar.
+5. Nos apertos, use os poderes nos botões redondos embaixo à esquerda.
+
+Vidas, ouro e onda ficam no canto de cima à esquerda. Velocidade, som, tela cheia e pausa ficam no canto de cima à direita.
 
 A primeira fase tem um tutorial guiado, passo a passo.
 
-![No iPad em pé, com uma torre selecionada](screenshots/ipad-em-pe.png)
+![Menu redondo para construir, com o alcance da torre](screenshots/construir.png)
+
+![No iPad em pé](screenshots/ipad-em-pe.png)
 
 ## Torres
 
@@ -49,11 +53,11 @@ A primeira fase tem um tutorial guiado, passo a passo.
 
 ## Poderes
 
-- **Ataque aéreo:** toque no botão e depois no mapa para bombardear aquele ponto.
+- **Ataque aéreo:** toque no botão redondo e depois no mapa para bombardear aquele ponto.
 - **Congelar:** para os inimigos por alguns segundos.
 - **Suprimento:** entrega ouro na hora.
 
-Cada poder precisa de um tempo para recarregar.
+Cada poder precisa de um tempo para recarregar, e o botão mostra a contagem.
 
 ## Pesquisa e modos
 
@@ -65,7 +69,7 @@ Cada poder precisa de um tempo para recarregar.
 
 ## Som e tela
 
-- O jogo tem efeitos sonoros para tiros, explosões, construção e ondas. O botão de som na barra de cima alterna entre alto, médio e desligado.
+- Os sons são no estilo dos videogames antigos (chiptune), para tiros, explosões, construção e ondas. O botão de som, no canto de cima à direita, alterna entre alto, médio e desligado.
 - O botão de velocidade acelera o jogo para 2x ou 3x.
 - No iPad, deitado ou em pé, o mapa ocupa a tela toda.
 
@@ -81,4 +85,4 @@ No computador: Espaço pausa, Esc cancela a seleção e as teclas 1 a 6 constroe
 
 ## Como é feito
 
-Tudo fica num único arquivo, `index.html`, com os gráficos desenhados por código em tempo real e os sons gerados na hora pelo navegador. Não precisa instalar nada.
+Tudo fica num único arquivo, `index.html`, com a pixel art desenhada por código em baixa resolução e ampliada em números inteiros, para os pixels ficarem nítidos, e os sons gerados na hora pelo navegador. Não precisa instalar nada.
