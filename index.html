@@ -1055,7 +1055,7 @@ function renderScene(g,v,ens){
   for(const e of ens)if(e.air)drawE(e);
   // particles
   for(const p of g.parts){const a=p.t/p.m,X=bxw(p.x),Y=byw(p.y);
-    if(p.k==='smoke'){x.globalAlpha=a*.55;disc(X,Y,p.s*P*(1.6-a*.8),p.col+'1)',a<.45?1:0)}
+    if(p.k==='smoke'){x.globalAlpha=a*.4;disc(X,Y,p.s*P*(1.4-a*.7),p.col+'1)',a<.7?1:0)}
     else if(p.k==='debris'){x.globalAlpha=Math.min(1,a*2);x.fillStyle=p.col;x.fillRect(Math.round(X),Math.round(Y),2,2)}
     else if(p.k==='spark'){x.globalAlpha=a;pxl(X,Y,p.col||'#ffd27a')}
     else if(p.k==='flame'){x.globalAlpha=1;disc(X,Y,p.s*P*(.4+a*.6),FIRE[Math.min(4,Math.floor((1-a)*4))])}
