@@ -139,7 +139,7 @@ details li{margin:7px 0}
 .rb.can:not(.pick){background:#3c9a3a;box-shadow:0 0 0 3px var(--ol),0 0 0 6px #ffd84a,inset -4px -4px 0 #1d5a1d,inset 4px 4px 0 #9fe07c;animation:canb 1.2s steps(2) infinite}.rb.can .pr{color:#ffe36a}
 @keyframes canb{50%{box-shadow:0 0 0 3px var(--ol),0 0 0 6px #fff6c0,inset -4px -4px 0 #1d5a1d,inset 4px 4px 0 #9fe07c}}
 @keyframes blink2{50%{box-shadow:0 0 0 3px var(--ol),0 0 0 7px #ffd84a,inset -4px -4px 0 #6e3a16,inset 4px 4px 0 #eab070}}
-.rb .nm{position:absolute;left:50%;top:-22px;transform:translate(-50%,-100%);background:#2e1808;color:#f8e2b0;font:700 12px/1.2 system-ui,-apple-system,sans-serif;padding:3px 7px;border-radius:5px;white-space:nowrap;box-shadow:0 0 0 2px #7c4820;pointer-events:none;z-index:5}.rb .nm.lo{top:-6px}.rb.lock .nm{color:#c9b89a}
+.rb .nm{position:absolute;left:50%;top:-22px;transform:translate(-50%,-100%);background:#2e1808;color:#f8e2b0;font:700 12px/1.2 system-ui,-apple-system,sans-serif;padding:3px 7px;border-radius:5px;white-space:nowrap;box-shadow:0 0 0 2px #7c4820;pointer-events:none;z-index:5}.rb .nm.lo{top:calc(100% + 17px);transform:translate(-50%,0)}.rb.lock .nm{color:#c9b89a}
 #game.c5 .rb .nm,#game.rails .rb .nm{font-size:11px;padding:2px 5px}
 .rb .ok{position:absolute;right:-8px;top:-8px;width:26px;height:26px}
 .rb .vs{position:absolute;top:-18px;width:38px;height:38px;z-index:4;display:flex;align-items:center;justify-content:center;background:#f8e2b0;border-radius:50%;box-shadow:0 0 0 2px #2e1808,0 0 0 4px #c27e40,inset -2px -2px 0 #d8b47a;pointer-events:none}
@@ -354,7 +354,7 @@ const rl=k=>S.res[k]||0;
 const sum=a=>a.reduce((x,y)=>x+y,0);
 const totalStars=()=>S.stars.n.reduce((a,v,i)=>a+Math.max(v,S.stars.e[i]),0)+sum(S.stars.h);
 // three ways to play, as in most games of the kind: fewer lives and dearer towers as it gets harder
-const MODES={e:{name:'Fácil',lives:30,hp:.72,cost:.9,txt:'30 vidas, inimigos mais fracos e torres 10% mais baratas.'},n:{name:'Normal',lives:20,hp:1,cost:1,txt:'20 vidas. O jeito pensado para a primeira vez.'},h:{name:'Elite',lives:10,hp:1.5,cost:1.08,txt:'10 vidas, inimigos mais fortes e blindados, torres 8% mais caras.'}};
+const MODES={e:{name:'Fácil',lives:30,hp:.72,cost:.9,txt:'30 vidas, inimigos mais fracos e torres 10% mais baratas.'},n:{name:'Normal',lives:20,hp:1,cost:1,txt:'20 vidas. O jeito pensado para a primeira vez.'},h:{name:'Elite',lives:10,hp:1.5,cost:1,txt:'10 vidas e inimigos mais fortes e blindados.'}};
 const spentStars=()=>RES.reduce((a,x)=>{let s=0;for(let i=0;i<rl(x.k);i++)s+=RCOST[i];return a+s},0);
 const freeStars=()=>totalStars()-spentStars();
 
@@ -613,8 +613,10 @@ const castleS=por=>sp('castle'+por,()=>spr(castleG(),13,25,{up:1,por,bev:.15,olc
 /* each tower has its own base shape, material and a badge with its symbol, so they are told apart at a glance */
 const EMB={mg:["W.W.W","W.W.W","W.W.W","Y.Y.Y"],cn:["...Y.",".WWY.","WWWW.","WWWW.",".WW.."],cr:["W.W.W",".WWW.","WWWWW",".WWW.","W.W.W"],
   sn:["..W..",".W.W.","WW.WW",".W.W.","..W.."],ts:["...W.","..W..",".WWW.","..W..",".W..."],ms:["..W..",".WWW.",".WWW.","WWWWW","Y.Y.Y"]};
-function baseS(k,lvl,por){return sp('b'+k+lvl+por,()=>{const g=grid(23,23),D=T[k],O=3.5;
-  // a round cobblestone plinth under every tower, the same for all, so towers read as towers
+function baseS(k,lvl,por){return sp('b'+k+lvl+por,()=>{const g=grid(23,26),D=T[k],O=3.5;
+  // a round cobblestone plinth under every tower, the same for all, so towers read as towers; its front wall gives it height
+  for(let y=0;y<26;y++)for(let x=0;x<23;x++){const ex=x+.5-11.5,ey=y+.5-14.5,ax=Math.abs(ex),ay=Math.abs(ey);if(ax>10.6||ay>10.6||ax+ay>15.2||y<12)continue;
+    gset(g,x,y,(y%3===0||(x+(Math.floor(y/3)&1))%4===0)?'#3e382f':ex<-6?'#7d766a':ex>6?'#585145':'#6b6458')}
   for(let y=0;y<23;y++)for(let x=0;x<23;x++){const ex=x+.5-11.5,ey=y+.5-11.5,ax=Math.abs(ex),ay=Math.abs(ey);if(ax>10.6||ay>10.6||ax+ay>15.2)continue;
     const cx=Math.floor((x+(Math.floor(y/3)&1?1.5:0))/3),cy=Math.floor(y/3),h=((cx*73856093)^(cy*19349663))>>>0,mort=(y%3===2)||((x+(Math.floor(y/3)&1?1:0))%3===2);
     let c=mort?'#5e574c':['#a39c8e','#b3ac9c','#968f81','#aaa394'][h%4];if(!mort&&(ex+ey<-9))c='#c9c2b2';if(!mort&&ex+ey>10)c='#7d766a';
@@ -631,7 +633,7 @@ function baseS(k,lvl,por){return sp('b'+k+lvl+por,()=>{const g=grid(23,23),D=T[k
     gset(g,x+O,y+O,c)}
   gcirc(g,11.5,11.5,4.2,mix(D.dark,'#000000',.25));gcirc(g,11.5,11.5,3.1,D.dark);
   // level studs on the front of the plinth: bronze, silver, gold
-  const sc=['#e09a5a','#eef3f8','#ffd84a'][Math.max(0,Math.min(2,lvl-1))];for(let i=0;i<lvl;i++){const x=Math.round(11.5+(i-(lvl-1)/2)*3.2)-1;grect(g,x,20,2,2,sc);gset(g,x,20,'#ffffff')}
+  const sc=['#e09a5a','#eef3f8','#ffd84a'][Math.max(0,Math.min(2,lvl-1))];for(let i=0;i<lvl;i++){const x=Math.round(11.5+(i-(lvl-1)/2)*3.4)-1;grect(g,x,22,2,2,sc);gset(g,x,22,'#ffffff')}
   return spr(g,11.5,11.5,{up:1,por,bev:.16})})}
 function domeS(k,lvl,por){return sp('d'+k+lvl+por,()=>{const D=T[k],r=k==='cn'?4.6:k==='sn'?3.4:3.9,n=Math.ceil(r*2)+1,g=grid(n,n),c=n/2;
   gcirc(g,c,c,r,D.color);gcirc(g,c+.6,c+.6,r*.55,mix(D.color,D.dark,.35));gset(g,c-1.6,c-1.6,mix(D.color,'#ffffff',.6));
