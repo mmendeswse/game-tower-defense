@@ -1536,6 +1536,7 @@ function renderScene(g,v,ens){
   for(const s of g.strikes){const a=s.t/.9,X=bxw(s.x),Y=byw(s.y);ring(X,Y,1.6*P,'#ff4a3a',3,1);ring(X,Y,Math.max(2,1.6*P*a),'#ff8a7a');pline(X-5,Y,X+5,Y,'#ff4a3a');pline(X,Y-5,X,Y+5,'#ff4a3a')}
   if(S0&&S0.type==='target'&&g.hover)ring(bxw(g.hover.x),byw(g.hover.y),1.6*P,'#ff6a5a',3,2);
   for(const f of g.floats){const X=bxw(f.x),Y=byw(f.y),o=sOff(0,-Math.round((1-f.t)*10+7));put(textS(f.heal?'+':f.s,f.heal?'#8ff0a0':'#ffd84a',por,!!f.coin&&!f.heal),X+o.x,Y+o.y,Math.min(1,f.t*2.5))}
+  x.drawImage(vigC(v.BW,v.BH),0,0);
   if(frozen){x.globalAlpha=Math.min(.22,g.freezeT*.1);x.fillStyle='#bfeaff';x.fillRect(0,0,v.BW,v.BH);x.globalAlpha=1}
   v.GX=gx0;v.GY=gy0;V=prev;
 }
@@ -1623,7 +1624,7 @@ function buildAmb(v,lv,dist,WSD,items,R){
   // a river for the shark, birds and butterflies
   const riv=(lv.water||[]).find(w=>w.t==='river');v.shark=riv?{pts:riv.pts.map(q=>[GX+q[0]*P,GY+q[1]*P]),t:-2-R()*4,back:R()<.5}:null;
   v.birds=[];v.birdT=3+R()*5;v.jump=null;v.jumpT=2+R()*3;
-  v.bfly=[];for(let t=0;t<200&&v.bfly.length<Math.round(4*area);t++){const x=R()*BW,y=R()*BH;if(ok(x,y,18))v.bfly.push({hx:x,hy:y,x,y,ph:R()*6,c:BFLY[(R()*BFLY.length)|0]})}
+  v.bfly=[];for(let t=0;t<200&&v.bfly.length<Math.round(6*area);t++){const x=R()*BW,y=R()*BH;if(ok(x,y,18))v.bfly.push({hx:x,hy:y,x,y,ph:R()*6,c:BFLY[(R()*BFLY.length)|0]})}
 }
 // reeds on the banks and lily pads on still water, painted into the background
 function paintShore(v,lv,dist,R){const{BW,BH,GX,GY}=v,W=waterSD(lv,GX,GY);if(!W)return;const still=waterSD({water:(lv.water||[]).filter(w=>w.t!=='river')},GX,GY),x=v.bx;
@@ -1675,8 +1676,14 @@ function drawCritters(v,tm,sx,sy){if(!v.crit)return;const por=v.por,L=v.crit.fil
     shadowE(c.x+sx,c.y+sy+(por?0:0),c.k==='cow'?6:c.k==='deer'?5:c.k==='chick'?2:4,c.k==='chick'?1:2,.25);put(critS(c.k,C.f[f],C.p,C.ax,C.ay,por,c.fl),c.x+sx+o.x,c.y+sy+o.y)}
   // chimney smoke
   for(const h of v.chim||[]){for(let i=0;i<4;i++){const ph=(tm*.35+i/4+h.s)%1,o=sOff(Math.sin(ph*5+h.s*9)*2+ph*4,-ph*14);v.x.globalAlpha=(1-ph)*.55;disc(h.x+sx+o.x,h.y+sy+o.y,1+ph*2.2,'#ece8e0')}v.x.globalAlpha=1}}
+let CLOUDC=null;function cloudC(){if(CLOUDC)return CLOUDC;const[c,cx]=mk(150,70);cx.fillStyle='#10200c';
+  for(let y=0;y<70;y++)for(let xx=0;xx<150;xx++){const d=Math.hypot((xx-75)/75,(y-35)/35)+Math.sin(xx*.11)*.08+Math.cos(y*.23+xx*.05)*.07;const th=(BAYER[(y&3)*4+(xx&3)]+.5)/16;if(d<1&&(1-d)*2.2>th)cx.fillRect(xx,y,1,1)}return CLOUDC=c}
+let VIGC=null;function vigC(W,H){if(VIGC&&VIGC.width===W&&VIGC.height===H)return VIGC;const[c,cx]=mk(W,H),g=cx.createRadialGradient(W*.42,H*.38,Math.min(W,H)*.35,W*.5,H*.5,Math.max(W,H)*.75);g.addColorStop(0,'rgba(255,236,190,0.05)');g.addColorStop(.6,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(40,20,0,0.28)');cx.fillStyle=g;cx.fillRect(0,0,W,H);return VIGC=c}
 function drawSky(v,tm,sx,sy){const x=v.x,por=v.por;
-  for(const b of v.bfly||[]){const f=Math.floor(tm*10+b.ph)%2;x.fillStyle=b.c;const X=Math.round(b.x+sx),Y=Math.round(b.y+sy);if(f){x.fillRect(X-1,Y,1,1);x.fillRect(X+1,Y,1,1)}x.fillStyle='#3a2a1a';x.fillRect(X,Y,1,1)}
+  for(const b of v.bfly||[]){const f=Math.floor(tm*9+b.ph)%3,X=Math.round(b.x+sx),Y=Math.round(b.y+sy);x.fillStyle=b.c;
+    if(f===0){x.fillRect(X-2,Y-1,2,2);x.fillRect(X+1,Y-1,2,2);x.fillStyle='#ffffff';x.fillRect(X-2,Y-1,1,1);x.fillRect(X+2,Y-1,1,1)}else if(f===1){x.fillRect(X-1,Y-2,1,2);x.fillRect(X+1,Y-2,1,2)}else{x.fillRect(X-2,Y,2,1);x.fillRect(X+1,Y,2,1)}
+    x.fillStyle='#3a2a1a';x.fillRect(X,Y-1,1,2)}
+  {const c=cloudC(),W=v.BW,H=v.BH;x.globalAlpha=.11;for(let i=0;i<3;i++){const sp=6+i*2.5,span=W+c.width,px=((tm*sp+i*span/3)%span)-c.width,py=((i*.37+.1)%1)*(H-c.height*.5)-c.height*.25+Math.sin(tm*.05+i)*12;x.drawImage(c,Math.round(px+sx),Math.round(py+sy))}x.globalAlpha=1}
   for(const b of v.birds||[]){const f=Math.floor(tm*6+b.ph)%2,o=sOff(4,14);x.globalAlpha=.18;x.fillStyle='#000';x.fillRect(Math.round(b.x+sx+o.x)-1,Math.round(b.y+sy+o.y),3,1);x.globalAlpha=1;put(birdS(por,f),b.x+sx,b.y+sy)}}
 
 /* ---------- menu wiring ---------- */
