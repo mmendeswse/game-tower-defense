@@ -1339,7 +1339,7 @@ function renderPanel(){
     else{const nx=pk=>{const n=pk==='a'?t.a:t.b,[pn,ups]=D['p'+pk];return n>=3?`${pn}: completo`:!canUp(t,pk)?`${pn}: travado`:`${pn} ${n+1}/3: ${ups[n][0]} · ${upCost(t,pk)} <img class="vsi" src="${gpic(vsOf(t.k,pk,n))}" alt="${E[vsOf(t.k,pk,n)].name}">`};
       info=`<b>${D.name}</b>${statTxt(t.k,st)}.${camoTxt(t.k,st)}<span class="pa">▲ ${nx('a')}</span><span class="pb">▲ ${nx('b')}</span><i>Toque numa seta para melhorar na hora</i>`}
     const side=cx>cssW/2?`right:${Math.round(cssW-cx+q+66)}px`:`left:${Math.round(cx+q+66)}px`;
-    infoPos=`${side};top:${Math.round(cy)}px;transform:translateY(-50%)`;
+    infoPos=cssW<640?`left:${Math.round(clamp(cx,122,cssW-122))}px;${cy>cssH/2?`bottom:${Math.round(cssH-(cy-q-44))}px`:`top:${Math.round(cy+q+50)}px`}`:`${side};top:${Math.round(cy)}px;transform:translateY(-50%)`;
   }
   rad.innerHTML=h+`<div class="rinfo win" style="${infoPos}">${info}</div>`;
   rad.querySelectorAll('canvas[data-icon]').forEach(c=>iconCanvas(c,c.dataset.icon,1));refreshAfford();
