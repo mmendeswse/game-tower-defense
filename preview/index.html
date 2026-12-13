@@ -105,7 +105,7 @@ details li{margin:7px 0}
 .ab.ready .orb{animation:rdy 1.2s steps(2) 1}
 .ab.on .orb{filter:drop-shadow(0 0 0 #ffb347) drop-shadow(0 0 6px #ffb347)}
 @keyframes rdy{50%{transform:scale(1.12)}}
-#topbar{position:absolute;left:0;right:0;top:0;height:calc(var(--st) + 74px);z-index:3;background:#141a3e;box-shadow:0 3px 0 #7c4820,0 6px 0 #2e1808;pointer-events:none}
+#topbar{position:absolute;left:0;right:0;top:0;height:calc(var(--st) + 74px);z-index:3;background:#5a3418;box-shadow:0 3px 0 #7c4820,0 6px 0 #2e1808;pointer-events:none}
 .play{right:calc(14px + var(--sr));bottom:calc(14px + var(--sb));display:flex;gap:12px;align-items:stretch}
 #spd{min-height:68px;width:76px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 #spd img{width:34px;height:24px}#spd b{font:400 13px 'Press Start 2P',monospace}
@@ -646,7 +646,7 @@ function vnoise(x,y,s){const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,u
   const a=hsh(xi,yi,s),b=hsh(xi+1,yi,s),c=hsh(xi,yi+1,s),d=hsh(xi+1,yi+1,s);return a+(b-a)*u+(c-a)*w+(a-b-c+d)*u*w}
 const GRASS=['#2c6227','#367a2d','#438f33','#53a33b','#69b846'].map(rgba),DIRT=['#7e512a','#9a6a38','#b4814a','#c9985c','#ddb273'].map(rgba);
 /* TERRAIN-START */
-const GP={s:rgba('#3a5a1c'),d:rgba('#5a8e2a'),m:rgba('#6ca232'),l:rgba('#80b63c'),h:rgba('#98ca4a'),t:rgba('#bce068')};
+const GP={s:rgba('#36561c'),d:rgba('#4e862c'),m:rgba('#5f9a34'),l:rgba('#74ae3c'),h:rgba('#8cc246'),t:rgba('#b2da62')};
 const DP={o:rgba('#6a3c18'),e:rgba('#9a5c2a'),d:rgba('#c08046'),m:rgba('#d89c5a'),l:rgba('#e6b270'),h:rgba('#f6d08e'),r:rgba('#a0683a')};
 // grass tufts: t tip, l blade, s root (3x3, drawn on a loose 8x8 grid so the field has an even rhythm)
 const GTUFT=[['t.t','l.l','.s.'],['.t.','tlt','s.s'],['t..','lt.','.ls']];
@@ -681,7 +681,7 @@ function treeG(){const g=grid(21,23),C=PAL_TREE,L=[[10,6,5.2],[5,9.5,4.6],[15.5,
     const k=(dx+dy)/r,rim=d>r-1.1&&(dx+dy*1.2)>0;let c=k<-.75?C.L:k<-.2?C.G:k<.45?C.g:C.d;if(rim)c=C.D;if(cy>12&&dy>1.5&&!rim)c=k<0?C.g:C.d;
     if(c===C.G&&hsh(x,y,7)<.18)c=C.L;else if(c===C.g&&hsh(x,y,8)<.16)c=C.G;else if(c===C.d&&hsh(x,y,9)<.12)c=C.g;gset(g,x,y,c)}
   for(const[x,y]of[[6,7],[12,4],[16,8],[4,11],[9,9],[13,12]])gset(g,x,y,'#d8f08a');return g}
-const WP={o:rgba('#2e5c6a'),d:rgba('#2c8ab8'),m:rgba('#3aa4d4'),l:rgba('#6ccce8'),h:rgba('#b4ecf6'),w:rgba('#ffffff'),b:rgba('#4a7024'),s:rgba('#e0c890')};
+const WP={o:rgba('#2e5c6a'),d:rgba('#2a8aaa'),m:rgba('#38a6c6'),l:rgba('#68cade'),h:rgba('#b4ecf6'),w:rgba('#ffffff'),b:rgba('#4a7024'),s:rgba('#e0c890')};
 function waterSD(lv,GX,GY){const F=(lv.water||[]).map(w=>w.t==='river'?{t:'r',h:w.w*P/2,pts:w.pts.map(q=>[GX+q[0]*P,GY+q[1]*P])}:w.t==='pond'?{t:'p',x:GX+w.x*P,y:GY+w.y*P,rx:w.rx*P,ry:w.ry*P}:{t:'m',x:GX+w.x*P,y:GY+w.y*P,r:w.r*P,h:w.w*P/2});
   if(!F.length)return null;
   return(px,py)=>{let m=1e9;for(const f of F){let d;if(f.t==='p'){const k=Math.hypot((px-f.x)/f.rx,(py-f.y)/f.ry);d=(k-1)*Math.min(f.rx,f.ry)}else if(f.t==='m')d=Math.abs(Math.hypot(px-f.x,py-f.y)-f.r)-f.h;
@@ -745,7 +745,7 @@ const PICS={
   jet:[["......k......",".....kWk.....",".....kWk.....","....kWRWk....","..kkkWRWkkk..",".kWWWWRWWWWk.","kWWWWWRWWWWWk","kkkkkWRWkkkkk",".....kRk.....","....kWRWk....","...kWWRWWk...","...kkkokkk...","......o......"],{k:'#14161a',W:'#eef1f4',R:'#9aa3ad',o:'#ff9a3a'}],
   lock:[["..kkkkk..",".kWWWWWk.",".kWk.kWk.",".kWk.kWk.","kkkkkkkkk","kYYYYYYYk","kYYYkYYYk","kYYYkYYYk","kYYYYYYYk","kkkkkkkkk"],{k:'#14161a',W:'#f4deb8',Y:'#ffd84a'}],
   star:[["....k....","...kYk...","..kYYYk..","kkkYWYkkk","kYYYYYYYk",".kYYYYYk.","..kYYYk..",".kYYkYYk.",".kYk.kYk.","kkk...kkk"],{k:'#3a2400',Y:'#ffd84a',W:'#fff6c8'}],
-  star0:[["....k....","...kYk...","..kYYYk..","kkkYYYkkk","kYYYYYYYk",".kYYYYYk.","..kYYYk..",".kYYkYYk.",".kYk.kYk.","kkk...kkk"],{k:'#2e1808',Y:'#4a5080'}],
+  star0:[["....k....","...kYk...","..kYYYk..","kkkYYYkkk","kYYYYYYYk",".kYYYYYk.","..kYYYk..",".kYYkYYk.",".kYk.kYk.","kkk...kkk"],{k:'#2e1808',Y:'#7a5a3a'}],
   check:[["........kk",".......kGk","kk....kGk.","kGk..kGk..",".kGkkGk...","..kGGk....","...kk....."],{k:'#0c2a0c',G:'#9fe07c'}]
 };
 function picCanvas(name){
