@@ -133,6 +133,8 @@ details li{margin:7px 0}
 .rb.pick{background:#3c9a3a;box-shadow:0 0 0 3px var(--ol),0 0 0 7px #fff,inset -4px -4px 0 #1d5a1d,inset 4px 4px 0 #9fe07c}
 .rb.pick.sell{background:#d0402c;box-shadow:0 0 0 3px var(--ol),0 0 0 7px #fff,inset -4px -4px 0 #7a1a10,inset 4px 4px 0 #ff9a80}
 .rb.hl{animation:blink2 1s steps(2) infinite}
+.rb.can:not(.pick){background:#3c9a3a;box-shadow:0 0 0 3px var(--ol),0 0 0 6px #ffd84a,inset -4px -4px 0 #1d5a1d,inset 4px 4px 0 #9fe07c;animation:canb 1.2s steps(2) infinite}.rb.can .pr{color:#ffe36a}
+@keyframes canb{50%{box-shadow:0 0 0 3px var(--ol),0 0 0 6px #fff6c0,inset -4px -4px 0 #1d5a1d,inset 4px 4px 0 #9fe07c}}
 @keyframes blink2{50%{box-shadow:0 0 0 3px var(--ol),0 0 0 7px #ffd84a,inset -4px -4px 0 #26307e,inset 4px 4px 0 #8f9ef4}}
 .rb .ok{position:absolute;right:-8px;top:-8px;width:26px;height:26px}
 .rinfo{position:absolute;transform:translateX(-50%);width:max-content;max-width:300px;padding:10px 14px;pointer-events:none;font-size:15px;line-height:1.3;text-align:center}
@@ -1090,7 +1092,10 @@ function renderPanel(){
   rad.innerHTML=h+`<div class="rinfo win" style="${infoPos}">${info}</div>`;
   rad.querySelectorAll('canvas[data-icon]').forEach(c=>iconCanvas(c,c.dataset.icon,1));refreshAfford();
 }
-function refreshAfford(){if(!G)return;$('#radial').querySelectorAll('[data-cost]').forEach(b=>b.classList.toggle('poor',!b.dataset.lock&&G.gold<+b.dataset.cost))}
+function refreshAfford(){if(!G)return;$('#radial').querySelectorAll('[data-cost]').forEach(b=>{const ok=!b.dataset.lock&&G.gold>=+b.dataset.cost;b.classList.toggle('poor',!b.dataset.lock&&!ok);b.classList.toggle('can',ok&&(b.classList.contains('pa')||b.classList.contains('pb')))})}
+function canAfford(t){for(const pk of['a','b'])if(canUp(t,pk)&&G.gold>=upCost(t,pk))return true;return false}
+const UPA=['...#...','..###..','.#####.','..###..','..###..'];
+function upArrow(X,Y,tm){const b=Math.floor(tm*4)%2,oy=-24-b;for(let r=0;r<5;r++)for(let c=0;c<7;c++)if(UPA[r][c]==='#')urect(X,Y,c-4,oy+r-1,3,3,'#1a1206');for(let r=0;r<5;r++)for(let c=0;c<7;c++)if(UPA[r][c]==='#')urect(X,Y,c-3,oy+r,1,1,r<2?'#fff6a0':'#ffd84a')}
 function build(k,c,r){
   const D=T[k],cost=costOf(D.cost);
   if(G.over||G.gold<cost||G.i+1<D.unlock||G.lv.block[r][c]!==0)return false;
@@ -1218,6 +1223,7 @@ function renderScene(g,v,ens){
     if(t.a||t.b){const n=t.a+t.b,w=n*3+1;urect(bxw(t.x),byw(t.y),-Math.ceil(w/2),8,w,4,'#0a0c24');for(let i=0;i<n;i++)urect(bxw(t.x),byw(t.y),-Math.ceil(w/2)+1+i*3,9,2,2,i<t.a?'#ffb347':'#6cc8ff')}
     if(t.lvl>=3&&Math.floor(tm*5+t.c*3)%9===0){const o=sOff(5,-9);pxl(bxw(t.x)+o.x,byw(t.y)+o.y,'#fff6c8')}}
   const frozen=g.freezeT>0;
+  if(isG&&!g.over)for(const t of tw)if(canAfford(t))upArrow(bxw(t.x),byw(t.y),tm+t.x*.37);
   const drawE=e=>{const air=e.air,dir=dirOf(e.ang),f=Math.abs(e.k==="dr"?Math.floor(tm*14):Math.floor(tm*6+(e.wob||0)))%2,s=enemyS(e.k,dir,f,por),X=bxw(e.x),Y=byw(e.y),rp=Math.round(e.def.r*P);
     let lift=0;if(air){lift=6+Math.round(Math.sin(tm*4+(e.wob||0)))}
     shadowE(X,Y+(air&&!por?3:0),Math.max(3,rp-(air?2:0)),Math.max(2,Math.round(rp*.55)),air?.22:.3);
