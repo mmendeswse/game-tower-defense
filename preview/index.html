@@ -1487,8 +1487,8 @@ const CRIT={
   duck:{f:[["....GG.","....GeY",".WWWWG.","WWWWWW.",".wwww.."],["....GG.","....GeY",".WWWWG.","WWWWWW.","..www.."]],
     p:{G:'#2e8a3e',e:'#1a1612',Y:'#f0a028',W:'#c8b490',w:'#9c8664'},ax:3,ay:3,sp:3,rad:12}
 };
-const FISH=["F.FFF.","FFFFFe","F.FFF."],FIN=["...K","..Gg",".GGg","GGGg"],BIRD=[["K...K",".K.K.","..K.."],[".....","KKKKK","..K.."]],HUT=[".......CC....","....rrrCCr...","...rRrrRrrr..","..rrrrrrrrrr.",".RRRRRRRRRRRR","..WWWWWWWWW..","..WbbWWWDDW..","..WbbWWWDDW..","..WWWWWWDdW..","..sssssssss.."],CHIM=["CC","CC","Cc","Cc"];
-const fishS=(por,fl,c)=>critS('fish'+c,FISH,{F:c,e:'#1a1612'},3,1,por,fl),finS=(por,fl)=>critS('fin',FIN,{K:'#2a3038',G:'#5c6878',g:'#8e9aa8'},2,3,por,fl),birdS=(por,f)=>sp('bird'+f+por,()=>spr(gstr(BIRD[f],{K:'#22262e'}),2,1,{up:1,por,ol:false}));
+const FISH=["F.FFF.","FFFFFe","F.FFF."],FIN=["....K","...Gg","..GGg",".GGGg","GGGGg"],BIRD=[["K...K",".K.K.","..K.."],[".....","KKKKK","..K.."]],HUT=[".......CC....","....rrrCCr...","...rRrrRrrr..","..rrrrrrrrrr.",".RRRRRRRRRRRR","..WWWWWWWWW..","..WbbWWWDDW..","..WbbWWWDDW..","..WWWWWWDdW..","..sssssssss.."],CHIM=["CC","CC","Cc","Cc"];
+const fishS=(por,fl,c)=>critS('fish'+c,FISH,{F:c,e:'#1a1612'},3,1,por,fl),finS=(por,fl)=>critS('fin2',FIN,{K:'#5c6878',G:'#5c6878',g:'#9aa6b4'},2,4,por,fl),birdS=(por,f)=>sp('bird'+f+por,()=>spr(gstr(BIRD[f],{K:'#22262e'}),2,1,{up:1,por,ol:false}));
 const hutS=por=>sp('hut'+por,()=>spr(gstr(HUT,{r:'#d2a24c',R:'#9c6e2a',C:'#8a7e72',W:'#f2e6cc',b:'#6cc8ff',D:'#6b4422',d:'#ffe08a',s:'#b9a582'}),6,9,{up:1,por,olc:'#2a1a0e'}));
 const chimS=por=>sp('chim'+por,()=>spr(gstr(CHIM,{C:'#8a7e72',c:'#5e544a'}),-3,17,{up:1,por,olc:'#2a1a0e'}));
 // which animals fit each map
