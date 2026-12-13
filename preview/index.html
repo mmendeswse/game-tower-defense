@@ -1828,7 +1828,7 @@ function setRegion(i){REG=regionOf(i);const g=REG&&REG.k==='farm'?FARM_GP:GP0;fo
 
 // tall grass clumps on the farm, with a dark rim like hand-drawn bushes of grass
 const TALL=["..t...","..h...",".hlh..","hlmlh.","lmdml.","dmsmd."];
-const QS=typeof location!=='undefined'?new URLSearchParams(location.search):null,TOD=QS&&+QS.get('tod')||0,RAIN=QS&&QS.get('rain');
+const QS=typeof location!=='undefined'?new URLSearchParams(location.search):null,TOD=QS&&+QS.get('tod')||0,TODF=!!(QS&&QS.get('tod')),RAIN=QS&&QS.get('rain');
 function regionGround(bx,by,seed){
   if(!REG||REG.k!=='farm')return null;
   const n=vnoise(bx/12,by/12,seed+70)*.8+vnoise(bx/4,by/4,seed+71)*.2;
@@ -1895,7 +1895,7 @@ const GLOWC={};function glowC(r,col){const k=r+col;if(GLOWC[k])return GLOWC[k];c
 /* ---------- the day: dawn, morning, noon, golden hour, dusk, night. Only the land and its life take the light; towers and enemies stay clear ---------- */
 const DAYK=[[0,[255,196,150],.2,.15],[.1,[255,232,196],.07,0],[.22,[255,255,255],0,0],[.48,[255,255,255],0,0],[.58,[255,186,104],.2,0],[.66,[214,118,140],.32,.5],[.73,[76,96,176],.46,1],[.9,[76,96,176],.46,1],[1,[255,196,150],.2,.15]];
 const DAYLEN=240;
-function dayAt(t){const p=((t/DAYLEN)+.12+TOD)%1;let i=0;while(i<DAYK.length-2&&DAYK[i+1][0]<=p)i++;const a=DAYK[i],b=DAYK[i+1],q=(p-a[0])/Math.max(1e-6,b[0]-a[0]),s=q*q*(3-2*q);
+function dayAt(t){const p=TODF?TOD%1:((t/DAYLEN)+.12)%1;let i=0;while(i<DAYK.length-2&&DAYK[i+1][0]<=p)i++;const a=DAYK[i],b=DAYK[i+1],q=(p-a[0])/Math.max(1e-6,b[0]-a[0]),s=q*q*(3-2*q);
   return{c:[0,1,2].map(j=>a[1][j]+(b[1][j]-a[1][j])*s),a:a[2]+(b[2]-a[2])*s,dark:a[3]+(b[3]-a[3])*s,p}}
 function drawLight(v,g,tm,sx,sy){if(!REGv(v))return;const x=v.x,L=v.day=dayAt(tm),rn=v.rainA||0;
   const a=Math.min(.6,L.a+rn*.22),c=L.c.map((q,j)=>q*(1-rn*.35)+[138,150,170][j]*rn*.35);
