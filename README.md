@@ -1,10 +1,10 @@
-<p align="center"><img src="screenshots/icone.png" width="128" alt="Ícone do jogo: torre clara com bandeira dourada sobre fundo verde"></p>
+<p align="center"><img src="screenshots/icone.png" width="128" alt="Ícone do jogo em pixel art: torre de pedra com bandeira dourada num círculo de céu e grama"></p>
 
 <h1 align="center">Fortim: Defesa do Planalto</h1>
 
 <p align="center"><b><a href="https://mmendeswse.github.io/game-tower-defense/">▶ Jogar agora</a></b></p>
 
-Fortim é um jogo de defesa de torres (tower defense) em português, feito para jogar no navegador e pensado para o iPad. O visual é colorido, no estilo de desenho animado: contornos escuros e grossos, botões grandes e arredondados, rios e lagos azuis, pontes de madeira, árvores, pedras e um castelo no fim da estrada. As torres dão um pulinho quando são construídas, e os números de vidas e ouro pulsam quando mudam. Uma coluna de soldados, motos, blindados, tanques, drones, camuflados e transportes avança por uma trilha até a sua base. Você constrói torres ao lado da trilha, melhora as melhores, usa poderes especiais na hora certa e não deixa ninguém passar.
+Fortim é um jogo de defesa de torres (tower defense) em português, feito para jogar no navegador e pensado para o iPad. O visual é em pixel art, no estilo dos videogames de 16 bits dos anos 90: grama com tufos e flores, trilha de terra, rios e lagos com brilhos na água, pontes de madeira, árvores, pedras, caixotes, barris, fardos de feno, casinhas e poços em volta do mapa, e um castelo no fim da estrada. Uma coluna de soldados, motos, blindados, tanques, drones, camuflados e transportes avança por uma trilha até a sua base. Você constrói torres ao lado da trilha, melhora as melhores, usa poderes especiais na hora certa e não deixa ninguém passar.
 
 ![Batalha com torres atirando nos inimigos](screenshots/batalha.png)
 
@@ -22,7 +22,7 @@ Cada fase tem de 8 a 15 ondas de inimigos. Cada inimigo que chega ao castelo, no
    - **Mira:** escolhe em quem a torre atira: o **primeiro** da fila, o **último**, o mais **forte** ou o mais **perto**.
    - **Moeda:** vende a torre (devolve 70% do que foi gasto).
    Um toque numa seta já compra a melhoria. A caixa ao lado mostra a próxima melhoria de cada caminho e o preço. Só a venda pede um segundo toque, para confirmar.
-5. Árvores e pedras no meio do campo podem ser limpas: toque nelas e depois no machado. A árvore rende 10 de ouro, a pedra 15, e o espaço fica livre para uma torre.
+5. Árvores, pedras, caixotes, barris e fardos no meio do campo podem ser limpos: toque neles e depois no machado. A limpeza leva um tempinho, com uma barra enchendo em cima do objeto, e o jogo continua enquanto isso (flores levam 1,5 segundo, árvores 4 e pedras 6). Quando a barra enche, o objeto some, você ganha o ouro (10 pela árvore, 15 pela pedra) e o espaço fica livre para uma torre.
 6. Nos apertos, use os poderes nos botões redondos embaixo à esquerda.
 
 No alto há uma barra fixa: vidas, ouro e onda à esquerda, o aviso da onda no meio, e tela cheia e pausa à direita. O volume dos efeitos e da música fica no menu de pausa. As dicas aparecem embaixo, entre os poderes e o botão Iniciar, sem cobrir o mapa nem os botões.
@@ -111,4 +111,4 @@ No computador: Espaço pausa, Esc cancela a seleção e as teclas 1 a 6 constroe
 
 ## Como é feito
 
-Tudo fica num único arquivo, `index.html`. Os desenhos são feitos por código, em vetor, e ficam nítidos em qualquer tela, e os sons são gerados na hora pelo navegador. Não precisa instalar nada.
+Tudo fica num único arquivo, `index.html`, com a pixel art desenhada por código em baixa resolução e ampliada sem borrar, e os sons gerados na hora pelo navegador. Não precisa instalar nada.
