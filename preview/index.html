@@ -2095,12 +2095,8 @@ function crysG(v){const W=17,H=19,g=grid(W,H),C=v%2?['#3a1860','#6a2aa0','#a050e
   for(let x=3;x<14;x++){gset(g,x,H-1,STONE[2]);gset(g,x,H-2,STONE[3+(x%2)])}
   prism(5,H-2,9,1,-2);prism(12,H-2,8,1,2);prism(8.5,H-2,15,2,0);prism(10,H-2,6,1,1);return g}
 const crysS=(por,v)=>sp('crys'+v+por,()=>spr(crysG(v),8.5,18,{up:1,por,olc:'#0a0812'}));
-function gmushG(){const g=grid(14,13),cap=['#0e4a5a','#1a7a8a','#2ab8c8','#6ae8e8','#d4fff8'];
-  const one=(cx,cy,r,h)=>{for(let y=Math.floor(cy);y<cy+h;y++)for(let x=Math.floor(cx-1);x<cx+1;x++)gset(g,x,y,x<cx-.2?'#c8f0e8':'#86b8b0');
-    for(let y=0;y<13;y++)for(let x=0;x<14;x++){const dx=(x+.5-cx)/r,dy=(y+.5-cy)/r;if(dy>.35||dx*dx+dy*dy>1)continue;
-      if(dy>.05)gset(g,x,y,'#0a3a48');else ramp(g,x,y,cap,(-dx*.6-dy*.9+.35)*4.2)}
-    gset(g,Math.floor(cx-r*.35),Math.floor(cy-r*.55),'#ffffff');if(r>2)gset(g,Math.floor(cx+r*.35),Math.floor(cy-r*.3),'#d4fff8')};
-  one(4.5,6,3.6,6);one(10,8.5,2.6,4);one(12.3,10.4,1.6,2.4);return g}
+const GMUSH=["...111111.....",".11253332211..","1235544433321.","1234554444321.","1233444443321.",".1gggggggggg1.","....sSSs......","....sSSs...11.","....sSSs..1531","....sSSs.12441","...ssSSSs1gggg","...ssSSSs..sS.","..ssSSSSSs.sS."];
+function gmushG(){return gstr(GMUSH,{1:'#0e4a5a',2:'#1a7a8a',3:'#2ab8c8',4:'#6ae8e8',5:'#d4fff8',g:'#0a3a48',s:'#c8f0e8',S:'#86b8b0'})}
 const gmushS=por=>sp('gmush'+por,()=>spr(gmushG(),6,12,{up:1,por,olc:'#06141a'}));
 function cartG(){const g=grid(18,15),W=['#3a2414','#5a3a20','#7a5230','#9a6c40'];
   for(let x=0;x<18;x++){gset(g,x,14,'#5a5a66');gset(g,x,13,x%4===1?'#4a3020':'#8a8a96')}
