@@ -636,6 +636,7 @@ function picCanvas(name){
   if(name==='ff'){g=grid(16,11);for(let i=0;i<2;i++)for(let y=0;y<11;y++){const w=y<6?y+1:11-y;grect(g,i*8,y,Math.min(7,w*1.2|0||1),1,'#ffffff')}return gcan(gfin(g,{olc:'#3a1400'}))}
   if(name==='rot'){g=grid(15,13);grect(g,0,5,15,8,'#0a0c24');grect(g,1,6,13,6,'#dfe5ff');grect(g,2,7,10,4,'#4aa8e8');grect(g,3,8,3,1,'#9fe07c');gset(g,13,8,'#7484d6');gset(g,13,9,'#7484d6');
     for(let i=0;i<6;i++)gset(g,4+i,1,'#ffd84a');gset(g,9,0,'#ffd84a');gset(g,10,1,'#ffd84a');gset(g,9,2,'#ffd84a');gset(g,3,2,'#ffd84a');gset(g,3,3,'#ffd84a');return gcan(gfin(g,{olc:'#0a0c24'}))}
+  if(name==='axe'){g=grid(13,13);for(let i=0;i<9;i++){gset(g,2+i>12?12:1+i,11-i,'#9a6a38');gset(g,2+i>12?12:2+i,11-i,'#6b4422')}grect(g,6,1,6,4,'#c9d0dc');grect(g,6,1,6,1,'#ffffff');grect(g,11,1,1,5,'#8a94a8');grect(g,6,4,6,1,'#8a94a8');return gcan(gfin(g,{olc:'#0a0c24'}))}
   if(name==='up'){g=grid(11,12);for(let y=0;y<6;y++)grect(g,5-y,y,1+2*y,1,'#9fe07c');grect(g,3,6,5,6,'#5cbf4a');return gcan(gfin(g,{bev:.3,olc:'#0c2a0c'}))}
   if(name==='orb'){g=grid(24,24);gcirc(g,12,12,12,'#0a0c24');gcirc(g,12,12,11,'#dfe5ff');gcirc(g,12,12,10,'#7484d6');
     for(let y=0;y<24;y++)for(let x=0;x<24;x++){const dx=x+.5-12,dy=y+.5-12;if(dx*dx+dy*dy>81)continue;const t=y/24+(BAYER[(y&3)*4+(x&3)]/16-.5)*.18;gset(g,x,y,t<.45?'#4a5cc0':t<.7?'#33429a':'#222c74')}
@@ -1059,7 +1060,12 @@ function renderPanel(){
   const cc=sel.t?sel.t.c:sel.c,r0=sel.t?sel.t.r:sel.r,p=toScreen(cc+.5,r0+.5);
   let h='',info='',infoPos='';
   const btn=(x,y,cls,attr,inner)=>`<button class="rb ${cls}" ${attr} style="left:${Math.round(x)}px;top:${Math.round(y)}px">${inner}</button>`;
-  if(sel.type==='tile'){
+  if(sel.type==='deco'){const d=sel.d,v=decoVal(d),cx=clamp(p.x,60,cssW-60),cy=clamp(p.y-Math.max(56,tile*1.1),60,cssH-60);
+    h+=btn(cx,cy,'clr','data-x="clear" aria-label="Limpar"',`<img src="${pic('axe')}" alt=""><span class="pr">+${v}</span>`);
+    info=`<b>${d.k==='rock'?'Pedra':'Árvore'}</b>Toque no machado para limpar e ganhar ${v} de ouro. O espaço fica livre para uma torre.`;
+    const iy=cy>cssH/2?`bottom:${Math.round(cssH-(cy-46))}px`:`top:${Math.round(cy+50)}px`;
+    infoPos=`left:${Math.round(clamp(cx,160,cssW-160))}px;${iy}`;
+  }else if(sel.type==='tile'){
     const R=Math.max(82,tile*1.1),cx=clamp(p.x,R+44,cssW-R-44),cy=clamp(p.y,R+44,cssH-R-56);
     TK.forEach((k,i)=>{const D=T[k],a=-Math.PI/2+i*TAU/TK.length,lock=G.i+1<D.unlock,c=costOf(D.cost),pk=sel.pick===k;
       h+=btn(cx+Math.cos(a)*R,cy+Math.sin(a)*R,(lock?'lock ':'')+(pk?'pick ':'')+(G.tut===1&&k==='mg'&&!pk?'hl':''),`data-b="${k}" data-cost="${c}" ${lock?'data-lock="1"':''} aria-label="${D.name}"`,
@@ -1109,6 +1115,9 @@ function upgrade(t,pk){
   G.gold-=c;t.spent+=c;if(pk==='a')t.a++;else t.b++;t.lvl=vlvl(t);t.st=ST(t);t.born=G.time;sfx('up');G.fx.push({k:'up',x:t.x,y:t.y,t:.6,m:.6});puff(t.x,t.y,10,{k:'spark',sp:2,t:.45,s:.06,col:'#f6c64f'});
   if(sel&&sel.t===t)sel.pick=null;panelKey='';renderPanel();return true;
 }
+const decoVal=d=>d.k==='rock'?15:10;
+function clearDeco(d){if(!G.lv.deco.includes(d))return;const v=decoVal(d),x=d.c+.5,y=d.r+.5;G.lv.deco=G.lv.deco.filter(q=>q!==d);G.lv.block[d.r][d.c]=0;G.gold+=v;
+  puff(x,y,12,{k:'smoke',sp:1.2,t:.7,s:.16,col:d.k==='rock'?'rgba(170,165,150,':'rgba(90,160,60,'});G.floats.push({x,y,t:1,s:'+'+v,coin:1});sfx('sell');paintMap(GV,G.lv,true);select(null)}
 function sellTower(t){const v=Math.round(t.spent*.7);G.gold+=v;G.towers=G.towers.filter(x=>x!==t);G.lv.block[t.r][t.c]=0;puff(t.x,t.y,10,{k:'smoke',sp:1,t:.6,s:.16,col:'rgba(160,150,130,'});G.floats.push({x:t.x,y:t.y,t:1,s:'+'+v,coin:1});sfx('sell');select(null)}
 $('#radial').addEventListener('pointerdown',ev=>{
   const b=ev.target.closest('.rb');if(!b||!G||!sel||G.over||G.paused)return;ev.preventDefault();ev.stopPropagation();audioInit();
@@ -1116,6 +1125,7 @@ $('#radial').addEventListener('pointerdown',ev=>{
     if(!build(k,sel.c,sel.r)){sel.pick=k;sfx('hit');panelKey='';renderPanel()}}
   else if((b.dataset.x==='a'||b.dataset.x==='b')&&sel.t){const pk=b.dataset.x;if(!upgrade(sel.t,pk)){sel.pick=pk;sfx('hit');panelKey='';renderPanel()}}
   else if(b.dataset.x==='tg'&&sel.t){sel.t.tg=((sel.t.tg|0)+1)%4;sel.pick=null;sfx('click');panelKey='';renderPanel()}
+  else if(b.dataset.x==='clear'&&sel.type==='deco')clearDeco(sel.d);
   else if(b.dataset.x==='sell'&&sel.t){if(sel.pick==='sell')sellTower(sel.t);else{sel.pick='sell';sfx('click');panelKey='';renderPanel()}}
 });
 
@@ -1127,6 +1137,7 @@ cv.addEventListener('pointerdown',ev=>{
   const c=Math.floor(p.x),r=Math.floor(p.y);if(c<0||r<0||c>=COLS||r>=ROWS){select(null);return}
   const t=G.towers.find(t=>t.c===c&&t.r===r);
   if(t){select(sel&&sel.t===t?null:{type:'tower',t,pick:null});return}
+  const dk=G.lv.deco.find(d=>d.c===c&&d.r===r);if(dk){select(sel&&sel.d===dk?null:{type:'deco',d:dk,c,r,pick:null});sfx('click');return}
   if(G.lv.block[r][c]===0){tutStep(1);select(sel&&sel.type==='tile'&&sel.c===c&&sel.r===r?null:{type:'tile',c,r,pick:null});return}
   if(!sel)G.fx.push({k:'no',x:c+.5,y:r+.5,t:.45,m:.45});
   select(null);
@@ -1214,6 +1225,7 @@ function renderScene(g,v,ens){
   const S0=isG?sel:null;
   if(isG&&g.tut===0&&Math.floor(tm*3)%2===0)cellBox(TUT_CELL.c,TUT_CELL.r,'#ff8a2a',.35);
   if(isG&&(S0&&S0.type==='tile'||g.tut===0)){x.fillStyle='rgba(255,246,208,.45)';for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)if(g.lv.block[r][c]===0&&!(S0&&S0.c===c&&S0.r===r)){const X=bxw(c),Y=byw(r);for(const[ox,oy,dx,dy]of[[1,1,1,1],[P-2,1,-1,1],[1,P-2,1,-1],[P-2,P-2,-1,-1]]){x.fillRect(X+ox,Y+oy,1,1);x.fillRect(X+ox+dx,Y+oy,1,1);x.fillRect(X+ox,Y+oy+dy,1,1)}}}
+  if(S0&&S0.type==='deco')cellBox(S0.c,S0.r,'#ffd84a',.2);
   if(S0&&S0.type==='tile'){cellBox(S0.c,S0.r,'#ffb347',.25);if(S0.pick){rangeView(bxw(S0.c+.5),byw(S0.r+.5),ST({k:S0.pick,a:0,b:0}).rng*P,'#fff6d0')}}
   if(S0&&S0.type==='tower'){const t=S0.t,st=t.st||(t.st=ST(t));rangeView(bxw(t.x),byw(t.y),st.rng*P,'#fff6d0');if((S0.pick==='a'||S0.pick==='b')&&canUp(t,S0.pick)){const r2=ST({k:t.k,a:t.a+(S0.pick==='a'),b:t.b+(S0.pick==='b')}).rng;if(r2>st.rng+.01)ring(bxw(t.x),byw(t.y),r2*P,'#9fe07c',0,1)}}
   // towers, back to front on screen
@@ -1300,6 +1312,7 @@ function demo(m){S.tut=1;startLevel(3,'n');G.tut=-1;G.gold=5000;const ks=['mg','
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(b[r][c]!==0||n>=12)continue;let adj=0;for(const[dc,dr]of[[1,0],[-1,0],[0,1],[0,-1]]){const R=b[r+dr];if(R&&R[c+dc]===1)adj=1}if(adj&&(r+c)%2===0&&build(ks[n%6],c,r))n++}
   G.towers.forEach((t,i)=>{if(i%2===0)upgrade(t);if(i%3===0)upgrade(t)});G.fx=[];G.gold=640;G.waveNo=5;callWave();callWave();G.speed=2;setSpd();
   if(m==='3'){const b2=G.lv.block;let best=null,bd=1e9;for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(b2[r][c])continue;const q=Math.hypot(c-7.5,r-4.5);if(q<bd){bd=q;best={c,r}}}if(best)setTimeout(()=>select({type:'tile',c:best.c,r:best.r,pick:null}),400)}
+  if(m==='4'){const ds=G.lv.deco.slice().sort((a,b)=>Math.hypot(a.c-7.5,a.r-4.5)-Math.hypot(b.c-7.5,b.r-4.5)),d=ds[0];if(d)setTimeout(()=>select({type:'deco',d,c:d.c,r:d.r,pick:null}),400)}
   if(m==='2'){const t=G.towers.find(t=>t.lvl===2)||G.towers[0];if(t)setTimeout(()=>select({type:'tower',t}),400)}}
 {const q=location.search.match(/[?&]phone=(\d+)x(\d+)/);if(q){const a=$('#app');a.style.inset='auto';a.style.left=a.style.top='0';a.style.width=q[1]+'px';a.style.height=q[2]+'px';a.style.outline='2px solid #f0f'}}
 {const m=location.search.match(/[?&]demo=(\d)/);if(m)demo(m[1])}
