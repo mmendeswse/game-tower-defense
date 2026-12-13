@@ -444,7 +444,7 @@ function buildLevel(i,fresh){
   const bridges=(L.bridges||[]).map(b=>({c:b[0],r:b[1],o:b[2]}));
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(!wet(c+.5,r+.5))continue;if(!block[r][c])block[r][c]=4;else if(block[r][c]===1){const h=(c>0&&block[r][c-1]===1)||(c<COLS-1&&block[r][c+1]===1);bridges.push({c,r,o:h?'h':'v',w:1})}}
   const R=rng(1234+i*71),deco=[];let tries=0;
-  while(deco.length<46&&tries<900){tries++;const c=Math.floor(R()*COLS),r=Math.floor(R()*ROWS);if(block[r][c]||(i===0&&c===7&&r===6))continue;if(Math.abs(c-LP[0][LP[0].length-1][0])<=1&&Math.abs(r-LP[0][LP[0].length-1][1])<=1){R();R();continue}block[r][c]=2;const q=R();deco.push({c,r,k:q<.25?'rock':q<.5?'tree':q<.56?'hut':q<.64?'log':q<.71?'stump':q<.77?'crate':q<.82?'barrel':q<.87?'hay':q<.94?'flor':'mush',s:R()})}
+  while(deco.length<46&&tries<900){tries++;const c=Math.floor(R()*COLS),r=Math.floor(R()*ROWS);if(block[r][c]||(i===0&&c===7&&r===6))continue;if(Math.abs(c-LP[0][LP[0].length-1][0])<=1&&Math.abs(r-LP[0][LP[0].length-1][1])<=1){R();R();continue}block[r][c]=2;const q=R();deco.push({c,r,k:q<.25?'rock':q<.5?'tree':q<.585?'hut':q<.64?'log':q<.71?'stump':q<.77?'crate':q<.82?'barrel':q<.87?'hay':q<.94?'flor':'mush',s:R()})}
   const e0=LP[0][LP[0].length-1],lv={i,name:L.name,paths,block,deco,water,bridges,base:{c:e0[0],r:e0[1]}};
   if(!fresh)LVCACHE[i]=lv;
   return lv;
@@ -1504,7 +1504,7 @@ function buildAmb(v,lv,dist,WSD,items,R){
   v.amb={ok,dist,WSD,obs};
   if(v.ambKey===key&&v.crit)return; // a repaint after clearing keeps the animals where they are
   v.ambKey=key;const crit=v.crit=[],fau=FAUNA[lv.i%FAUNA.length],area=BW*BH/(COLS*ROWS*P*P);
-  const groups=Math.max(4,Math.round(5*area));
+  const groups=Math.max(6,Math.round(8*area));
   for(let g=0;g<groups;g++){let cx=0,cy=0,t=0;do{cx=R()*BW;cy=R()*BH;t++}while(!ok(cx,cy,22)&&t<60);if(t>=60)continue;
     const k=fau[g%fau.length],n=k==='chick'?3+(R()*3|0):k==='deer'?1+(R()*2|0):k==='cow'?1+(R()*2|0):2+(R()*2|0);
     for(let j=0;j<n;j++){let x=cx,y=cy,u=0;while(u<20){const a=R()*6.28,d=R()*CRIT[k].rad;x=cx+Math.cos(a)*d;y=cy+Math.sin(a)*d;if(ok(x,y))break;u++}if(u>=20)continue;
@@ -1512,13 +1512,13 @@ function buildAmb(v,lv,dist,WSD,items,R){
   // ducks and fish shadows live in the water
   if(WSD){let nd=0,nf=0;for(let t=0;t<500&&(nd<3||nf<4);t++){const x=R()*BW,y=R()*BH;if(WSD(x,y)>-5||dist(x,y)<14)continue;if(nd<3&&R()<.5){crit.push({k:'duck',hx:x,hy:y,x,y,tx:x,ty:y,w:R()*3,fl:R()<.5,ph:R()*6,wet:1});nd++}else if(nf<4){crit.push({k:'fsh',x,y,tx:x,ty:y,w:0,fl:R()<.5,ph:R()*6,wet:1});nf++}}}
   // a river for the shark, birds and butterflies
-  const riv=(lv.water||[]).find(w=>w.t==='river');v.shark=riv?{pts:riv.pts.map(q=>[GX+q[0]*P,GY+q[1]*P]),t:-6-R()*8,back:R()<.5}:null;
+  const riv=(lv.water||[]).find(w=>w.t==='river');v.shark=riv?{pts:riv.pts.map(q=>[GX+q[0]*P,GY+q[1]*P]),t:-2-R()*4,back:R()<.5}:null;
   v.birds=[];v.birdT=3+R()*5;v.jump=null;v.jumpT=2+R()*3;
   v.bfly=[];for(let t=0;t<200&&v.bfly.length<Math.round(4*area);t++){const x=R()*BW,y=R()*BH;if(ok(x,y,18))v.bfly.push({hx:x,hy:y,x,y,ph:R()*6,c:BFLY[(R()*BFLY.length)|0]})}
 }
 // reeds on the banks and lily pads on still water, painted into the background
 function paintShore(v,lv,dist,R){const{BW,BH,GX,GY}=v,W=waterSD(lv,GX,GY);if(!W)return;const still=waterSD({water:(lv.water||[]).filter(w=>w.t!=='river')},GX,GY),x=v.bx;
-  const n=Math.round(BW*BH/700);for(let k=0;k<n*3;k++){const px=Math.round(R()*BW),py=Math.round(R()*BH),s=W(px,py);if(dist(px,py)<14)continue;
+  const n=Math.round(BW*BH/700);for(let k=0;k<n*14;k++){const px=Math.round(R()*BW),py=Math.round(R()*BH),s=W(px,py);if(dist(px,py)<14)continue;
     if(s>-2.5&&s<1.2){const h=3+(R()*3|0),o=sOff(0,-1);for(let i=0;i<3;i++){const sx=px+(i-1)*2,hh=h-(i===1?0:1+(R()*2|0));for(let j=0;j<hh;j++){const q=sOff(i-1+(i-1),-j);x.fillStyle=j===hh-1&&i!==2?'#6b4422':i===1?'#4d9638':'#326e2a';x.fillRect(px+q.x,py+q.y,1,1)}}}
     else if(still&&still(px,py)<-4&&R()<.35){x.fillStyle='#2e7a2a';x.fillRect(px-2,py-1,5,3);x.fillRect(px-1,py-2,3,5);x.fillStyle='#4d9e3a';x.fillRect(px-1,py-1,3,2);x.fillStyle='#1f4a1c';x.fillRect(px,py,1,1);if(R()<.3){x.fillStyle='#ffb0d0';x.fillRect(px+1,py-2,2,2)}}}}
 
@@ -1538,7 +1538,7 @@ function tickAmb(g,v,dt){if(!v.crit)return;const A=v.amb,tm=g.time;
   // a fish jumps
   v.jumpT-=dt;if(v.jumpT<=0&&A.WSD){v.jumpT=2.5+Math.random()*4;for(let t=0;t<30;t++){const x=Math.random()*v.BW,y=Math.random()*v.BH;if(A.WSD(x,y)<-5&&A.dist(x,y)>14){v.jump={x,y,t:0,fl:Math.random()<.5,c:Math.random()<.5?'#ff9a3a':'#c8d4dc'};break}}}
   if(v.jump){v.jump.t+=dt;if(v.jump.t>1.3)v.jump=null}
-  if(v.shark){const s=v.shark;s.t+=dt*8;const L=s.len||(s.len=s.pts.reduce((a,p,i)=>i?a+Math.hypot(p[0]-s.pts[i-1][0],p[1]-s.pts[i-1][1]):0,0));if(s.t>L+20){s.t=-30-Math.random()*60;s.back=!s.back}}
+  if(v.shark){const s=v.shark;s.t+=dt*8;const L=s.len||(s.len=s.pts.reduce((a,p,i)=>i?a+Math.hypot(p[0]-s.pts[i-1][0],p[1]-s.pts[i-1][1]):0,0));if(s.t>L+20){s.t=-10-Math.random()*20;s.back=!s.back}}
   for(const b of v.bfly){b.ph+=dt;b.x=b.hx+Math.sin(b.ph*.7)*10+Math.sin(b.ph*2.3)*3;b.y=b.hy+Math.cos(b.ph*.5)*7+Math.sin(b.ph*3.1)*2}
 }
 function sharkAt(s){if(s.t<0)return null;let d=s.t;const p=s.back?s.pts.slice().reverse():s.pts;for(let i=1;i<p.length;i++){const l=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(d<=l){const f=l?d/l:0;return{x:p[i-1][0]+(p[i][0]-p[i-1][0])*f,y:p[i-1][1]+(p[i][1]-p[i-1][1])*f,dx:p[i][0]-p[i-1][0],dy:p[i][1]-p[i-1][1]}}d-=l}return null}
