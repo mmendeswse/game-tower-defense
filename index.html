@@ -12,11 +12,11 @@
 <meta name="application-name" content="Game">
 <meta name="theme-color" content="#151a14">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="manifest.webmanifest?v=3">
-<link rel="apple-touch-icon" href="icon-180.png?v=3">
-<link id="fav" rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v=3">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
-<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=3">
+<link rel="manifest" href="manifest.webmanifest?v=4">
+<link rel="apple-touch-icon" href="icon-180.png?v=4">
+<link id="fav" rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -297,7 +297,7 @@ html.rot #app{inset:auto;left:0;top:0;width:var(--rw);height:var(--rh);transform
 </div>
 <script>
 {
-const COLS=16,ROWS=10,NL=8,KEY='fortim-v1',TAU=Math.PI*2;
+const COLS=24,ROWS=15,BOARDV=2,NL=8,KEY='fortim-v1',TAU=Math.PI*2;
 const $=s=>document.querySelector(s);
 const DEMO=/[?&]demo=/.test(location.search);
 
@@ -318,12 +318,12 @@ function loadSave(){
 }
 function cleanName(n){return String(n||'').replace(/[<>&"'`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,16)}
 const TKEYS=['mg','cn','cr','sn','ts','ms'];
-function cleanRun(r){if(!r||typeof r!=='object')return null;const i=r.i|0;if(i<0||i>=NL)return null;const n=v=>Math.max(0,Math.min(99999,Math.round(+v||0)));
+function cleanRun(r){if(!r||typeof r!=='object'||r.bv!==BOARDV)return null;const i=r.i|0;if(i<0||i>=NL)return null;const n=v=>Math.max(0,Math.min(99999,Math.round(+v||0)));
   const o={i,mode:r.mode==='h'?'h':'n',waveNo:Math.max(0,Math.min(40,r.waveNo|0)),gold:n(r.gold),lives:Math.max(1,Math.min(99,r.lives|0)),maxLives:Math.max(1,Math.min(99,r.maxLives|0)),kills:n(r.kills),time:n(r.time),at:n(r.at/1000)*1000,
-    cd:{air:n(r.cd&&r.cd.air),frz:n(r.cd&&r.cd.frz),sup:n(r.cd&&r.cd.sup)},seenCamo:r.seenCamo?1:0,towers:[],deco:null};
+    cd:{air:n(r.cd&&r.cd.air),frz:n(r.cd&&r.cd.frz),sup:n(r.cd&&r.cd.sup)},seenCamo:r.seenCamo?1:0,towers:[],deco:null,bv:BOARDV};
   if(Array.isArray(r.towers))for(const t of r.towers.slice(0,160)){if(!t||!TKEYS.includes(t.k))continue;const c=t.c|0,rr=t.r|0;if(c<0||c>=COLS||rr<0||rr>=ROWS)continue;
     o.towers.push({k:t.k,c,r:rr,a:Math.max(0,Math.min(3,t.a|0)),b:Math.max(0,Math.min(3,t.b|0)),tg:Math.max(0,Math.min(3,t.tg|0)),spent:n(t.spent)})}
-  if(Array.isArray(r.deco))o.deco=r.deco.filter(q=>Array.isArray(q)&&q.length===2).slice(0,60).map(q=>[q[0]|0,q[1]|0]);
+  if(Array.isArray(r.deco))o.deco=r.deco.filter(q=>Array.isArray(q)&&q.length===2).slice(0,90).map(q=>[q[0]|0,q[1]|0]);
   return o}
 let S=loadSave();
 function persist(){if(DEMO)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -346,14 +346,14 @@ const freeStars=()=>totalStars()-spentStars();
 
 /* ---------- data ---------- */
 const LEVELS=[
-  {name:'Vale Seco',paths:[[[-1,1],[4,1],[4,6],[8,6],[8,3],[12,3],[12,8],[16,8]]]},
-  {name:'Desfiladeiro',paths:[[[-1,8],[3,8],[3,1],[7,1],[7,8],[11,8],[11,4],[16,4]]]},
-  {name:'Passo do Norte',paths:[[[2,-1],[2,5],[6,5],[6,2],[10,2],[10,7],[14,7],[14,-1]]]},
-  {name:'Serpentina',paths:[[[-1,0],[14,0],[14,3],[1,3],[1,6],[14,6],[14,10]]]},
-  {name:'Encruzilhada',paths:[[[-1,1],[8,1],[8,5],[12,5],[12,2],[16,2]],[[-1,8],[8,8],[8,5],[12,5],[12,2],[16,2]]]},
-  {name:'Escarpa',paths:[[[15,-1],[15,2],[1,2],[1,5],[13,5],[13,8],[3,8],[3,10]]]},
-  {name:'Dois Rios',paths:[[[-1,3],[4,3],[4,7],[11,7],[11,2],[16,2]],[[8,-1],[8,7],[11,7],[11,2],[16,2]]]},
-  {name:'Cidadela',paths:[[[-1,1],[3,1],[3,8],[7,8],[7,1],[11,1],[11,8],[14,8],[14,-1]],[[-1,8],[3,8],[7,8],[7,1],[11,1],[11,8],[14,8],[14,-1]]]}
+  {name:'Vale Seco',paths:[[[-1,4],[5,4],[5,10],[11,10],[11,4],[17,4],[17,10],[20,10]]]},
+  {name:'Desfiladeiro',paths:[[[-1,11],[4,11],[4,3],[9,3],[9,11],[14,11],[14,3],[19,3],[19,8]]]},
+  {name:'Passo do Norte',paths:[[[3,-1],[3,7],[9,7],[9,3],[15,3],[15,11],[20,11],[20,6]]]},
+  {name:'Serpentina',paths:[[[-1,3],[20,3],[20,6],[3,6],[3,9],[20,9],[20,11],[10,11]]]},
+  {name:'Encruzilhada',paths:[[[-1,3],[9,3],[9,7],[15,7],[15,4],[20,4],[20,10],[17,10]],[[-1,11],[9,11],[9,7],[15,7],[15,4],[20,4],[20,10],[17,10]]]},
+  {name:'Laço da Escarpa',paths:[[[-1,6],[14,6],[14,11],[8,11],[8,3],[19,3],[19,9]]]},
+  {name:'Dois Rios',paths:[[[-1,4],[6,4],[6,10],[13,10],[13,5],[19,5],[19,10]],[[13,-1],[13,5],[19,5],[19,10]]]},
+  {name:'Cidadela',paths:[[[-1,3],[4,3],[4,11],[9,11],[9,3],[14,3],[14,11],[18,11],[18,3],[21,3],[21,8]],[[-1,11],[4,11],[9,11],[9,3],[14,3],[14,11],[18,11],[18,3],[21,3],[21,8]]]}
 ];
 const T={
   mg:{name:'Metralhadora',color:'#e9c46a',dark:'#7a5f1c',cost:50,up:[60,110],rng:[2.3,2.5,2.8],dmg:[6,10,15],rate:[4,4.6,5.2],air:true,unlock:1,desc:'Rápida e barata, acerta drones',
@@ -425,7 +425,7 @@ function buildLevel(i,fresh){
   if(!fresh&&LVCACHE[i])return LVCACHE[i];
   const L=LEVELS[i];
   // the road ends at the base, on the last tile inside the board
-  const LP=L.paths.map(pts=>{const q=pts.map(p=>p.slice()),y=q[q.length-1],z=q[q.length-2];y[0]-=Math.sign(y[0]-z[0]);y[1]-=Math.sign(y[1]-z[1]);return q});
+  const LP=L.paths.map(pts=>{const q=pts.map(p=>p.slice()),y=q[q.length-1],z=q[q.length-2];if(y[0]<0||y[1]<0||y[0]>=COLS||y[1]>=ROWS){y[0]-=Math.sign(y[0]-z[0]);y[1]-=Math.sign(y[1]-z[1])}return q});
   const paths=LP.map(pts=>{
     const p=pts.map(([x,y])=>({x:x+.5,y:y+.5}));const seg=[];let len=0;
     for(let j=1;j<p.length;j++){const a=p[j-1],b=p[j];const l=Math.hypot(b.x-a.x,b.y-a.y);seg.push({a,b,l,s:len});len+=l}
@@ -437,7 +437,7 @@ function buildLevel(i,fresh){
     for(let g=0;g<40;g++){if(x>=0&&x<COLS&&y>=0&&y<ROWS)block[y][x]=1;if(x===bx&&y===by)break;x+=dx;y+=dy}
   }
   const R=rng(1234+i*71),deco=[];let tries=0;
-  while(deco.length<20&&tries<500){tries++;const c=Math.floor(R()*COLS),r=Math.floor(R()*ROWS);if(block[r][c]||(i===0&&c===3&&r===2))continue;block[r][c]=2;const q=R();deco.push({c,r,k:q<.3?'rock':q<.62?'tree':q<.74?'log':q<.84?'stump':q<.93?'flor':'mush',s:R()})}
+  while(deco.length<46&&tries<900){tries++;const c=Math.floor(R()*COLS),r=Math.floor(R()*ROWS);if(block[r][c]||(i===0&&c===7&&r===6))continue;block[r][c]=2;const q=R();deco.push({c,r,k:q<.3?'rock':q<.62?'tree':q<.74?'log':q<.84?'stump':q<.93?'flor':'mush',s:R()})}
   const e0=LP[0][LP[0].length-1],lv={i,name:L.name,paths,block,deco,base:{c:e0[0],r:e0[1]}};
   if(!fresh)LVCACHE[i]=lv;
   return lv;
@@ -814,7 +814,7 @@ let heroRaf=0,heroLast=0;const HERO={};
 function sizeHero(){HERO.w=$('#heroCv').clientWidth||600}
 function initHero(){
   const lv=buildLevel(3);HERO.lv=lv;HERO.view=makeView(COLS*P,ROWS*P,0,0,false);paintMap(HERO.view,lv,false);sizeHero();
-  HERO.towers=[['cn',3,1,2],['mg',6,2,1],['cr',8,4,2],['ts',4,4,3],['sn',11,5,2],['ms',6,5,1],['mg',2,2,3],['cn',12,1,3],['ms',10,7,2],['cr',12,4,1],['sn',5,7,3]].filter(t=>!lv.block[t[2]][t[1]]).map(([k,x,y,l])=>({k,x:x+.5,y:y+.5,lvl:l,ang:0,kick:0,cd:Math.random(),alt:0,born:-9}));
+  HERO.towers=[['cn',5,4,2],['mg',9,5,1],['cr',13,4,2],['ts',17,5,3],['sn',6,8,2],['ms',11,7,1],['mg',15,8,3],['cn',19,7,3],['ms',8,10,2],['cr',14,10,1],['sn',2,4,3],['ts',12,2,2],['mg',22,8,1]].filter(t=>!lv.block[t[2]][t[1]]).map(([k,x,y,l])=>({k,x:x+.5,y:y+.5,lvl:l,ang:0,kick:0,cd:Math.random(),alt:0,born:-9}));
   HERO.enemies=['rc','bt','bl','rc','tq','dr','md','rc','ap','bt','dr','bl','cm','rc','tq'].map((k,i)=>({k,def:E[k],camo:!!E[k].camo,d:i*2.4,x:0,y:0,ang:0,hp:1,max:1,ar:0,air:!!E[k].air,slowT:0,flash:0,wob:i}));
   Object.assign(HERO,{fx:[],shots:[],parts:[],decals:[],floats:[],strikes:[],freezeT:0,time:0,shake:0});
 }
@@ -950,20 +950,11 @@ function layout(){
   fixVh();const st=$('#stage'),SW=st.clientWidth,SH=st.clientHeight;if(!(SW>=20&&SH>=20))return;
   {const gm=$('#game'),rails=SW>SH&&SH<=520;gm.classList.toggle('rails',rails);gm.classList.toggle('c9',SW<=900);gm.classList.toggle('c6',SW<=640&&!rails);gm.classList.toggle('c5',SW<=520&&!rails)}
   dpr=Math.min(3,window.devicePixelRatio||1);const DW=Math.round(SW*dpr),DH=Math.round(SH*dpr);
-  // keep the board clear of the top bar and the bottom buttons when that costs little
-  const sr=AR(st),rails=$('#game').classList.contains('rails');let top=0,bot=0,lft=0,rgt=0;
-  if(rails){const l=Math.max(AR($('#stats')).right,AR($('.abs')).right),r=Math.min(AR($('.tools')).left,AR($('.play')).left);lft=Math.max(0,fin(l-sr.left+6));rgt=Math.max(0,fin(sr.right-r+6))}
-  else{const tb=AR($('#topbar')),ab=AR($('.abs')),wb=AR($('.play'));top=Math.max(0,fin(tb.bottom-sr.top+6));bot=Math.max(0,fin(sr.bottom-Math.min(ab.top,wb.top)+8))}
-  const AW=DW-(lft+rgt)*dpr;
-  const fit=(h,cols,rows)=>Math.floor(Math.min(AW/(cols*P),h/(rows*P)));
-  const avail=DH-(top+bot)*dpr;
-  let SL=fit(avail,COLS,ROWS),SP=fit(avail,ROWS,COLS);const S0=Math.max(fit(DH,COLS,ROWS),fit(DH,ROWS,COLS));
-  const res=Math.max(SL,SP)>=Math.max(1,Math.floor(S0*.7));
-  if(!res){SL=Math.floor(Math.min(DW/(COLS*P),DH/(ROWS*P)));SP=Math.floor(Math.min(DW/(ROWS*P),DH/(COLS*P)))}
-  portrait=SP>SL;const S=Math.max(1,Math.min(portrait?SP:SL,Math.floor(72*dpr/P)));SCALE=S;
-  const cx=res?(lft*dpr+DW-rgt*dpr)/2:DW/2,cy=res?(top*dpr+DH-bot*dpr)/2:DH/2;let BW,BH,GX,GY;
-  if(!portrait){BW=Math.ceil(DW/S);BH=Math.ceil(DH/S);GX=Math.round(cx/S-COLS*P/2);GY=Math.round(cy/S-ROWS*P/2)}
-  else{BW=Math.ceil(DH/S);BH=Math.ceil(DW/S);GX=Math.round(cy/S-COLS*P/2);GY=Math.round(BH-cx/S-ROWS*P/2)}
+  // the board covers the whole stage: every visible tile is part of the game
+  portrait=DH>DW*1.05;const S=portrait?Math.max(DW/(ROWS*P),DH/(COLS*P)):Math.max(DW/(COLS*P),DH/(ROWS*P));SCALE=S;
+  let BW,BH,GX,GY;
+  if(!portrait){BW=Math.ceil(DW/S);BH=Math.ceil(DH/S);GX=Math.floor((BW-COLS*P)/2);GY=Math.floor((BH-ROWS*P)/2)}
+  else{BW=Math.ceil(DH/S);BH=Math.ceil(DW/S);GX=Math.floor((BW-COLS*P)/2);GY=Math.floor((BH-ROWS*P)/2)}
   tile=P*S/dpr;UP=portrait?{x:-1,y:0}:{x:0,y:-1};ROT=portrait?Math.PI/2:0;
   OX=portrait?(BH-GY-ROWS*P)*S/dpr:GX*S/dpr;OY=portrait?GX*S/dpr:GY*S/dpr;
   placeTip();
@@ -988,7 +979,7 @@ function startLevel(i,mode){
 function runSnap(){const g=G;if(!g||g.over)return null;
   return{i:g.i,mode:g.mode,waveNo:g.paid,gold:g.gold,lives:g.lives,maxLives:g.maxLives,kills:g.kills,time:Math.round(g.time),at:Date.now(),
     cd:{air:Math.ceil(g.cd.air),frz:Math.ceil(g.cd.frz),sup:Math.ceil(g.cd.sup)},seenCamo:g.seenCamo?1:0,
-    towers:g.towers.map(t=>({k:t.k,c:t.c,r:t.r,a:t.a,b:t.b,tg:t.tg,spent:t.spent})),deco:g.lv.deco.map(d=>[d.c,d.r])}}
+    towers:g.towers.map(t=>({k:t.k,c:t.c,r:t.r,a:t.a,b:t.b,tg:t.tg,spent:t.spent})),deco:g.lv.deco.map(d=>[d.c,d.r]),bv:BOARDV}}
 function saveRun(){if(DEMO||!G||G.over)return;const r=runSnap();if(r){S.run=r;persist()}}
 function resumeRun(){const r=S.run;if(!r)return;startLevel(r.i,r.mode);const g=G,b=g.lv.block;
   if(r.deco){const keep=new Set(r.deco.map(q=>q[0]+','+q[1]));for(const d of g.lv.deco)if(!keep.has(d.c+','+d.r))b[d.r][d.c]=0;g.lv.deco=g.lv.deco.filter(d=>keep.has(d.c+','+d.r))}
@@ -1000,7 +991,7 @@ function resumeRun(){const r=S.run;if(!r)return;startLevel(r.i,r.mode);const g=G
 addEventListener('pagehide',()=>saveRun());document.addEventListener('visibilitychange',()=>{if(document.hidden)saveRun()});
 function banner(t){const b=$('#banner');b.textContent=t;b.classList.remove('show');void b.offsetWidth;b.classList.add('show')}
 function tutStep(n){if(!G||G.tut<0||n<=G.tut)return;G.tut=n;panelKey='';if(n>=5){G.tut=-1;S.tut=1;persist()}}
-const TUT_CELL={c:3,r:2};
+const TUT_CELL={c:7,r:6};
 
 
 let tipPL=-1;
@@ -1445,8 +1436,8 @@ if(!S.name&&!DEMO&&!/[?&]icon\b/.test(location.search))setTimeout(askName,500);
 function demo(m){S.tut=1;startLevel(3,'n');G.tut=-1;G.gold=5000;const ks=['mg','cn','cr','sn','ts','ms'],b=G.lv.block;let n=0;
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(b[r][c]!==0||n>=12)continue;let adj=0;for(const[dc,dr]of[[1,0],[-1,0],[0,1],[0,-1]]){const R=b[r+dr];if(R&&R[c+dc]===1)adj=1}if(adj&&(r+c)%2===0&&build(ks[n%6],c,r))n++}
   G.towers.forEach((t,i)=>{if(i%2===0)upgrade(t);if(i%3===0)upgrade(t)});G.fx=[];G.gold=640;G.waveNo=5;callWave();callWave();G.speed=2;setSpd();
-  if(m==='3'){const b2=G.lv.block;let best=null,bd=1e9;for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(b2[r][c])continue;const q=Math.hypot(c-7.5,r-4.5);if(q<bd){bd=q;best={c,r}}}if(best)setTimeout(()=>select({type:'tile',c:best.c,r:best.r,pick:null}),400)}
-  if(m==='4'){const ds=G.lv.deco.slice().sort((a,b)=>Math.hypot(a.c-7.5,a.r-4.5)-Math.hypot(b.c-7.5,b.r-4.5)),d=ds[0];if(d)setTimeout(()=>select({type:'deco',d,c:d.c,r:d.r,pick:null}),400)}
+  if(m==='3'){const b2=G.lv.block;let best=null,bd=1e9;for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(b2[r][c])continue;const q=Math.hypot(c-COLS/2+.5,r-ROWS/2+.5);if(q<bd){bd=q;best={c,r}}}if(best)setTimeout(()=>select({type:'tile',c:best.c,r:best.r,pick:null}),400)}
+  if(m==='4'){const ds=G.lv.deco.slice().sort((a,b)=>Math.hypot(a.c-COLS/2,a.r-ROWS/2)-Math.hypot(b.c-COLS/2,b.r-ROWS/2)),d=ds[0];if(d)setTimeout(()=>select({type:'deco',d,c:d.c,r:d.r,pick:null}),400)}
   if(m==='2'){const t=G.towers.find(t=>t.lvl===2)||G.towers[0];if(t)setTimeout(()=>select({type:'tower',t}),400)}}
 {const q=location.search.match(/[?&]phone=(\d+)x(\d+)/);if(q){const a=$('#app');a.style.inset='auto';a.style.left=a.style.top='0';a.style.width=q[1]+'px';a.style.height=q[2]+'px';a.style.outline='2px solid #f0f'}}
 {const m=location.search.match(/[?&]demo=(\d)/);if(m)demo(m[1])}
