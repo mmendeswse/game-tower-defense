@@ -287,7 +287,7 @@ summary{font-size:18px;font-weight:700;text-shadow:var(--to)}
 #banner{font:700 19px/1.35 var(--tf);text-shadow:var(--to);border-radius:18px}
 #banner.show{animation:banp 2.2s ease-out}
 @keyframes banp{0%{opacity:0;transform:translateX(-50%) scale(.6)}9%{opacity:1;transform:translateX(-50%) scale(1.1)}15%,82%{opacity:1;transform:translateX(-50%) scale(1)}100%{opacity:0;transform:translateX(-50%) scale(.95)}}
-.rb{border-radius:50%;animation:rbin .22s cubic-bezier(.3,1.6,.5,1) backwards}
+.rb{border-radius:50%}#radial.pop .rb,#radial.pop .rinfo{animation:rbin .22s cubic-bezier(.3,1.6,.5,1) backwards}#radial.pop .rinfo{animation-name:rfin}@keyframes rfin{from{opacity:0}}
 @keyframes rbin{from{transform:translate(-50%,-50%) scale(.3);opacity:0}}
 .rb:active:not(:disabled){transform:translate(-50%,calc(-50% + 3px)) scale(.94);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 1px 0 var(--ol)}
 .rb.pick,.rb.pick.sell{box-shadow:var(--bs),0 0 0 4px #fff}
@@ -334,7 +334,7 @@ summary{font-size:18px;font-weight:700;text-shadow:var(--to)}
 .gr .ew{color:#fff}
 .gr .ew b{color:#ffd0c8}
 .gr .et span{background:rgba(29,27,38,.45);border:2px solid var(--ol);border-radius:20px;font-weight:700}
-@media (prefers-reduced-motion:reduce){.card,.rb{animation:none}}
+@media (prefers-reduced-motion:reduce){.card,#radial.pop .rb{animation:none}}
 </style>
 </head>
 <body>
@@ -1518,7 +1518,7 @@ function renderPanel(){
   else if(!sel)th=G.tut>=0&&G.tut!==1?TUT[G.tut]:'';
   else if(sel.type==='target')th='<b>Ataque aéreo:</b> toque no mapa onde quer o bombardeio. Toque no botão de novo para cancelar.';
   if(tip.innerHTML!==th){tip.innerHTML=th;tip.classList.remove('fade');void tip.offsetWidth;tip.classList.toggle('fade',!!th&&!sel&&G.tut<0&&tip.style.top!=='auto')}
-  if(!sel||sel.type==='target'||G.over){rad.innerHTML='';return}
+  if(!sel||sel.type==='target'||G.over){rad.innerHTML='';rad.dataset.sid='';return}
   const cc=sel.t?sel.t.c:sel.c,r0=sel.t?sel.t.r:sel.r,p=toScreen(cc+.5,r0+.5);
   let h='',info='',infoPos='';
   const btn=(x,y,cls,attr,inner)=>`<button class="rb ${cls}" ${attr} style="left:${Math.round(x)}px;top:${Math.round(y)}px">${inner}</button>`;
@@ -1557,6 +1557,7 @@ function renderPanel(){
     const side=cx>cssW/2?`right:${Math.round(cssW-cx+q+46)}px`:`left:${Math.round(cx+q+46)}px`;
     infoPos=`${side};top:${Math.round(cy)}px;transform:translateY(-50%)`;
   }
+  {const id=sel.type+':'+cc+','+r0;rad.classList.toggle('pop',id!==rad.dataset.sid);rad.dataset.sid=id}
   rad.innerHTML=h+`<div class="rinfo win" style="${infoPos}">${info}</div>`;
   rad.querySelectorAll('canvas[data-icon]').forEach(c=>iconCanvas(c,c.dataset.icon,1));refreshAfford();
 }
