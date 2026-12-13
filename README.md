@@ -26,7 +26,7 @@ Cada fase tem de 8 a 15 ondas de inimigos. Cada inimigo que chega ao fim da tril
 
 No alto há uma barra fixa: vidas, ouro e onda à esquerda, o aviso da onda no meio, e tela cheia e pausa à direita. Som e música ficam no menu de pausa. As dicas aparecem embaixo, entre os poderes e o botão Iniciar, sem cobrir o mapa nem os botões.
 
-Cada torre melhorada ganha marquinhas embaixo: laranja para o primeiro caminho e azul para o segundo. Um toque num lugar onde não dá para construir mostra um X vermelho, e uma torre cara demais treme no menu.
+Quando o ouro já dá para melhorar uma torre, aparece uma setinha amarela em cima dela, e no menu da torre o botão dessa melhoria fica verde e piscando. Cada torre melhorada ganha marquinhas embaixo: laranja para o primeiro caminho e azul para o segundo. Um toque num lugar onde não dá para construir mostra um X vermelho, e uma torre cara demais treme no menu.
 
 No menu de pausa dá para continuar, recomeçar a fase, voltar ao menu e ligar ou desligar som e música.
 
