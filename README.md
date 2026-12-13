@@ -1,20 +1,20 @@
-<p align="center"><img src="screenshots/icone.png" width="128" alt="Ícone do jogo em pixel art: torre de pedra ao pôr do sol"></p>
+<p align="center"><img src="screenshots/icone.png" width="128" alt="Ícone do jogo: torre clara com bandeira dourada sobre fundo verde"></p>
 
 <h1 align="center">Fortim: Defesa do Planalto</h1>
 
 <p align="center"><b><a href="https://mmendeswse.github.io/game-tower-defense/">▶ Jogar agora</a></b></p>
 
-Fortim é um jogo de defesa de torres (tower defense) em português, feito para jogar no navegador e pensado para o iPad. O visual é em pixel art, no estilo dos videogames de 16 bits dos anos 90: grama com tufos e manchas, trilha de terra com pedrinhas e marcas de roda, contornos escuros, torres, inimigos, explosões, botões e letras, tudo desenhado pixel a pixel. Uma coluna de soldados, motos, blindados, tanques, drones, camuflados e transportes avança por uma trilha até a sua base. Você constrói torres ao lado da trilha, melhora as melhores, usa poderes especiais na hora certa e não deixa ninguém passar.
+Fortim é um jogo de defesa de torres (tower defense) em português, feito para jogar no navegador e pensado para o iPad. O visual é colorido, no estilo de desenho animado: contornos escuros e grossos, botões grandes e arredondados, rios e lagos azuis, pontes de madeira, árvores, pedras e um castelo no fim da estrada. As torres dão um pulinho quando são construídas, e os números de vidas e ouro pulsam quando mudam. Uma coluna de soldados, motos, blindados, tanques, drones, camuflados e transportes avança por uma trilha até a sua base. Você constrói torres ao lado da trilha, melhora as melhores, usa poderes especiais na hora certa e não deixa ninguém passar.
 
 ![Batalha com torres atirando nos inimigos](screenshots/batalha.png)
 
 ## O objetivo
 
-Cada fase tem de 8 a 15 ondas de inimigos. Cada inimigo que chega ao fim da trilha tira vidas da sua base (o tanque tira 2, o comandante da última onda tira 10). Se as vidas acabarem, a fase está perdida. Vença todas as ondas e ganhe até 3 estrelas, conforme as vidas que sobraram.
+Cada fase tem de 8 a 15 ondas de inimigos. Cada inimigo que chega ao castelo, no fim da trilha, tira vidas (o tanque tira 2, o comandante da última onda tira 10). Se as vidas acabarem, a fase está perdida. Vença todas as ondas e ganhe até 3 estrelas, conforme as vidas que sobraram.
 
 ## Como jogar
 
-1. Toque num espaço livre do mapa. Enquanto você escolhe, marquinhas claras mostram onde dá para construir. Abre um menu redondo com as torres e o preço embaixo de cada uma. Toque numa torre e ela é construída na hora, com o alcance aparecendo em volta por um instante.
+1. Toque em qualquer espaço de grama livre do mapa. Só a trilha, a água, as árvores e as pedras não aceitam torre. Abre um menu redondo com as torres e o preço embaixo de cada uma. Toque numa torre e ela é construída na hora, com o alcance aparecendo em volta por um instante.
 2. Toque no botão laranja **Iniciar**, embaixo à direita. Ao lado dele fica o botão verde de velocidade (»), que alterna entre 1x, 2x e 3x. Depois ele vira **Onda 2**, **Onda 3**... Se chamar a próxima onda antes da hora, você ganha ouro extra.
 3. Cada inimigo derrubado rende ouro, e cada onda vencida paga mais um tanto no fim. Use para construir mais torres ou para melhorar as que já existem.
 4. Toque numa torre para abrir o menu dela:
@@ -25,19 +25,25 @@ Cada fase tem de 8 a 15 ondas de inimigos. Cada inimigo que chega ao fim da tril
 5. Árvores e pedras no meio do campo podem ser limpas: toque nelas e depois no machado. A árvore rende 10 de ouro, a pedra 15, e o espaço fica livre para uma torre.
 6. Nos apertos, use os poderes nos botões redondos embaixo à esquerda.
 
-No alto há uma barra fixa: vidas, ouro e onda à esquerda, o aviso da onda no meio, e tela cheia e pausa à direita. Som e música ficam no menu de pausa. As dicas aparecem embaixo, entre os poderes e o botão Iniciar, sem cobrir o mapa nem os botões.
+No alto há uma barra fixa: vidas, ouro e onda à esquerda, o aviso da onda no meio, e tela cheia e pausa à direita. O volume dos efeitos e da música fica no menu de pausa. As dicas aparecem embaixo, entre os poderes e o botão Iniciar, sem cobrir o mapa nem os botões.
 
 Quando o ouro já dá para melhorar uma torre, aparece uma setinha amarela em cima dela, e no menu da torre o botão dessa melhoria fica verde e piscando. Cada torre melhorada ganha marquinhas embaixo: laranja para o primeiro caminho e azul para o segundo. Um toque num lugar onde não dá para construir mostra um X vermelho, e uma torre cara demais treme no menu.
 
-No menu de pausa dá para continuar, recomeçar a fase, voltar ao menu e ligar ou desligar som e música.
+No menu de pausa dá para continuar, recomeçar a fase, **salvar e sair**, abrir o **Info dos inimigos** e ajustar o volume dos efeitos e da música em duas barras deslizantes.
+
+## Jogador e partidas salvas
+
+Na tela inicial você cadastra seu nome. Ele aparece com a sua patente e a fase em que você está. Com **Salvar e sair**, a partida fica guardada no aparelho, e o botão **Continuar** da tela inicial volta para a mesma fase e a mesma onda.
+
+## Info dos inimigos
+
+O botão **Info dos inimigos**, no menu e na pausa, mostra cada inimigo com o desenho dele, o ponto fraco e as torres que funcionam melhor contra ele.
 
 A primeira fase tem um tutorial guiado, passo a passo.
 
 ![Menu redondo para construir, com o alcance da torre](screenshots/construir.png)
 
 ![Menu da torre com os dois caminhos de melhoria e a escolha de alvo](screenshots/melhorias.png)
-
-![No iPad em pé](screenshots/ipad-em-pe.png)
 
 ## Torres
 
@@ -75,15 +81,15 @@ Cada poder precisa de um tempo para recarregar, e o botão mostra a contagem.
 ## Pesquisa e modos
 
 - As estrelas ganhas nas fases compram melhorias permanentes na **Pesquisa**: mais dano, torres mais baratas, mais ouro e mais vidas no início, mais alcance e poderes mais fortes.
-- São **8 mapas** de 16 por 10 casas, cada um com uma trilha diferente. As fases 5, 7 e 8 têm duas entradas.
+- São **8 mapas** de 24 por 15 casas, cada um com uma trilha diferente, e o mapa inteiro é jogável. Há rios, lagos e o fosso do castelo, com pontes de madeira onde a trilha cruza a água. Na fase 6 a trilha passa por cima dela mesma numa ponte, e a fase 7, Dois Rios, tem um rio de cada lado. Algumas fases têm duas entradas.
 - O modo **Elite** abre em cada fase depois de vencê-la no Normal. Os inimigos têm mais vida e você começa com menos vidas.
 
 ![Menu com a batalha animada e as fases](screenshots/menu.png)
 
 ## Som e tela
 
-- Os sons imitam os videogames de 16 bits dos anos 90, com ondas quadradas, triangulares e ruído: tiros, explosões, moedas, uma fanfarra a cada onda vencida e músicas curtas de vitória e derrota. O botão de som, na pausa, alterna entre alto, médio e desligado.
-- Há uma música de fundo própria, em loop, no mesmo estilo. Ela tem um botão separado, na pausa, e toca um pouco mais baixo que os efeitos.
+- Os sons imitam os videogames de 16 bits dos anos 90, com ondas quadradas, triangulares e ruído: tiros, explosões, moedas, uma fanfarra a cada onda vencida e músicas curtas de vitória e derrota. O volume dos efeitos se ajusta na pausa.
+- Há uma música de fundo própria, em loop, no mesmo estilo. Ela tem a própria barra de volume, na pausa.
 - O botão de velocidade, ao lado do Iniciar, acelera o jogo para 2x ou 3x.
 - No iPad, deitado ou em pé, o mapa ocupa a tela toda.
 - No celular em pé, a barra fica mais fina e os botões ficam embaixo. No celular deitado, os botões vão para as laterais e o mapa fica no meio, do tamanho da tela.
@@ -105,4 +111,4 @@ No computador: Espaço pausa, Esc cancela a seleção e as teclas 1 a 6 constroe
 
 ## Como é feito
 
-Tudo fica num único arquivo, `index.html`, com a pixel art desenhada por código em baixa resolução e ampliada em números inteiros, para os pixels ficarem nítidos, e os sons gerados na hora pelo navegador. Não precisa instalar nada.
+Tudo fica num único arquivo, `index.html`. Os desenhos são feitos por código, em vetor, e ficam nítidos em qualquer tela, e os sons são gerados na hora pelo navegador. Não precisa instalar nada.
