@@ -1137,7 +1137,7 @@ cv.addEventListener('pointerdown',ev=>{
   const c=Math.floor(p.x),r=Math.floor(p.y);if(c<0||r<0||c>=COLS||r>=ROWS){select(null);return}
   const t=G.towers.find(t=>t.c===c&&t.r===r);
   if(t){select(sel&&sel.t===t?null:{type:'tower',t,pick:null});return}
-  const dk=G.lv.deco.find(d=>d.c===c&&d.r===r);if(dk){select(sel&&sel.d===dk?null:{type:'deco',d:dk,c,r,pick:null});sfx('click');return}
+  let dk=G.lv.deco.find(d=>d.c===c&&d.r===r);if(!dk&&G.lv.block[r][c]!==0){let bd=.8;for(const d of G.lv.deco){const q=Math.hypot(p.x-d.c-.5,p.y-(d.r+.5-(d.k==='rock'?.15:.35)));if(q<bd){bd=q;dk=d}}}if(dk){select(sel&&sel.d===dk?null:{type:'deco',d:dk,c,r,pick:null});sfx('click');return}
   if(G.lv.block[r][c]===0){tutStep(1);select(sel&&sel.type==='tile'&&sel.c===c&&sel.r===r?null:{type:'tile',c,r,pick:null});return}
   if(!sel)G.fx.push({k:'no',x:c+.5,y:r+.5,t:.45,m:.45});
   select(null);
