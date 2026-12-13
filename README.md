@@ -14,7 +14,7 @@ Cada fase tem de 8 a 15 ondas de inimigos. Cada inimigo que chega ao fim da tril
 
 ## Como jogar
 
-1. Toque num espaço livre do mapa. Abre um menu redondo com as torres e o preço embaixo de cada uma. Toque numa torre e ela é construída na hora, com o alcance aparecendo em volta por um instante.
+1. Toque num espaço livre do mapa. Enquanto você escolhe, marquinhas claras mostram onde dá para construir. Abre um menu redondo com as torres e o preço embaixo de cada uma. Toque numa torre e ela é construída na hora, com o alcance aparecendo em volta por um instante.
 2. Toque no botão laranja **Iniciar**, embaixo à direita. Ao lado dele fica o botão verde de velocidade (»), que alterna entre 1x, 2x e 3x. Depois ele vira **Onda 2**, **Onda 3**... Se chamar a próxima onda antes da hora, você ganha ouro extra.
 3. Cada inimigo derrubado rende ouro, e cada onda vencida paga mais um tanto no fim. Use para construir mais torres ou para melhorar as que já existem.
 4. Toque numa torre para abrir o menu dela:
