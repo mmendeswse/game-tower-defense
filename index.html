@@ -567,7 +567,7 @@ function buildLevel(i,fresh){
   const bridges=(L.bridges||[]).map(b=>({c:b[0],r:b[1],o:b[2]}));
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(!wet(c+.5,r+.5))continue;if(!block[r][c])block[r][c]=4;else if(block[r][c]===1){const h=(c>0&&block[r][c-1]===1)||(c<COLS-1&&block[r][c+1]===1);bridges.push({c,r,o:h?'h':'v',w:1})}}
   const R=rng(1234+i*71),deco=[];let tries=0;
-  while(deco.length<46&&tries<900){tries++;const c=Math.floor(R()*COLS),r=Math.floor(R()*ROWS);if(block[r][c]||(i===0&&c===7&&r===6))continue;block[r][c]=2;const q=R();deco.push({c,r,k:q<.3?'rock':q<.62?'tree':q<.74?'log':q<.84?'stump':q<.93?'flor':'mush',s:R()})}
+  while(deco.length<46&&tries<900){tries++;const c=Math.floor(R()*COLS),r=Math.floor(R()*ROWS);if(block[r][c]||(i===0&&c===7&&r===6)||(Math.abs(c-LP[0][LP[0].length-1][0])<=1&&Math.abs(r-LP[0][LP[0].length-1][1])<=1))continue;block[r][c]=2;const q=R();deco.push({c,r,k:q<.3?'rock':q<.62?'tree':q<.74?'log':q<.84?'stump':q<.93?'flor':'mush',s:R()})}
   const e0=LP[0][LP[0].length-1],lv={i,name:L.name,paths,block,deco,water,bridges,base:{c:e0[0],r:e0[1]}};
   if(!fresh)LVCACHE[i]=lv;
   return lv;
