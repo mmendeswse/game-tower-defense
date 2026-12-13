@@ -139,10 +139,10 @@ details li{margin:7px 0}
 @keyframes canb{50%{box-shadow:0 0 0 3px var(--ol),0 0 0 6px #fff6c0,inset -4px -4px 0 #1d5a1d,inset 4px 4px 0 #9fe07c}}
 @keyframes blink2{50%{box-shadow:0 0 0 3px var(--ol),0 0 0 7px #ffd84a,inset -4px -4px 0 #6e3a16,inset 4px 4px 0 #eab070}}
 .rb .ok{position:absolute;right:-8px;top:-8px;width:26px;height:26px}
-.rb .vs{position:absolute;top:50%;width:38px;height:38px;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;background:#f8e2b0;border-radius:50%;box-shadow:0 0 0 2px #2e1808,0 0 0 4px #c27e40,inset -2px -2px 0 #d8b47a;pointer-events:none}
-.rb .vs.vl{right:calc(100% + 8px)}.rb .vs.vr{left:calc(100% + 8px)}
+.rb .vs{position:absolute;top:-18px;width:38px;height:38px;z-index:4;display:flex;align-items:center;justify-content:center;background:#f8e2b0;border-radius:50%;box-shadow:0 0 0 2px #2e1808,0 0 0 4px #c27e40,inset -2px -2px 0 #d8b47a;pointer-events:none}
+.rb .vs.vl{right:calc(100% - 16px)}.rb .vs.vr{left:calc(100% - 16px)}
 .rb .vs img{width:30px;height:30px;image-rendering:pixelated;filter:none!important}
-.rb .vs::after{content:'';position:absolute;top:50%;width:0;height:0;border:5px solid transparent;transform:translateY(-50%)}
+.rb .vs::after{display:none;content:'';position:absolute;top:50%;width:0;height:0;border:5px solid transparent;transform:translateY(-50%)}
 .rb .vs.vl::after{left:100%;border-left-color:#c27e40}.rb .vs.vr::after{right:100%;border-right-color:#c27e40}
 .rb .vs.off{opacity:.55}
 .rinfo .vsl{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px;color:#f8e2b0}.rinfo .vsl img{width:26px;height:26px;image-rendering:pixelated}
