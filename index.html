@@ -567,7 +567,7 @@ function terrainPx(bx,by,dd,seed){
   let n=vnoise(bx/26,by/26,seed+1)*.75+vnoise(bx/9,by/9,seed+2)*.25;
   let c=n>.6?(n<.625&&ck?GP.m:GP.l):n<.33?(n>.305&&ck?GP.m:GP.d):GP.m;
   const pv=vnoise(bx/14,by/14,seed+11);if(pv>.72&&c!==GP.d)c=(pv>.78&&ck)?GP.d:GP.m;else if(pv<.2&&c===GP.m&&ck)c=GP.l;
-  const fh=hsh(bx>>2,by>>2,seed+12);if(fh<.018){const fx=(bx>>2)*4+1,fy=(by>>2)*4+1;if(bx===fx&&by===fy)return fh<.009?rgba('#f4f0d8'):rgba('#ffd84a');if((bx===fx-1||bx===fx+1)&&by===fy||(by===fy-1||by===fy+1)&&bx===fx)return fh<.009?rgba('#e8e0c0'):rgba('#f0a830')}
+  const fh=hsh(bx>>2,by>>2,seed+12);if(fh<.011){const fx=(bx>>2)*4+1,fy=(by>>2)*4+1;if(bx===fx&&by===fy)return fh<.004?rgba('#f4f0d8'):rgba('#ffd84a');if((bx===fx-1||bx===fx+1)&&by===fy||(by===fy-1||by===fy+1)&&bx===fx)return fh<.004?rgba('#e8e0c0'):rgba('#f0a830')}
   const cx=bx>>3,cy=by>>3,h=hsh(cx,cy,seed+5);
   if(h<.5){const ox=cx*8+1+((h*977|0)%4),oy=cy*8+1+((h*3911|0)%4),rx=bx-ox,ry=by-oy;
     if(rx>=0&&rx<3&&ry>=0&&ry<3){const ch=GTUFT[(h*31|0)%3][ry][rx];if(ch==='t')c=n>.6?GP.t:GP.h;else if(ch==='l')c=n>.6?GP.h:GP.l;else if(ch==='s')c=GP.d}}
