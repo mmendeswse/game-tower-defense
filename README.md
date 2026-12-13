@@ -1,4 +1,4 @@
-<p align="center"><img src="screenshots/icone.png" width="128" alt="Ícone do jogo em pixel art: torre de pedra com bandeira dourada num círculo de céu e grama"></p>
+<p align="center"><img src="screenshots/icone.png" width="128" alt="Ícone do jogo: torre de pedra com bandeira laranja ao entardecer"></p>
 
 <h1 align="center">Fortim: Defesa do Planalto</h1>
 
@@ -84,7 +84,8 @@ Cada poder precisa de um tempo para recarregar, e o botão mostra a contagem.
 
 - As estrelas ganhas nas fases compram melhorias permanentes na **Pesquisa**: mais dano, torres mais baratas, mais ouro e mais vidas no início, mais alcance e poderes mais fortes.
 - São **8 mapas** de 24 por 15 casas, cada um com uma trilha diferente, e o mapa inteiro é jogável. Há rios, lagos e o fosso do castelo, com pontes de madeira onde a trilha cruza a água. Na fase 6 a trilha passa por cima dela mesma numa ponte, e a fase 7, Dois Rios, tem um rio de cada lado. Algumas fases têm duas entradas.
-- O modo **Elite** abre em cada fase depois de vencê-la no Normal. Os inimigos têm mais vida e você começa com menos vidas.
+- Há três modos, como nos jogos do gênero: **Fácil** (30 vidas, inimigos mais fracos e torres 10% mais baratas), **Normal** (20 vidas) e **Elite** (10 vidas, inimigos mais fortes e blindados). O Elite abre em cada fase depois de vencê-la no Normal. Vencer no Fácil também abre a fase seguinte.
+- As primeiras ondas de cada fase são mais leves, e a onda que vem logo depois de uma onda de tanques é menor, para dar um respiro.
 
 ![Menu com a batalha animada e as fases](screenshots/menu.png)
 
