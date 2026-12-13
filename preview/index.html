@@ -444,7 +444,7 @@ function buildLevel(i,fresh){
   const bridges=(L.bridges||[]).map(b=>({c:b[0],r:b[1],o:b[2]}));
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(!wet(c+.5,r+.5))continue;if(!block[r][c])block[r][c]=4;else if(block[r][c]===1){const h=(c>0&&block[r][c-1]===1)||(c<COLS-1&&block[r][c+1]===1);bridges.push({c,r,o:h?'h':'v',w:1})}}
   const R=rng(1234+i*71),deco=[];let tries=0;
-  while(deco.length<46&&tries<900){tries++;const c=Math.floor(R()*COLS),r=Math.floor(R()*ROWS);if(block[r][c]||(i===0&&c===7&&r===6))continue;if(Math.abs(c-LP[0][LP[0].length-1][0])<=1&&Math.abs(r-LP[0][LP[0].length-1][1])<=1){R();R();continue}block[r][c]=2;const q=R();deco.push({c,r,k:q<.3?'rock':q<.62?'tree':q<.74?'log':q<.84?'stump':q<.93?'flor':'mush',s:R()})}
+  while(deco.length<46&&tries<900){tries++;const c=Math.floor(R()*COLS),r=Math.floor(R()*ROWS);if(block[r][c]||(i===0&&c===7&&r===6))continue;if(Math.abs(c-LP[0][LP[0].length-1][0])<=1&&Math.abs(r-LP[0][LP[0].length-1][1])<=1){R();R();continue}block[r][c]=2;const q=R();deco.push({c,r,k:q<.27?'rock':q<.56?'tree':q<.64?'log':q<.71?'stump':q<.77?'crate':q<.82?'barrel':q<.87?'hay':q<.94?'flor':'mush',s:R()})}
   const e0=LP[0][LP[0].length-1],lv={i,name:L.name,paths,block,deco,water,bridges,base:{c:e0[0],r:e0[1]}};
   if(!fresh)LVCACHE[i]=lv;
   return lv;
@@ -544,6 +544,12 @@ const tuftS=(por,i)=>upS('tuft'+i,TUFT,i?{G:'#7cc04a',g:'#4f9a34'}:{G:'#5aa83c',
 const flowS=(por,i)=>upS('flow'+i,i?FLOW2:FLOW,i?{r:'#e8584a',Y:'#ffe08a'}:{w:'#f4f1e6',y:'#ffd84a'},1,2,por);
 const pillarS=por=>upS('pil',PILLAR,PAL_ROCK,4,11,por),flagS=(por,f)=>upS('flag'+f,FLAG[f],PAL_FLAG,0,8,por);
 const chevS=(dir)=>sp('chev'+dir,()=>spr(grot(gstr(CHEV,{r:'#d8452c'}),dir),2.5,3.5,{ol:false}));
+const BOX=["KKKKKKKKKK", "KWwwwwwwRK", "KwBbbbbBdK", "KwbBbbBbdK", "KwbbBBbbdK", "KwbBbbBbdK", "KwBbbbbBdK", "KRdddddddK", "KKKKKKKKKK"],BARREL=["..KKKKK..", ".KWwwwRK.", "KKKKKKKKK", "KwbbbbbdK", "KwbbbbbdK", "KKKKKKKKK", "KwbbbbbdK", "KRbbbbddK", ".KKKKKKK."],HAY=["...KKKKKK...", "..KYYyyyyK..", ".KYyyyoyyyK.", "KYyyoyyyoyyK", "KyyyyyoyyyoK", "KoyyoyyyyyOK", "KOooOooOooOK", ".KKKKKKKKKK."],HOUSE=["........KKKK........", ".......KrrrrK.......", "......KrRrrRrK......", ".....KrrrrrrrrK.....", "....KrRrrRrrRrrK....", "...KrrrrrrrrrrrrK...", "..KrRrrRrrRrrRrrrK..", ".KRRRRRRRRRRRRRRRRK.", "KKKKKKKKKKKKKKKKKKKK", ".KWwwwwwwwwwwwwwwwK.", ".KwKKKKwwwwwKKKKwwK.", ".KwKbyKwwwwwKybKwwK.", ".KwKKKKwwwwwKKKKwwK.", ".KwwwwwwKKKKwwwwwwK.", ".KwwwwwwKddKwwwwwwK.", ".KwwwwwwKdyKwwwwwwK.", ".KssssssKddKssssssK.", ".KKKKKKKKKKKKKKKKKK."],WELL=["..KKKKKKKK..", ".KrrrrrrrrK.", "KrRrrRrrRrrK", "KKKKKKKKKKKK", ".Kb......bK.", ".Kb..KK..bK.", ".Kb..Kb..bK.", "KKKKKKKKKKKK", "KWRRWRRWRRqK", "KRRqRRqRRqqK", "KqqqqqqqqqqK", ".KKKKKKKKKK."],FENCE=["KK..KK..KK..KK..", "Kw..Kw..Kw..Kw..", "KKKKKKKKKKKKKKKK", "wwwwwwwwwwwwwwww", "KKKKKKKKKKKKKKKK", "Kb..Kb..Kb..Kb..", "Kb..Kb..Kb..Kb..", "KK..KK..KK..KK.."],SIGN=["KKKKKKKK", "KwWwwwbK", "KwKKKKbK", "KwwwwwbK", "KKKKKKKK", "...Kb...", "...Kb...", "...KK..."];
+const PAL_HAY={K:'#4a3412',y:'#f2d36a',Y:'#fff0b0',o:'#c9a03a',O:'#9a7424'};
+const PAL_HOUSE={K:'#2a1a0e',r:'#c8442c',R:'#8e2a1a',W:'#fff6e0',w:'#e8d8b0',b:'#6cc8ff',y:'#ffe08a',d:'#6b4422',s:'#b9a582'};
+const PAL_WELL={K:'#25221e',r:'#c8442c',R:'#a39c8e',W:'#d6d0c2',q:'#57524a',b:'#7c4c24'};
+const boxS=por=>upS("box",BOX,PAL_WOOD,5,8,por),barrelS=por=>upS('barrel',BARREL,PAL_WOOD,4,8,por),hayS=por=>upS('hay',HAY,PAL_HAY,6,7,por);
+const houseS=por=>upS('house',HOUSE,PAL_HOUSE,10,17,por),wellS=por=>upS('well',WELL,PAL_WELL,6,11,por),fenceS=por=>upS('fence',FENCE,PAL_WOOD,8,7,por),signS=por=>upS('sign',SIGN,PAL_WOOD,4,7,por);
 const dirOf=a=>((Math.round(a/(Math.PI/2))%4)+4)%4;
 
 function castleG(){const g=grid(26,26),st=(x,y)=>{const row=y>>1,off=row&1?2:0;return y%2===1&&(x+off)%4===3?'#7b756a':(x+off+row)%5===0?'#b9b2a2':'#a39c8e'};
@@ -686,16 +692,17 @@ function paintMap(v,lv,ext){
   const PS=ext?extPaths(lv,E):lv.paths;const segs=[];v.flag=[];
   for(const Pt of PS)for(let i=1;i<Pt.p.length;i++){const a=Pt.p[i-1],b=Pt.p[i];segs.push([GX+a.x*P,GY+a.y*P,GX+b.x*P,GY+b.y*P])}
   const dist=(px,py)=>{let m=1e9;for(const[x0,y0,x1,y1]of segs){const dx=x1-x0,dy=y1-y0,l=dx*dx+dy*dy;let t=l?((px-x0)*dx+(py-y0)*dy)/l:0;t=t<0?0:t>1?1:t;const qx=x0+dx*t-px,qy=y0+dy*t-py,d=qx*qx+qy*qy;if(d<m)m=d}return Math.sqrt(m)};
-  const im=x.createImageData(BW,BH),d=im.data,WSD=waterSD(lv,GX,GY);
+  const im=x.createImageData(BW,BH),d=im.data,WSD=waterSD(lv,GX,GY);const gl=v.glint=[];
   for(let by=0;by<BH;by++)for(let bx=0;bx<BW;bx++){
     const dd=dist(bx+.5,by+.5),ws=WSD?WSD(bx+.5,by+.5):99;
+    if(ws<-3&&hsh(bx,by,seed+30)<.008)gl.push([bx,by,hsh(by,bx,seed+31)*3]);
     const col=ws<0?waterPx(bx,by,ws,seed):(ws<1.6&&dd>=8.6)?WP.b:(ws<2.6&&dd>=8.6&&hsh(bx,by,seed+23)<.35)?WP.b:terrainPx(bx,by,dd,seed);
     const o=(by*BW+bx)*4;d[o]=col[0];d[o+1]=col[1];d[o+2]=col[2];d[o+3]=255}
   x.putImageData(im,0,0);
   const V2=V,dx=V2.x;V2.x=x; // the drawing helpers write into the background buffer while it is painted
   const onPath=(px,py)=>dist(px,py)<9;
   const isFree=(px,py)=>{if(WSD&&WSD(px,py)<6)return false;const c=Math.floor((px-GX)/P),r=Math.floor((py-GY)/P);if(c<0||r<0||c>=COLS||r>=ROWS)return true;return lv.block[r][c]!==2&&lv.block[r][c]!==4};
-  const cnt=Math.round(BW*BH/520);
+  const cnt=Math.round(BW*BH/240);
   for(let k=0;k<cnt;k++){const px=R()*BW,py=R()*BH,kind=R();if(onPath(px,py)||!isFree(px,py))continue;
     if(kind<.62)put(tuftS(v.por,R()<.5?1:0),px,py);else if(kind<.8)put(flowS(v.por,R()<.4?1:0),px,py);else if(kind<.86){x.fillStyle=R()<.5?'#8a8478':'#b9b2a2';x.fillRect(Math.round(px),Math.round(py),2,1)}}
   // wooden bridges where the road crosses water or itself
@@ -705,9 +712,11 @@ function paintMap(v,lv,ext){
   // the base the enemies march to, at the end of the road
   if(lv.base){const X=bxw(lv.base.c+.5),Y=byw(lv.base.r+.5);shadowE(X,Y+4,12,4,.35);const o=sOff(0,6);put(castleS(v.por),X+o.x,Y+o.y);const f=sOff(-1,-10);v.flag.push({x:X+f.x,y:Y+f.y})}
   // trees and rocks on the board, more of them outside it
-  const deco=(kind,px,py,s)=>{if(kind==='rock'){shadowE(px,py+0,6,2,.3);put(rockS(v.por),px,py)}else if(kind==='log'){shadowE(px,py,7,2,.3);put(logS(v.por),px,py)}else if(kind==='stump'){shadowE(px,py,5,2,.3);put(stumpS(v.por),px,py)}else if(kind==='flor'){put(florS(v.por,s<.5?0:1),px,py)}else if(kind==='mush'){shadowE(px,py,4,1.5,.25);put(mushS(v.por),px,py)}else{const t=s<.35?pineS(v.por):s<.8?treeS(v.por):bushS(v.por);shadowE(px,py,s<.8?6:4,2,.32);put(t,px,py)}};
+  const deco=(kind,px,py,s)=>{if(kind==='rock'){shadowE(px,py+0,6,2,.3);put(rockS(v.por),px,py)}else if(kind==='log'){shadowE(px,py,7,2,.3);put(logS(v.por),px,py)}else if(kind==='stump'){shadowE(px,py,5,2,.3);put(stumpS(v.por),px,py)}else if(kind==='flor'){put(florS(v.por,s<.5?0:1),px,py)}else if(kind==='mush'){shadowE(px,py,4,1.5,.25);put(mushS(v.por),px,py)}else if(kind==='crate'){shadowE(px,py,6,2,.3);put(boxS(v.por),px,py)}else if(kind==='barrel'){shadowE(px,py,5,2,.3);put(barrelS(v.por),px,py)}else if(kind==='hay'){shadowE(px,py,7,2,.3);put(hayS(v.por),px,py)}else if(kind==='house'){shadowE(px,py,11,3,.3);put(houseS(v.por),px,py)}else if(kind==='well'){shadowE(px,py,7,2,.3);put(wellS(v.por),px,py)}else if(kind==='fence'){put(fenceS(v.por),px,py)}else if(kind==='sign'){shadowE(px,py,4,1.5,.25);put(signS(v.por),px,py)}else{const t=s<.35?pineS(v.por):s<.8?treeS(v.por):bushS(v.por);shadowE(px,py,s<.8?6:4,2,.32);put(t,px,py)}};
   const items=[];for(const dc of lv.deco){const o=sOff(0,dc.k==='tree'?5:3);items.push([dc.k,GX+(dc.c+.5)*P+o.x,GY+(dc.r+.5)*P+o.y,dc.s])}
-  if(ext){const n=Math.round((BW*BH-COLS*ROWS*P*P)/900);for(let k=0;k<n;k++){const px=R()*BW,py=R()*BH;if(px>GX-10&&px<GX+COLS*P+10&&py>GY-10&&py<GY+ROWS*P+10)continue;if(onPath(px,py))continue;{const q=R();items.push([q<.28?'rock':q<.82?'tree':q<.9?'log':q<.95?'stump':'flor',px,py,R()])}}}
+  if(ext){const n=Math.round((BW*BH-COLS*ROWS*P*P)/560);const big=[];for(let k=0;k<n;k++){const px=R()*BW,py=R()*BH,q=R(),sv=R();if(px>GX-10&&px<GX+COLS*P+10&&py>GY-10&&py<GY+ROWS*P+10)continue;if(dist(px,py)<(q>.9?24:12)||(WSD&&WSD(px,py)<(q>.9?14:7)))continue;
+    let kd=q<.22?'rock':q<.62?'tree':q<.68?'log':q<.72?'stump':q<.78?'flor':q<.82?'crate':q<.85?'barrel':q<.88?'hay':q<.9?'sign':q<.94?'fence':q<.97?'house':'well';
+    if((kd==='house'||kd==='well')&&big.some(b=>Math.hypot(b[0]-px,b[1]-py)<40))kd='tree';if(kd==='house'||kd==='well')big.push([px,py]);items.push([kd,px,py,sv])}}
   items.sort((a,b)=>v.por?a[1]-b[1]:a[2]-b[2]);for(const it of items)deco(...it);
   V2.x=dx;V=prev;
 }
@@ -1098,6 +1107,7 @@ function explode(x,y,r,dmg,air,airBonus,big,stun){
 }
 function update(dt){
   const g=G;g.time+=dt;
+  tickClearing(dt);
   for(const k in g.cd)if(g.cd[k]>0)g.cd[k]=Math.max(0,g.cd[k]-dt);
   if(g.freezeT>0)g.freezeT-=dt;
   g.shake=Math.max(0,g.shake-dt*3);
@@ -1202,8 +1212,8 @@ function renderPanel(){
   let h='',info='',infoPos='';
   const btn=(x,y,cls,attr,inner)=>`<button class="rb ${cls}" ${attr} style="left:${Math.round(x)}px;top:${Math.round(y)}px">${inner}</button>`;
   if(sel.type==='deco'){const d=sel.d,v=decoVal(d),cx=clamp(p.x,60,cssW-60),cy=clamp(p.y-Math.max(56,tile*1.1),60,cssH-60);
-    h+=btn(cx,cy,'clr','data-x="clear" aria-label="Limpar"',`<img src="${pic('axe')}" alt=""><span class="pr">+${v}</span>`);
-    info=`<b>${(DECO[d.k]||DECO.tree)[0]}</b>Toque no machado para limpar e ganhar ${v} de ouro. O espaço fica livre para uma torre.`;
+    if(!d.clr)h+=btn(cx,cy,'clr','data-x="clear" aria-label="Limpar"',`<img src="${pic('axe')}" alt=""><span class="pr">+${v}</span>`);
+    info=d.clr?`<b>${(DECO[d.k]||DECO.tree)[0]}</b>Limpando... O ouro vem quando terminar.`:`<b>${(DECO[d.k]||DECO.tree)[0]}</b>Toque no machado: leva ${String(decoTime(d)).replace('.',',')} segundos para limpar, depois você ganha ${v} de ouro e o espaço fica livre para uma torre.`;
     const iy=cy>cssH/2?`bottom:${Math.round(cssH-(cy-46))}px`:`top:${Math.round(cy+50)}px`;
     infoPos=`left:${Math.round(clamp(cx,160,cssW-160))}px;${iy}`;
   }else if(sel.type==='tile'){
@@ -1256,10 +1266,15 @@ function upgrade(t,pk){
   G.gold-=c;t.spent+=c;if(pk==='a')t.a++;else t.b++;t.lvl=vlvl(t);t.st=ST(t);t.born=G.time;sfx('up');G.fx.push({k:'up',x:t.x,y:t.y,t:.6,m:.6});puff(t.x,t.y,10,{k:'spark',sp:2,t:.45,s:.06,col:'#f6c64f'});
   if(sel&&sel.t===t)sel.pick=null;panelKey='';renderPanel();return true;
 }
-const DECO={rock:['Pedra',15],tree:['Árvore',10],log:['Tronco caído',8],stump:['Toco',6],flor:['Canteiro de flores',5],mush:['Cogumelos',5]};
+const DECO={rock:['Pedra',15,6],tree:['Árvore',10,4],log:['Tronco caído',8,3],stump:['Toco',6,3],crate:['Caixote',12,2.5],barrel:['Barril',10,2.5],hay:['Fardo de feno',8,2],flor:['Canteiro de flores',5,1.5],mush:['Cogumelos',5,1.5]};
+const decoTime=d=>(DECO[d.k]||DECO.tree)[2];
 const decoVal=d=>(DECO[d.k]||DECO.tree)[1];
-function clearDeco(d){if(!G.lv.deco.includes(d))return;const v=decoVal(d),x=d.c+.5,y=d.r+.5;G.lv.deco=G.lv.deco.filter(q=>q!==d);G.lv.block[d.r][d.c]=0;G.gold+=v;
-  puff(x,y,12,{k:'smoke',sp:1.2,t:.7,s:.16,col:d.k==='rock'?'rgba(170,165,150,':d.k==='log'||d.k==='stump'?'rgba(150,110,70,':'rgba(90,160,60,'});G.floats.push({x,y,t:1,s:'+'+v,coin:1});sfx('sell');paintMap(GV,G.lv,true);select(null)}
+// clearing takes time: the axe works on it while the game goes on, and the gold comes when it is gone
+function clearDeco(d){if(!G.lv.deco.includes(d)||d.clr)return;d.clr={t:0,T:decoTime(d),n:0};(G.clearing=G.clearing||[]).push(d);sfx('build');select(null)}
+function tickClearing(dt){if(!G.clearing||!G.clearing.length)return;for(const d of G.clearing){const c=d.clr;c.t+=dt;if(c.t>=c.n*.5){c.n++;puff(d.c+.5,d.r+.35,3,{k:'smoke',sp:.8,t:.35,s:.1,col:chipCol(d)})}if(c.t>=c.T)finishClear(d)}G.clearing=G.clearing.filter(d=>G.lv.deco.includes(d))}
+const chipCol=d=>d.k==='rock'?'rgba(170,165,150,':d.k==='hay'?'rgba(240,210,110,':d.k==='log'||d.k==='stump'||d.k==='crate'||d.k==='barrel'?'rgba(150,110,70,':'rgba(90,160,60,';
+function finishClear(d){if(!G.lv.deco.includes(d))return;const v=decoVal(d),x=d.c+.5,y=d.r+.5;G.lv.deco=G.lv.deco.filter(q=>q!==d);G.lv.block[d.r][d.c]=0;G.gold+=v;
+  puff(x,y,12,{k:'smoke',sp:1.2,t:.7,s:.16,col:d.k==='rock'?'rgba(170,165,150,':d.k==='log'||d.k==='stump'?'rgba(150,110,70,':'rgba(90,160,60,'});G.floats.push({x,y,t:1,s:'+'+v,coin:1});sfx('sell');paintMap(GV,G.lv,true);if(sel&&sel.d===d)select(null)}
 function sellTower(t){const v=Math.round(t.spent*.7);G.gold+=v;G.towers=G.towers.filter(x=>x!==t);G.lv.block[t.r][t.c]=0;puff(t.x,t.y,10,{k:'smoke',sp:1,t:.6,s:.16,col:'rgba(160,150,130,'});G.floats.push({x:t.x,y:t.y,t:1,s:'+'+v,coin:1});sfx('sell');select(null)}
 $('#radial').addEventListener('pointerdown',ev=>{
   const b=ev.target.closest('.rb');if(!b||!G||!sel||G.over||G.paused)return;ev.preventDefault();ev.stopPropagation();audioInit();
@@ -1369,6 +1384,7 @@ function renderScene(g,v,ens){
   x.fillStyle='#1d3a16';x.fillRect(0,0,v.BW,v.BH);x.drawImage(v.bc,sx,sy);
   const gx0=v.GX,gy0=v.GY;v.GX+=sx;v.GY+=sy;
   for(const d of g.decals){x.globalAlpha=Math.min(1,d.t/4)*.4;disc(bxw(d.x),byw(d.y),d.r*P*.7,'#2a1d0e',1);disc(bxw(d.x),byw(d.y),d.r*P*.4,'#2a1d0e')}x.globalAlpha=1;
+  for(const q of v.glint||[]){const u=(tm*.9+q[2])%3;if(u<.5){x.fillStyle=u<.25?'#ffffff':'#bfe6ff';x.fillRect(q[0]+sx-(u<.25?1:0),q[1]+sy,u<.25?3:2,1)}}
   const ff=Math.abs(Math.floor(tm*3))%2;for(const f of v.flag||[])put(flagS(por,ff),f.x+sx,f.y+sy);
   const S0=isG?sel:null;
   if(isG&&(S0&&S0.type==='tile'||g.tut===0)){x.fillStyle='rgba(255,246,208,.45)';for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)if(g.lv.block[r][c]===0&&!(S0&&S0.c===c&&S0.r===r)){const X=bxw(c),Y=byw(r);for(const[ox,oy,dx,dy]of[[1,1,1,1],[P-2,1,-1,1],[1,P-2,1,-1],[P-2,P-2,-1,-1]]){x.fillRect(X+ox,Y+oy,1,1);x.fillRect(X+ox+dx,Y+oy,1,1);x.fillRect(X+ox,Y+oy+dy,1,1)}}}
@@ -1383,6 +1399,9 @@ function renderScene(g,v,ens){
     if(t.lvl>=3&&Math.floor(tm*5+t.c*3)%9===0){const o=sOff(5,-9);pxl(bxw(t.x)+o.x,byw(t.y)+o.y,'#fff6c8')}}
   const frozen=g.freezeT>0;
   if(isG&&!g.over)for(const t of tw)if(canAfford(t))upArrow(bxw(t.x),byw(t.y),tm+t.x*.37);
+  if(isG&&g.clearing)for(const d of g.clearing){const X=bxw(d.c+.5),Y=byw(d.r+.5),q=Math.min(1,d.clr.t/d.clr.T),w=16,top=d.k==='tree'?-24:-16;
+    urect(X,Y,-w/2-1,top-1,w+2,5,'#1a1206');urect(X,Y,-w/2,top,w,3,'#4a3a20');urect(X,Y,-w/2,top,Math.max(1,Math.round(w*q)),3,'#ffd84a');urect(X,Y,-w/2,top,Math.max(1,Math.round(w*q)),1,'#fff6c8');
+    const sw=Math.floor(tm*6)%2,ax=-w/2-6;urect(X,Y,ax+2,top-2+sw,1,6,'#7c4c24');urect(X,Y,ax,top-2+sw,3,3,'#d6d0c2');urect(X,Y,ax,top-2+sw,1,3,'#57524a')}
   const drawE=e=>{const air=e.air,dir=dirOf(e.ang),f=Math.abs(e.k==="dr"?Math.floor(tm*14):Math.floor(tm*6+(e.wob||0)))%2,s=enemyS(e.k,dir,f,por),X=bxw(e.x),Y=byw(e.y),rp=Math.round(e.def.r*P);
     let lift=0;if(air){lift=6+Math.round(Math.sin(tm*4+(e.wob||0)))}
     shadowE(X,Y+(air&&!por?3:0),Math.max(3,rp-(air?2:0)),Math.max(2,Math.round(rp*.55)),air?.22:.3);
