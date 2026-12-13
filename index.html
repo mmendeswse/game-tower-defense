@@ -1349,7 +1349,7 @@ function overlay(h){const o=$('#ov');o.innerHTML=`<div class="card win">${h}</di
 function closeOv(){$('#ov').classList.add('hidden')}
 function volHtml(){const row=(k,l)=>{const v=Math.round((S[k]??1)*100);return`<label class="vrow"><span>${l}</span><input type="range" min="0" max="100" step="5" value="${v}" data-vol="${k}" aria-label="Volume: ${l}"><b>${v?v+'%':'mudo'}</b></label>`};return`<div class="vols">${row('vfx','Efeitos')}${row('vmus','Música')}</div>`}
 function setPause(p){if(!G||G.over)return;G.paused=p;if(p)overlay(`<h2>Pausado</h2><p>Fase ${G.i+1} · ${G.lv.name}${G.mode==='n'?'':' · '+MODES[G.mode].name}</p><div class="cols"><button class="pri" data-act="resume">Continuar</button><button data-act="retry">Reiniciar</button></div><div class="cols"><button data-act="save">Salvar e sair</button><button data-act="info">Info dos inimigos</button></div>${volHtml()}${(innerHeight>innerWidth||S.land)?`<div class="cols opt"><button data-act="orot">Tela: ${ROTON?'deitada':'em pé'}</button></div>`:''}`);else closeOv()}
-function quitToMenu(){G=null;cancelAnimationFrame(raf);show('menu');renderMenu()}
+function quitToMenu(){closeOv();if(G)G.paused=false;G=null;cancelAnimationFrame(raf);show('menu');renderMenu()}
 
 /* ---------- panel: round menus around the tapped spot ---------- */
 function select(s){sel=s;panelKey='';renderPanel()}
@@ -1502,13 +1502,13 @@ $('#ov').addEventListener('click',ev=>{
   else if(a==='retry'&&G)startLevel(G.i,G.mode);
   else if(a==='next'&&G)startLevel(G.i+1,G.mode);
   else if(a==='map')quitToMenu();
-  else if(a==='save'){saveRun();quitToMenu();toast('Partida salva neste aparelho')}
+  else if(a==='save'){try{saveRun()}catch(e){console.error(e)}quitToMenu();toast('Partida salva neste aparelho')}
   else if(a==='info')showInfo(G&&G.paused?'pause':'menu');
   else if(a==='back'){if(G&&G.paused)setPause(true);else closeOv()}
   else if(a==='close')closeOv();
   else if(a==='pname'){const v=cleanName(($('#pname')||{}).value);if(!v){const i=$('#pname');if(i){i.focus();i.classList.add('bad')}return}S.name=v;persist();closeOv();renderMenu();sfx('coin')}
   else if(a==='orot'){toggleRot();setPause(true)}
-  else if(a==='res'){G=null;cancelAnimationFrame(raf);renderRes();show('research')}
+  else if(a==='res'){closeOv();G=null;cancelAnimationFrame(raf);renderRes();show('research')}
 });
 document.addEventListener('keydown',ev=>{
   if(!G||$('#game').classList.contains('hidden'))return;
