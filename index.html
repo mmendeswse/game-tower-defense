@@ -115,6 +115,7 @@ details li{margin:7px 0}
 #waveBtn small{color:#3a1800;font-size:15px;text-shadow:none;margin-top:4px;font-weight:700}
 #waveBtn.hl{animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{box-shadow:0 0 0 3px var(--ol),0 0 0 7px #fff,inset -4px -4px 0 #a2480c,inset 4px 4px 0 #ffd07a}}
+#snd,#mus{display:none!important}
 #tip{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--st) + 88px);z-index:4;padding:10px 18px;width:max-content;max-width:min(560px,calc(100% - 40px));font-size:16px;pointer-events:none;text-align:center}
 #tip:empty{display:none}
 #tip b{color:#ffd84a;font-weight:600}
@@ -1049,7 +1050,7 @@ function renderPanel(){
   const tip=$('#tip'),rad=$('#radial');
   let th='';
   if(G.over)th='';
-  else if(!sel)th=G.tut>=0&&G.tut!==1?TUT[G.tut]:(G.waveNo<G.waves.length?waveInfo():'');
+  else if(!sel)th=G.tut>=0&&G.tut!==1?TUT[G.tut]:'';
   else if(sel.type==='target')th='<b>Ataque aéreo:</b> toque no mapa onde quer o bombardeio. Toque no botão de novo para cancelar.';
   if(tip.innerHTML!==th){tip.innerHTML=th;tip.classList.remove('fade');void tip.offsetWidth;tip.classList.toggle('fade',!!th&&!sel&&G.tut<0&&tip.style.top!=='auto')}
   if(!sel||sel.type==='target'||G.over){rad.innerHTML='';return}
