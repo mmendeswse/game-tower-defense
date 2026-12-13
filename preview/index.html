@@ -2366,7 +2366,7 @@ const REGFAUNA={vila:['chick','cat','chick','cat','chick'],forest:['deer','rabbi
 
 /* ---------- water life sprites: frog, heron, dolphin, turtle from above, jellyfish, sailboat, rowboat, bat ---------- */
 const FROG=[["....ee.","...GGGe",".GGGGGG","GgGGGWW","gg.gg.."],["....ee.","...GGGe",".GGGGGG","GgGGWWW","gg.gg.."],["...ee..","..GGGGe","gGGGGWW","g.....g"]];
-const frogS=(por,fl,f)=>critS('frog'+f,FROG[f],{G:'#5aa83a',g:'#3a7a2a',e:'#1a1210',W:f===1?'#f4f0a0':'#d8e8a8'},3,4,por,fl);
+const frogS=(por,fl,f)=>critS('frog'+f,FROG[f],{G:'#72c83e',g:'#2e6a22',e:'#1a1210',W:f===1?'#fff4a0':'#e0f0a8'},3,4,por,fl);
 const HERON=[".....kk....","....GGWWy..","....GWWW.YYY",".....WW....",".....GG....","....GGG....","...GGGGG...","..GGgGGG...",".GGggGG....","Gg.GGG.....","....L......","....L......","....L......","...LL......","...L.L....."];
 const heronS=(por,fl,f)=>critS('heron'+f,f?graze(HERON,4,4):HERON,{G:'#8a96a8',g:'#5a6678',W:'#f4f6f8',k:'#2a2e38',y:'#e8b030',Y:'#e8b030',L:'#c8a050'},4,14,por,fl);
 const DOLPH=["......F.........",".....FF.........","T..GGGGGGGGG....","TTGGGGGGGGGGGGe.","T.wwwwwwwwGGGGGGb","....ww....w......"];
@@ -2420,7 +2420,8 @@ function regAmb(v,lv,dist,WSD,items,R,ok){const k=v.reg.k,{BW,BH,GX,GY}=v,wl=v.w
   const inB=(x,y,m)=>x>m&&y>m&&x<BW-m&&y<BH-m;
   const pick=(f,n,tries)=>{const out=[];for(let t=0;t<(tries||600)&&out.length<n;t++){const x=R()*BW,y=R()*BH;if(f(x,y)&&!out.some(q=>Math.hypot(q[0]-x,q[1]-y)<20))out.push([x,y])}return out};
   if(WSD){const fresh=k==='farm'||k==='vila'||k==='forest';
-    if(fresh){for(const[x,y]of pick((x,y)=>{const s=WSD(x,y);return s>1.5&&s<5&&dist(x,y)>14&&inB(x,y,10)&&ok(x,y,12)},3+(R()*2|0))){let bw=null,bs=99;for(let a=0;a<8;a++){const X=x+Math.cos(a*.785)*12,Y=y+Math.sin(a*.785)*12,s=WSD(X,Y);if(s<bs){bs=s;bw=[X,Y]}}if(bs<-2)wl.push({t:'frog',x,y,hx:x,hy:y,wx:bw[0],wy:bw[1],st:'sit',w:2+R()*6,fl:(v.por?-(bw[1]-y):(bw[0]-x))<0,ph:R()*6})}
+    if(fresh){for(const[x,y]of pick((x,y)=>{const s=WSD(x,y);return s>1.2&&s<6&&dist(x,y)>12&&inB(x,y,10)&&ok(x,y,10)},3+(R()*2|0))){let bw=null,bs=99;for(let a=0;a<8;a++){const X=x+Math.cos(a*.785)*12,Y=y+Math.sin(a*.785)*12,s=WSD(X,Y);if(s<bs){bs=s;bw=[X,Y]}}if(bs<-2)wl.push({t:'frog',x,y,hx:x,hy:y,wx:bw[0],wy:bw[1],st:'sit',w:2+R()*6,fl:(v.por?-(bw[1]-y):(bw[0]-x))<0,ph:R()*6})}
+      for(const[x,y]of pick((x,y)=>{const s=WSD(x,y);return s<-3&&dist(x,y)>14&&inB(x,y,10)},2+(R()*2|0)))wl.push({t:'pad',x,y,ph:R()*6,fl:R()<.5,fr:R()<.75});
       for(const[x,y]of pick((x,y)=>{const s=WSD(x,y);return s<-1.5&&s>-4.5&&dist(x,y)>18&&inB(x,y,14)},1))wl.push({t:'heron',x,y,w:3+R()*5,st:0,fl:R()<.5,ph:R()*6});
       for(const[x,y]of pick((x,y)=>WSD(x,y)<-2&&inB(x,y,10),3))wl.push({t:'dfly',x,y,hx:x,hy:y,c:DFLY[(R()*3)|0],ph:R()*6,tx:x,ty:y,w:0})}
     if(k==='forest'||k==='vila')for(const[x,y]of pick((x,y)=>WSD(x,y)<-8&&dist(x,y)>14,1))wl.push({t:'turt',x,y,tx:x,ty:y,w:0,fl:R()<.5,ph:R()*6,dv:0});
@@ -2470,6 +2471,10 @@ function wring(x,cx,cy,r,col,al){x.globalAlpha=al;x.fillStyle=col;for(let a=0;a<
 function regDrawWater(v,tm,sx,sy){const x=v.x,por=v.por,k=v.reg.k;
   if(v.surf){x.fillStyle='#ffffff';for(const s of v.surf){const u=(tm*.28-s[2]/9+s[3]*.25)%1,f=u<0?u+1:u;if(f<.1){x.globalAlpha=.8*(1-f*10)*(s[2]<3?.6:1);x.fillRect(s[0]+sx,s[1]+sy,2,1)}}x.globalAlpha=1}
   if(k==='cave'&&v.crit)for(const c of v.crit)if(c.k==='fsh'){x.globalCompositeOperation='lighter';x.globalAlpha=.5+.3*Math.sin(tm*2+c.ph);x.fillStyle='#4ae0d0';const a=Math.round(c.x+sx),b=Math.round(c.y+sy);x.fillRect(a-1,b,3,1);x.fillRect(a,b-1,1,3);x.globalAlpha=1;x.globalCompositeOperation='source-over'}
+  for(const c of v.wl||[])if(c.t==='pad'){const b=Math.sin(tm*1.2+c.ph)*.5,X=Math.round(c.x+sx),Y=Math.round(c.y+sy+b);
+    x.fillStyle='#2e6a22';x.fillRect(X-3,Y-1,7,3);x.fillRect(X-2,Y-2,5,5);x.fillStyle='#4e9a34';x.fillRect(X-2,Y-1,5,2);x.fillRect(X-1,Y-2,3,1);x.fillStyle='#7cc452';x.fillRect(X-1,Y-1,2,1);
+    const nt=sOff(2,1);x.fillStyle='#3a8ac0';x.fillRect(X+nt.x,Y+nt.y,1,1);if(!c.fr&&((c.ph*7)|0)%2===0){x.fillStyle='#f4a8c8';x.fillRect(X,Y-1,2,1);x.fillStyle='#ffffff';x.fillRect(X,Y-2,1,1)}
+    if(c.fr){const cr=(v.day&&v.day.dark>.5)?Math.sin(tm*4+c.ph)>.6:Math.sin(tm*2+c.ph)>.93;put(frogS(por,c.fl,cr?1:0),X,Y);if(cr)wring(x,X,Y+1,4+Math.sin(tm*8)*1,'#e8f6ff',.4)}}
   for(const c of v.wl||[]){
     if(c.t==='jelly'){const s=jellyS(c.i),pu=Math.sin(c.ph*2.2),X=Math.round(c.x+sx),Y=Math.round(c.y+sy);x.globalAlpha=.75;
       for(let t=0;t<3;t++)for(let j=1;j<6;j++){const o=sOff(-2+t*2+Math.round(Math.sin(tm*2+j*.8+t+c.ph)*.7),1+j+(pu>0?0:-1));x.fillStyle=s.col[j<3?0:2];x.fillRect(X+o.x,Y+o.y,1,1)}
@@ -2563,7 +2568,7 @@ function regBeds(rk,v,t){if(!BEDS)return;
   if(BEDS.drone)BEDS.drone.g.gain.setTargetAtTime(rk==='cave'?.035:0,t,1)}
 function regAmbTick(rk,v,L,rain){if(!rk||rk==='farm')return;const day=L.dark<.4,night=L.dark>.55,R=Math.random();
   const call=(k,key,gap)=>soft(key,gap,q=>regCall(k,q));
-  if((v.wl||[]).some(c=>c.t==='frog')&&R<(night?.12:.03))call('frog','frog',night?1.6:5);
+  if((v.wl||[]).some(c=>c.t==='frog'||(c.t==='pad'&&c.fr))&&R<(night?.12:.03))call('frog','frog',night?1.6:5);
   if(rk==='beach'){if(day&&R<.05)call('gull','gull',4);if(R>.985)call('crab','crab',8)}
   if(rk==='forest'){if(night&&R<.03)call('owl','owl',7);if(day&&R<.025)call('wood','wood',9);if(day&&R>.992)call('bear','bear',25)}
   if(rk==='vila'){if(day&&R<.012)call('bell','vbell',30);if(day&&R>.975)call('anvil','anvil',10)}
