@@ -1647,6 +1647,9 @@ const COW=["............c..c.","...........EWWWWE","..WWWWWWWWWWWWeWW",".tWBBBWW
 const HEN=[".....rr.","....WWeO","..HWWWW.","WHWWWWW.","WwWHwWw.",".wwwww..","..o..o.."];
 const RAB=["......Bb.","......Bb.",".....BBBB","..BBBBBeB","tBBBBBBBn",".bBBBBbb.","..b...bb."],RABH=[".......Bb","......BB.",".....BBBB","tBBBBBBeB",".BBBBBBBn","bb....bb.","........."];
 const DEER=[".........A.A",".........AAA",".........DDE","........DDDe",".DDDDDDDDDDn","tDDsDDsDDDd.","tDDDDDDDDd..",".dDDDDDDDd..",".L.L...L.L..",".L.L...L.L..",".k.k...k.k.."];
+const BEAR=["..........E..E..","...BBBBBB.BBBB..","..BBBBBBBBBBBBeB",".BBBBBBBBBBBBBmn",".BBBBBBBBBBBBmm.",".BBBBBBBBBBBB...",".bBBBBBBBBBBb...","..bbBb...bBbb...","..BB.BB..BB.BB..","..kk.kk..kk.kk.."];
+const LION=["..........MMMM..",".........MMMMMM.",".........MMYYeY.","t.YYYYYYYMMYYYmn","tYYYYYYYYMMYYYm.",".YYYYYYYYYMMM...",".yYYYYYYYYYy....","..Y.Y.....Y.Y...","..k.k.....k.k..."];
+const JAG=["...........O.O..","..........OOOOO.",".tOOoOOOoOOOOeOn","t.OoOOoOOOoOOOmm","..OOOoOOoOOOO...","..wwwwwwwwww....","..O.O.....O.O...","..k.k.....k.k..."];
 const CRIT={
   sheep:{f:[SHEEP,legs(SHEEP,"...L.L..L.L....","...k.k..k.k...."),graze(SHEEP,11,2)],
     p:{W:'#f6f1e2',H:'#ffffff',w:'#d4cab2',s:'#aea28a',F:'#3e3028',f:'#6a5848',e:'#f6f2e6',E:'#5a4a3e',L:'#4a3a30',k:'#2a2018'},ax:6,ay:9,sp:4,rad:11},
@@ -1667,9 +1670,6 @@ const CRIT={
   duck:{f:[["....GG.","....GeY",".WWWWG.","WWWWWW.",".wwww.."],["....GG.","....GeY",".WWWWG.","WWWWWW.","..www.."]],
     p:{G:'#2e8a3e',e:'#1a1612',Y:'#f0a028',W:'#c8b490',w:'#9c8664'},ax:3,ay:3,sp:3,rad:12}
 };
-const BEAR=["..........E..E..","...BBBBBB.BBBB..","..BBBBBBBBBBBBeB",".BBBBBBBBBBBBBmn",".BBBBBBBBBBBBmm.",".BBBBBBBBBBBB...",".bBBBBBBBBBBb...","..bbBb...bBbb...","..BB.BB..BB.BB..","..kk.kk..kk.kk.."];
-const LION=["..........MMMM..",".........MMMMMM.",".........MMYYeY.","t.YYYYYYYMMYYYmn","tYYYYYYYYMMYYYm.",".YYYYYYYYYMMM...",".yYYYYYYYYYy....","..Y.Y.....Y.Y...","..k.k.....k.k..."];
-const JAG=["...........O.O..","..........OOOOO.",".tOOoOOOoOOOOeOn","t.OoOOoOOOoOOOmm","..OOOoOOoOOOO...","..wwwwwwwwww....","..O.O.....O.O...","..k.k.....k.k..."];
 const FISH=["F.FFF.","FFFFFe","F.FFF."],FIN=["....K","...Gg","..GGg",".GGGg","GGGGg"],BIRD=[["W.......W","wW.....Ww",".wWWKWWw.","...wWw...","....K...."],[".........",".........","wwWWKWWww","...wWw...","....K...."]],HUT=[".......CC....","....rrrCCr...","...rRrrRrrr..","..rrrrrrrrrr.",".RRRRRRRRRRRR","..WWWWWWWWW..","..WbbWWWDDW..","..WbbWWWDDW..","..WWWWWWDdW..","..sssssssss.."],CHIM=["CC","CC","Cc","Cc"];
 const fishS=(por,fl,c)=>critS('fish'+c,FISH,{F:c,e:'#1a1612'},3,1,por,fl),finS=(por,fl)=>critS('fin2',FIN,{K:'#5c6878',G:'#5c6878',g:'#9aa6b4'},2,4,por,fl),birdS=(por,f)=>sp('bird2'+f+por,()=>spr(gshade(gstr(BIRD[f],{W:'#ffffff',w:'#c4cad4',K:'#5a6070'})),4,2,{up:1,por,olc:'#3a3e48'}));
 const hutOld=por=>sp('hut'+por,()=>spr(gstr(HUT,{r:'#d2a24c',R:'#9c6e2a',C:'#8a7e72',W:'#f2e6cc',b:'#6cc8ff',D:'#6b4422',d:'#ffe08a',s:'#b9a582'}),6,9,{up:1,por,olc:'#2a1a0e'}));
