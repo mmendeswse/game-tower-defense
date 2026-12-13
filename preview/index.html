@@ -12,11 +12,11 @@
 <meta name="application-name" content="Game">
 <meta name="theme-color" content="#151a14">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="manifest.webmanifest?v=5">
-<link rel="apple-touch-icon" href="icon-180.png?v=5">
-<link id="fav" rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v=5">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=5">
-<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=5">
+<link rel="manifest" href="manifest.webmanifest?v=6">
+<link rel="apple-touch-icon" href="icon-180.png?v=6">
+<link id="fav" rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v=6">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=6">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -56,6 +56,7 @@ small{font-size:14px;color:var(--mut)}
 .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .seg{display:inline-flex;gap:10px}
 .seg button.on{background:#f08a24;box-shadow:0 0 0 3px var(--ol),inset -4px -4px 0 #a2480c,inset 4px 4px 0 #ffd07a}
+.mdesc{margin:8px 0 0;font:600 14px/1.35 system-ui,-apple-system,sans-serif;color:#f8e2b0;text-shadow:0 1px 0 #2e1808;min-height:19px}
 .starc{font-size:19px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px}
 .starc img{width:22px;height:22px}
 .starc b{color:var(--gold)}
@@ -138,6 +139,8 @@ details li{margin:7px 0}
 .rb.can:not(.pick){background:#3c9a3a;box-shadow:0 0 0 3px var(--ol),0 0 0 6px #ffd84a,inset -4px -4px 0 #1d5a1d,inset 4px 4px 0 #9fe07c;animation:canb 1.2s steps(2) infinite}.rb.can .pr{color:#ffe36a}
 @keyframes canb{50%{box-shadow:0 0 0 3px var(--ol),0 0 0 6px #fff6c0,inset -4px -4px 0 #1d5a1d,inset 4px 4px 0 #9fe07c}}
 @keyframes blink2{50%{box-shadow:0 0 0 3px var(--ol),0 0 0 7px #ffd84a,inset -4px -4px 0 #6e3a16,inset 4px 4px 0 #eab070}}
+.rb .nm{position:absolute;left:50%;top:-22px;transform:translate(-50%,-100%);background:#2e1808;color:#f8e2b0;font:700 12px/1.2 system-ui,-apple-system,sans-serif;padding:3px 7px;border-radius:5px;white-space:nowrap;box-shadow:0 0 0 2px #7c4820;pointer-events:none;z-index:5}.rb .nm.lo{top:-6px}.rb.lock .nm{color:#c9b89a}
+#game.c5 .rb .nm,#game.rails .rb .nm{font-size:11px;padding:2px 5px}
 .rb .ok{position:absolute;right:-8px;top:-8px;width:26px;height:26px}
 .rb .vs{position:absolute;top:-18px;width:38px;height:38px;z-index:4;display:flex;align-items:center;justify-content:center;background:#f8e2b0;border-radius:50%;box-shadow:0 0 0 2px #2e1808,0 0 0 4px #c27e40,inset -2px -2px 0 #d8b47a;pointer-events:none}
 .rb .vs.vl{right:calc(100% - 16px)}.rb .vs.vr{left:calc(100% - 16px)}
@@ -242,7 +245,7 @@ html.rot #app{inset:auto;left:0;top:0;width:var(--rw);height:var(--rh);transform
   </div>
   <div class="wrap">
     <div class="row">
-      <div class="seg" role="group" aria-label="Dificuldade"><button id="mN">Normal</button><button id="mH">Elite</button></div>
+      <div class="seg" role="group" aria-label="Dificuldade"><button id="mE">Fácil</button><button id="mN">Normal</button><button id="mH">Elite</button></div><p id="mDesc" class="mdesc"></p>
       <span class="starc win"><img data-pic="star" alt="">Estrelas: <b id="starFree">0</b> livres de <span id="starTot">0</span></span>
       <button id="goRes">Pesquisa</button>
       <button id="infoM">Info dos inimigos</button>
@@ -313,11 +316,11 @@ const DEMO=/[?&]demo=/.test(location.search);
 /* ---------- save ---------- */
 function loadSave(){
   let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  const s={stars:{n:Array(NL).fill(0),h:Array(NL).fill(0)},res:{},mode:'n',tut:0,snd:0,mus:0,vfx:1,vmus:1,name:'',run:null};
+  const s={stars:{e:Array(NL).fill(0),n:Array(NL).fill(0),h:Array(NL).fill(0)},res:{},mode:'n',tut:0,snd:0,mus:0,vfx:1,vmus:1,name:'',run:null};
   if(d&&typeof d==='object'){
-    for(const m of['n','h'])if(d.stars&&Array.isArray(d.stars[m]))d.stars[m].forEach((v,i)=>{if(i<NL)s.stars[m][i]=Math.max(0,Math.min(3,v|0))});
+    for(const m of['e','n','h'])if(d.stars&&Array.isArray(d.stars[m]))d.stars[m].forEach((v,i)=>{if(i<NL)s.stars[m][i]=Math.max(0,Math.min(3,v|0))});
     if(d.res&&typeof d.res==='object')for(const k in d.res)s.res[k]=Math.max(0,Math.min(3,d.res[k]|0));
-    if(d.mode==='h')s.mode='h';if(d.tut)s.tut=1;if(d.snd===1||d.snd===2)s.snd=d.snd;if(d.mus===1)s.mus=1;
+    if(d.mode==='h'||d.mode==='e')s.mode=d.mode;if(d.tut)s.tut=1;if(d.snd===1||d.snd===2)s.snd=d.snd;if(d.mus===1)s.mus=1;
     const vol=v=>typeof v==='number'&&isFinite(v)?Math.max(0,Math.min(1,Math.round(v*20)/20)):null;
     s.vfx=vol(d.vfx)??[1,.45,0][s.snd];s.vmus=vol(d.vmus)??(s.mus?0:1);
     if(typeof d.name==='string')s.name=cleanName(d.name);
@@ -349,7 +352,9 @@ const RES=[
 const RCOST=[1,2,3];
 const rl=k=>S.res[k]||0;
 const sum=a=>a.reduce((x,y)=>x+y,0);
-const totalStars=()=>sum(S.stars.n)+sum(S.stars.h);
+const totalStars=()=>S.stars.n.reduce((a,v,i)=>a+Math.max(v,S.stars.e[i]),0)+sum(S.stars.h);
+// three ways to play, as in most games of the kind: fewer lives and dearer towers as it gets harder
+const MODES={e:{name:'Fácil',lives:30,hp:.72,cost:.9,txt:'30 vidas, inimigos mais fracos e torres 10% mais baratas.'},n:{name:'Normal',lives:20,hp:1,cost:1,txt:'20 vidas. O jeito pensado para a primeira vez.'},h:{name:'Elite',lives:10,hp:1.5,cost:1.08,txt:'10 vidas, inimigos mais fortes e blindados, torres 8% mais caras.'}};
 const spentStars=()=>RES.reduce((a,x)=>{let s=0;for(let i=0;i<rl(x.k);i++)s+=RCOST[i];return a+s},0);
 const freeStars=()=>totalStars()-spentStars();
 
@@ -425,9 +430,10 @@ function genWaves(L){
     if(L>=2&&w>=4)pool.push('cm');
     if(L>=5&&w>=6)pool.push('cm');
     if(L>=3&&w>=3)pool.push('ap');
-    const count=6+Math.floor(w*1.6)+L,list=[];
+    const tankW=v=>v>=3&&v%3===0&&(L>=2||v>=5);
+    let count=6+Math.floor(w*1.6)+L;if(w<2)count-=2-w;if(tankW(w-1))count=Math.round(count*.8);const list=[];
     for(let i=0;i<count;i++)list.push({t:pool[Math.floor(R()*pool.length)],gap:.55+R()*.45});
-    if(w>=3&&w%3===0&&(L>=2||w>=5))for(let k=0;k<1+Math.floor((w+L)/6);k++)list.push({t:'tq',gap:1.6});
+    if(tankW(w))for(let k=0;k<1+Math.floor((w+L)/6);k++)list.push({t:'tq',gap:1.6});
     if(w===n-1)list.push({t:'bs',gap:2});
     out.push(list);
   }
@@ -456,6 +462,8 @@ function buildLevel(i,fresh){
   const wet=(x,y)=>water.some(w=>w.t==='pond'?((x-w.x)/w.rx)**2+((y-w.y)/w.ry)**2<1:w.t==='moat'?Math.abs(Math.hypot(x-w.x,y-w.y)-w.r)<w.w/2:sd(w.pts,x,y)<w.w/2);
   const bridges=(L.bridges||[]).map(b=>({c:b[0],r:b[1],o:b[2]}));
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(!wet(c+.5,r+.5))continue;if(!block[r][c])block[r][c]=4;else if(block[r][c]===1){const h=(c>0&&block[r][c-1]===1)||(c<COLS-1&&block[r][c+1]===1);bridges.push({c,r,o:h?'h':'v',w:1})}}
+  // the castle at the end of the road covers the tiles around it: no tower goes on top of it
+  {const[bc,br]=LP[0][LP[0].length-1];for(let r=br-1;r<=br;r++)for(let c=bc-1;c<=bc+1;c++)if(r>=0&&c>=0&&r<ROWS&&c<COLS&&!block[r][c])block[r][c]=5}
   const R=rng(1234+i*71),deco=[];let tries=0;
   while(deco.length<54&&tries<1100){tries++;const c=Math.floor(R()*COLS),r=Math.floor(R()*ROWS);if(block[r][c]||(i===0&&c===7&&r===6))continue;if(Math.abs(c-LP[0][LP[0].length-1][0])<=1&&Math.abs(r-LP[0][LP[0].length-1][1])<=1){R();R();continue}block[r][c]=2;const q=R();deco.push({c,r,k:q<.2?'rock':q<.52?'tree':q<.62?'hut':q<.66?'log':q<.71?'stump':q<.77?'crate':q<.82?'barrel':q<.87?'hay':q<.94?'flor':'mush',s:R()})}
   const e0=LP[0][LP[0].length-1],lv={i,name:L.name,paths,block,deco,water,bridges,base:{c:e0[0],r:e0[1]}};
@@ -605,7 +613,14 @@ const castleS=por=>sp('castle'+por,()=>spr(castleG(),13,25,{up:1,por,bev:.15,olc
 /* each tower has its own base shape, material and a badge with its symbol, so they are told apart at a glance */
 const EMB={mg:["W.W.W","W.W.W","W.W.W","Y.Y.Y"],cn:["...Y.",".WWY.","WWWW.","WWWW.",".WW.."],cr:["W.W.W",".WWW.","WWWWW",".WWW.","W.W.W"],
   sn:["..W..",".W.W.","WW.WW",".W.W.","..W.."],ts:["...W.","..W..",".WWW.","..W..",".W..."],ms:["..W..",".WWW.",".WWW.","WWWWW","Y.Y.Y"]};
-function baseS(k,lvl,por){return sp('b'+k+lvl+por,()=>{const g=grid(19,19),D=T[k];
+function baseS(k,lvl,por){return sp('b'+k+lvl+por,()=>{const g=grid(23,23),D=T[k],O=3.5;
+  // a round cobblestone plinth under every tower, the same for all, so towers read as towers
+  for(let y=0;y<23;y++)for(let x=0;x<23;x++){const ex=x+.5-11.5,ey=y+.5-11.5,ax=Math.abs(ex),ay=Math.abs(ey);if(ax>10.6||ay>10.6||ax+ay>15.2)continue;
+    const cx=Math.floor((x+(Math.floor(y/3)&1?1.5:0))/3),cy=Math.floor(y/3),h=((cx*73856093)^(cy*19349663))>>>0,mort=(y%3===2)||((x+(Math.floor(y/3)&1?1:0))%3===2);
+    let c=mort?'#5e574c':['#a39c8e','#b3ac9c','#968f81','#aaa394'][h%4];if(!mort&&(ex+ey<-9))c='#c9c2b2';if(!mort&&ex+ey>10)c='#7d766a';
+    if(ax+ay>14.2||ax>9.8||ay>9.8)c=ey>2?'#5a5246':'#857e70';gset(g,x,y,c)}
+  // a band in the tower's colour; gold when the tower is at the top level
+  for(let y=0;y<23;y++)for(let x=0;x<23;x++){const r=Math.hypot(x+.5-11.5,y+.5-11.5);if(r>8.2&&r<9.3)gset(g,x,y,lvl>=3?((x+y)%2?'#ffd84a':'#e0a42a'):lvl>=2?D.color:mix(D.color,'#5e574c',.45))}
   for(let y=0;y<16;y++)for(let x=0;x<16;x++){const dx=Math.abs(x+.5-8),dy=Math.abs(y+.5-8),rr=Math.hypot(x+.5-8,y+.5-8);let c=null;
     if(k==='mg'){if(dx+dy>13.6)continue;const row=y>>1,bag=((x+(row&1?2:0))>>2);c=(y%2===1||(x+(row&1?2:0))%4===3)?'#8a7340':(bag+row)%2?'#d9c08a':'#c9ae74';if(dx<4.6&&dy<4.6)c='#5a4a2a'}
     else if(k==='cn'){if(rr>7.7)continue;const row=y>>2,off=row&1?2:0,mort=y%4===3||(x+off)%4===3;c=mort?'#6b665c':(((x+off)>>2)+row)%2?'#958f82':'#a19a8c';if(rr>6.3)c=rr>7.1?'#a3400e':'#e0793a'}
@@ -613,14 +628,11 @@ function baseS(k,lvl,por){return sp('b'+k+lvl+por,()=>{const g=grid(19,19),D=T[k
     else if(k==='sn'){if(dx>7.6||dy>7.6)continue;c=x%4===0?'#4a2f17':(y%5===2?'#8a5a2c':'#9a6a38');if(dx>6.2||dy>6.2)c=(x+y)%3?'#2f6b2a':'#4c8a34';if(dx>6.2&&dy>6.2)c='#2a1a0e'}
     else if(k==='ts'){if(rr>7.7)continue;c=rr>6.4?((Math.round(Math.atan2(y-8,x-8)*4)%2)?'#a98cff':'#6a50c8'):'#4b4870';if(rr<6.4&&rr>5.6)c='#2e2b4a'}
     else{if(dx>7.6||dy>7.6||dx+dy>14)continue;c=(dx>6.2||dy>6.2)?(((x+y)>>1)%2?'#ffd84a':'#2a2a2a'):(x+y)%6===0?'#7a8290':'#6b7380'}
-    if(lvl>=3&&(k==='cn'||k==='ts'?rr>7.1:k==='cr'?dx+dy*.5>7.6:dx>7.1||dy>7.1))c='#ffd84a';
-    gset(g,x,y,c)}
-  gcirc(g,8,8,4.2,mix(D.dark,'#000000',.25));gcirc(g,8,8,3.1,D.dark);
-  for(let i=0;i<lvl;i++)grect(g,1+i*3,14,2,2,'#ffd84a');
-  // badge
-  gcirc(g,14.5,14.5,4.4,'#2e1808');gcirc(g,14.5,14.5,3.7,D.color);gcirc(g,14.5,14.5,3.1,D.dark);
-  const E5=EMB[k];for(let y=0;y<E5.length;y++)for(let x=0;x<5;x++){const ch=E5[y][x];if(ch!=='.')gset(g,12+x,12+y+(E5.length<5?1:0),ch==='Y'?'#ffd84a':'#ffffff')}
-  return spr(g,8,8,{up:1,por,bev:.18})})}
+    gset(g,x+O,y+O,c)}
+  gcirc(g,11.5,11.5,4.2,mix(D.dark,'#000000',.25));gcirc(g,11.5,11.5,3.1,D.dark);
+  // level studs on the front of the plinth: bronze, silver, gold
+  const sc=['#e09a5a','#eef3f8','#ffd84a'][Math.max(0,Math.min(2,lvl-1))];for(let i=0;i<lvl;i++){const x=Math.round(11.5+(i-(lvl-1)/2)*3.2)-1;grect(g,x,20,2,2,sc);gset(g,x,20,'#ffffff')}
+  return spr(g,11.5,11.5,{up:1,por,bev:.16})})}
 function domeS(k,lvl,por){return sp('d'+k+lvl+por,()=>{const D=T[k],r=k==='cn'?4.6:k==='sn'?3.4:3.9,n=Math.ceil(r*2)+1,g=grid(n,n),c=n/2;
   gcirc(g,c,c,r,D.color);gcirc(g,c+.6,c+.6,r*.55,mix(D.color,D.dark,.35));gset(g,c-1.6,c-1.6,mix(D.color,'#ffffff',.6));
   if(lvl>=3)gset(g,c,c,'#ffd84a');return spr(g,c,c,{bev:.35,por})})}
@@ -856,7 +868,7 @@ function towerPic(k,lvl){const[c,x]=mk(24,24),prev=V;V={x,por:false,GX:0,GY:0};d
 function iconCanvas(cvs,k,lvl){const t=picCanvas('ti_'+k);cvs.width=t.width;cvs.height=t.height;cvs.getContext('2d').drawImage(t,0,0)}
 function drawTowerAt(k,lvl,bx,by,ang,time,kick,drop){
   const por=V.por,o=sOff(0,-(drop||0));bx+=o.x;by+=o.y;
-  shadowE(bx,by+(por?0:1),8,4,.28);put(baseS(k,lvl,por),bx,by);
+  shadowE(bx,by+(por?0:2),11,5,.3);put(baseS(k,lvl,por),bx,by);
   if(k==='cr'){const p=Math.floor(time*3)%2;disc(bx,by,6+p,'#9fe6f7',2);const b=sOff(0,-(Math.floor(time*2)%2));put(crystalS(Math.floor(time*1.5)%2,por),bx+b.x,by+b.y);return}
   if(k==='ts'){const f=Math.floor(time*5)%3===0?1:0;if(f)disc(bx,by,7,'#b8a4ff',2);put(coilS(f,por),bx,by);return}
   const dir=((Math.round(ang/(TAU/32))%32)+32)%32,kb=Math.round((kick||0)*1.6);
@@ -888,7 +900,7 @@ function iconPage(){const n=512,k=iconPix();k.style.cssText=`position:fixed;left
 
 /* ---------- menu ---------- */
 function show(id){for(const s of['menu','research','game'])$('#'+s).classList.toggle('hidden',s!==id);if(id==='menu')startHero();else stopHero()}
-function unlocked(i,m){return m==='n'?(i===0||S.stars.n[i-1]>0):S.stars.n[i]>0}
+function unlocked(i,m){return m==='h'?S.stars.n[i]>0:(i===0||S.stars.n[i-1]>0||S.stars.e[i-1]>0)}
 function starStr(n){let h='';for(let i=0;i<3;i++)h+=picImg(i<n?'star':'star0',i<n?'estrela':'');return h}
 // blow a small buffer up onto a canvas by a whole number, cropping evenly
 function blitInt(cvs,src,cssW){const pr=Math.min(3,window.devicePixelRatio||1),W=Math.round((cssW||cvs.clientWidth||src.width*3)*pr),H=Math.round(W*src.height/src.width);
@@ -897,22 +909,22 @@ function blitInt(cvs,src,cssW){const pr=Math.min(3,window.devicePixelRatio||1),W
 const THUMB={};
 function thumbView(i){if(!THUMB[i]){const v=makeView(COLS*P,ROWS*P,0,0,false);paintMap(v,buildLevel(i),false);THUMB[i]=v}return THUMB[i]}
 function renderMenu(){
-  $('#mN').classList.toggle('on',S.mode==='n');$('#mH').classList.toggle('on',S.mode==='h');
+  $('#mE').classList.toggle('on',S.mode==='e');$('#mN').classList.toggle('on',S.mode==='n');$('#mH').classList.toggle('on',S.mode==='h');$('#mDesc').textContent=MODES[S.mode].txt;
   $('#starFree').textContent=freeStars();$('#starTot').textContent=totalStars();
   const m=S.mode;
-  $('#levels').innerHTML=LEVELS.map((L,i)=>{const u=unlocked(i,m);return`<button class="lv${u?'':' lock'}" data-l="${i}" ${u?'':'disabled'}><canvas></canvas><span class="n">Fase ${i+1}${m==='h'?' · Elite':''} · ${8+i} ondas</span><b>${L.name}</b><span class="stars">${u?starStr(S.stars[m][i]):'<em>'+picImg('lock')+' '+(m==='h'?'Vença no Normal para abrir':'Bloqueada')+'</em>'}</span></button>`}).join('');
+  $('#levels').innerHTML=LEVELS.map((L,i)=>{const u=unlocked(i,m);return`<button class="lv${u?'':' lock'}" data-l="${i}" ${u?'':'disabled'}><canvas></canvas><span class="n">Fase ${i+1}${m==='n'?'':' · '+MODES[m].name} · ${8+i} ondas</span><b>${L.name}</b><span class="stars">${u?starStr(S.stars[m][i]):'<em>'+picImg('lock')+' '+(m==='h'?'Vença no Normal para abrir':'Bloqueada')+'</em>'}</span></button>`}).join('');
   document.querySelectorAll('#levels canvas').forEach((cvs,i)=>{const v=thumbView(i);blitInt(cvs,v.bc)});
   document.querySelectorAll('#levels em img').forEach(im=>{im.style.cssText='width:16px;height:18px;vertical-align:-3px'});
   updSnd();renderProf();
 }
 const RANKS=[[0,'Recruta'],[3,'Soldado'],[7,'Cabo'],[12,'Sargento'],[18,'Tenente'],[25,'Capitão'],[32,'Major'],[40,'Coronel'],[46,'General']];
 function rankOf(n){let r=RANKS[0][1];for(const[k,v]of RANKS)if(n>=k)r=v;return r}
-function curLevel(){let i=0;for(let k=0;k<NL;k++)if(unlocked(k,'n'))i=k;const won=S.stars.n.filter(v=>v>0).length;return{i,won}}
+function curLevel(){let i=0;for(let k=0;k<NL;k++)if(unlocked(k,'n'))i=k;const won=S.stars.n.filter((v,k)=>v>0||S.stars.e[k]>0).length;return{i,won}}
 function renderProf(){const p=$('#prof');if(!p)return;const st=totalStars(),{i,won}=curLevel();
   p.innerHTML=S.name?`<img src="${pic('medal')}" alt=""><div><div class="pn">${S.name}</div><div class="pl">${rankOf(st)} · Fase ${i+1} de ${NL} · ${won} vencida${won===1?'':'s'} · ${st} estrela${st===1?'':'s'}</div></div><span class="ed">Trocar nome</span>`
     :`<img src="${pic('medal')}" alt=""><div><div class="pn">Novo jogador</div><div class="pl">Toque aqui para pôr seu nome</div></div>`;
   const cb=$('#contBtn'),r=S.run;cb.classList.toggle('hidden',!r);
-  if(r){const L=LEVELS[r.i];cb.innerHTML=`▶ Continuar<small>Fase ${r.i+1} · ${L.name}${r.mode==='h'?' · Elite':''} · onda ${r.waveNo+1} de ${8+r.i}</small>`}
+  if(r){const L=LEVELS[r.i];cb.innerHTML=`▶ Continuar<small>Fase ${r.i+1} · ${L.name}${r.mode==='n'||!MODES[r.mode]?'':' · '+MODES[r.mode].name} · onda ${r.waveNo+1} de ${8+r.i}</small>`}
   $('#playBtn').textContent=r?'Nova partida':'▶ Jogar'}
 function askName(){overlay(`<h2>${S.name?'Trocar nome':'Novo jogador'}</h2><p>Seu nome aparece na tela inicial com a sua patente e a fase em que você está. Fica guardado neste aparelho.</p><input id="pname" maxlength="16" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Seu nome" value="${S.name}"><div class="cols"><button class="pri" data-act="pname">Salvar</button><button data-act="close">Agora não</button></div>`);
   setTimeout(()=>{const i=$('#pname');if(i)i.focus()},60)}
@@ -1054,7 +1066,7 @@ setInterval(musTick,80);
 let G=null,raf=0,last=0,tile=40,dpr=1,portrait=false,cssW=0,cssH=0,OX=0,OY=0,UP={x:0,y:-1},ROT=0,sel=null,panelKey='',GV=null,SCALE=1;
 const cv=$('#cv'),ctx=cv.getContext('2d');
 const WAVE_GAP=16;
-const dmgMul=()=>1+.08*rl('dmg'),rngMul=()=>1+.06*rl('rng'),costOf=n=>Math.round(n*(1-.06*rl('cost')));
+const dmgMul=()=>1+.08*rl('dmg'),rngMul=()=>1+.06*rl('rng'),costOf=n=>Math.round(n*(1-.06*rl('cost'))*(G&&G.cm||1));
 
 function toScreen(x,y){return portrait?{x:OX+(ROWS-y)*tile,y:OY+x*tile}:{x:OX+x*tile,y:OY+y*tile}}
 const fin=v=>isFinite(v)?v:0;
@@ -1086,14 +1098,14 @@ function layout(){
 new ResizeObserver(()=>{layout();if(G&&sel)renderPanel()}).observe($('#stage'));
 
 function startLevel(i,mode){
-  const lv=buildLevel(i,true),hard=mode==='h';
-  const lives=(hard?10:20)+3*rl('life');
-  G={i,L:i,hard,mode,lv,waves:genWaves(i),waveNo:0,spawners:[],enemies:[],towers:[],shots:[],fx:[],parts:[],decals:[],floats:[],strikes:[],
+  const lv=buildLevel(i,true),hard=mode==='h',M=MODES[mode]||MODES.n;
+  const lives=M.lives+3*rl('life');
+  G={i,L:i,hard,mode,hpm:M.hp,cm:M.cost,lv,waves:genWaves(i),waveNo:0,spawners:[],enemies:[],towers:[],shots:[],fx:[],parts:[],decals:[],floats:[],strikes:[],
      gold:Math.round(250+45*i)+(lv.paths.length>1?180:0)+40*rl('gold'),lives,maxLives:lives,timer:null,speed:1,paused:false,over:false,shake:0,
      cd:{air:0,frz:0,sup:25},freezeT:0,paid:0,seenCamo:0,time:0,kills:0,hover:null,tut:(i===0&&mode==='n'&&!S.tut)?0:-1};
   sel=null;panelKey='';show('game');closeOv();layout();renderPanel();updateHud();
   setSpd();
-  banner('Fase '+(i+1)+' · '+lv.name+(hard?' · Elite':''));
+  banner('Fase '+(i+1)+' · '+lv.name+(mode==='n'?'':' · '+M.name));
   last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
   saveRun();
 }
@@ -1135,13 +1147,13 @@ function callWave(){
   const b=waveBonus();G.timer=null;if(b){G.gold+=b;G.floats.push({x:COLS/2,y:ROWS/2,t:1.1,s:'+'+b,coin:1})}
   startWave();
 }
-function spawnAt(k,w,P,d){const D=E[k],mul=(1+.19*w)*(1+.17*G.L)*(G.hard?1.6:1)*1.3,hp=D.hp*mul,p=posAt(P,Math.max(0,d));
+function spawnAt(k,w,P,d){const D=E[k],mul=(1+.15*w+.0035*w*w)*(1+.17*G.L)*(G.hpm||1)*1.3,hp=D.hp*mul,p=posAt(P,Math.max(0,d));
   G.enemies.push({k,def:D,w,camo:!!D.camo,stunT:0,britT:0,brit:0,hp,max:hp,sp:D.sp,ar:D.ar+(G.hard?1:0),rw:Math.round(D.rw*(1+.03*w)),air:!!D.air,P,d:Math.max(0,d),x:p.x,y:p.y,ang:p.ang,slowT:0,slow:0,flash:.15,dead:false,heal:0,wob:Math.random()*6})}
 function spawn(it,sp){
   const D=E[it.t],paths=G.lv.paths;
   const P=paths[(D.boss||it.t==='tq')?0:(sp.n++)%paths.length];
-  const w=sp.w,mul=(1+.19*w)*(1+.17*G.L)*(G.hard?1.6:1)*1.3;
-  const hp=D.boss?(1000+500*G.L)*(G.hard?1.6:1):D.hp*mul;
+  const w=sp.w,mul=(1+.15*w+.0035*w*w)*(1+.17*G.L)*(G.hpm||1)*1.3;
+  const hp=D.boss?(1000+500*G.L)*(G.hpm||1):D.hp*mul;
   const p=posAt(P,0);
   G.enemies.push({k:it.t,def:D,w,camo:!!D.camo,stunT:0,britT:0,brit:0,hp,max:hp,sp:D.sp,ar:D.ar+(G.hard?1:0),rw:Math.round(D.rw*(1+.03*w)),air:!!D.air,P,d:0,x:p.x,y:p.y,ang:p.ang,slowT:0,slow:0,flash:0,dead:false,heal:D.heal?D.heal*mul:0,wob:Math.random()*6});
 }
@@ -1268,7 +1280,7 @@ function endGame(win){
 function overlay(h){const o=$('#ov');o.innerHTML=`<div class="card win">${h}</div>`;o.classList.remove('hidden')}
 function closeOv(){$('#ov').classList.add('hidden')}
 function volHtml(){const row=(k,l)=>{const v=Math.round((S[k]??1)*100);return`<label class="vrow"><span>${l}</span><input type="range" min="0" max="100" step="5" value="${v}" data-vol="${k}" aria-label="Volume: ${l}"><b>${v?v+'%':'mudo'}</b></label>`};return`<div class="vols">${row('vfx','Efeitos')}${row('vmus','Música')}</div>`}
-function setPause(p){if(!G||G.over)return;G.paused=p;if(p)overlay(`<h2>Pausado</h2><p>Fase ${G.i+1} · ${G.lv.name}${G.hard?' · Elite':''}</p><div class="cols"><button class="pri" data-act="resume">Continuar</button><button data-act="retry">Reiniciar</button></div><div class="cols"><button data-act="save">Salvar e sair</button><button data-act="info">Info dos inimigos</button></div>${volHtml()}${(innerHeight>innerWidth||S.land)?`<div class="cols opt"><button data-act="orot">Tela: ${ROTON?'deitada':'em pé'}</button></div>`:''}`);else closeOv()}
+function setPause(p){if(!G||G.over)return;G.paused=p;if(p)overlay(`<h2>Pausado</h2><p>Fase ${G.i+1} · ${G.lv.name}${G.mode==='n'?'':' · '+MODES[G.mode].name}</p><div class="cols"><button class="pri" data-act="resume">Continuar</button><button data-act="retry">Reiniciar</button></div><div class="cols"><button data-act="save">Salvar e sair</button><button data-act="info">Info dos inimigos</button></div>${volHtml()}${(innerHeight>innerWidth||S.land)?`<div class="cols opt"><button data-act="orot">Tela: ${ROTON?'deitada':'em pé'}</button></div>`:''}`);else closeOv()}
 function quitToMenu(){G=null;cancelAnimationFrame(raf);show('menu');renderMenu()}
 
 /* ---------- panel: round menus around the tapped spot ---------- */
@@ -1319,10 +1331,10 @@ function renderPanel(){
     const R=Math.max(70,tile*1.05),q=R*.72,cx=clamp(p.x,q+90,cssW-q-90),cy=clamp(p.y,q+60,cssH-q-56);
     const pathBtn=(pk,dx)=>{const n=pk==='a'?t.a:t.b,ok=canUp(t,pk),c=ok?upCost(t,pk):0,pick=sel.pick===pk;
       return btn(cx+dx,cy-q,(ok?'':'lock ')+(pick?'pick ':'')+'p'+pk,`data-x="${pk}" ${ok?`data-cost="${c}"`:'data-lock="1"'} aria-label="${D['p'+pk][0]}"`,
-        `<span class="pips">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span><img src="${pic('u_'+t.k+pk)}" alt=""><span class="pr">${ok?c:n>=3?'MÁX':'TRAVADO'}</span>${pick&&ok&&G.gold>=c?`<img class="ok" src="${pic('check')}" alt="">`:''}${n<3?`<span class="vs ${pk==='a'?'vl':'vr'}${ok?'':' off'}"><img src="${gpic(vsOf(t.k,pk,n))}" alt="${E[vsOf(t.k,pk,n)].name}"></span>`:''}`)};
+        `<span class="nm">${ok?D['p'+pk][1][n][0]:D['p'+pk][0]}</span><span class="pips">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span><img src="${pic('u_'+t.k+pk)}" alt=""><span class="pr">${ok?c:n>=3?'MÁX':'TRAVADO'}</span>${pick&&ok&&G.gold>=c?`<img class="ok" src="${pic('check')}" alt="">`:''}${n<3?`<span class="vs ${pk==='a'?'vl':'vr'}${ok?'':' off'}"><img src="${gpic(vsOf(t.k,pk,n))}" alt="${E[vsOf(t.k,pk,n)].name}"></span>`:''}`)};
     h+=pathBtn('a',-q)+pathBtn('b',q);
-    if(!pulse)h+=btn(cx-q,cy+q,'tg',`data-x="tg" aria-label="Alvo"`,`<img src="${pic('aim')}" alt=""><span class="pr">${TG[t.tg|0]}</span>`);
-    h+=btn(cx+q,cy+q,sel.pick==='sell'?'pick sell':'',`data-x="sell" aria-label="Vender"`,`<img src="${pic('coin')}" alt=""><span class="pr">+${sell}</span>${sel.pick==='sell'?`<img class="ok" src="${pic('check')}" alt="">`:''}`);
+    if(!pulse)h+=btn(cx-q,cy+q,'tg',`data-x="tg" aria-label="Alvo"`,`<span class="nm lo">Alvo</span><img src="${pic('aim')}" alt=""><span class="pr">${TG[t.tg|0]}</span>`);
+    h+=btn(cx+q,cy+q,sel.pick==='sell'?'pick sell':'',`data-x="sell" aria-label="Vender"`,`<span class="nm lo">${sel.pick==='sell'?'Toque de novo':'Vender'}</span><img src="${pic('coin')}" alt=""><span class="pr">+${sell}</span>${sel.pick==='sell'?`<img class="ok" src="${pic('check')}" alt="">`:''}`);
     if(sel.pick==='a'||sel.pick==='b'){const pk=sel.pick,n=pk==='a'?t.a:t.b,[pn,ups]=D['p'+pk];
       if(n>=3)info=`<b>${pn} completo</b>Esse caminho já está no máximo.`;
       else if(!canUp(t,pk))info=`<b>${pn} travado</b>Só um dos dois caminhos pode passar do nível 1. Você já escolheu o outro.`;
@@ -1341,7 +1353,7 @@ function renderPanel(){
 function refreshAfford(){if(!G)return;$('#radial').querySelectorAll('[data-cost]').forEach(b=>{const ok=!b.dataset.lock&&G.gold>=+b.dataset.cost;b.classList.toggle('poor',!b.dataset.lock&&!ok);b.classList.toggle('can',ok&&(b.classList.contains('pa')||b.classList.contains('pb')))})}
 function canAfford(t){for(const pk of['a','b'])if(canUp(t,pk)&&G.gold>=upCost(t,pk))return true;return false}
 const UPA=['...#...','..###..','.#####.','..###..','..###..'];
-function upArrow(X,Y,tm){const b=Math.floor(tm*4)%2,oy=-24-b;for(let r=0;r<5;r++)for(let c=0;c<7;c++)if(UPA[r][c]==='#')urect(X,Y,c-4,oy+r-1,3,3,'#1a1206');for(let r=0;r<5;r++)for(let c=0;c<7;c++)if(UPA[r][c]==='#')urect(X,Y,c-3,oy+r,1,1,r<2?'#fff6a0':'#ffd84a')}
+function upArrow(X,Y,tm){const b=Math.floor(tm*4)%2,oy=-26-b;for(let r=0;r<5;r++)for(let c=0;c<7;c++)if(UPA[r][c]==='#')urect(X,Y,c-4,oy+r-1,3,3,'#1a1206');for(let r=0;r<5;r++)for(let c=0;c<7;c++)if(UPA[r][c]==='#')urect(X,Y,c-3,oy+r,1,1,r<2?'#d8ffb0':'#5fd03a')}
 function build(k,c,r){
   const D=T[k],cost=costOf(D.cost);
   if(G.over||G.gold<cost||G.i+1<D.unlock||G.lv.block[r][c]!==0)return false;
@@ -1688,10 +1700,11 @@ function drawSky(v,tm,sx,sy){const x=v.x,por=v.por;
   for(const b of v.birds||[]){const f=Math.floor(tm*6+b.ph)%2,o=sOff(4,14);x.globalAlpha=.18;x.fillStyle='#000';x.fillRect(Math.round(b.x+sx+o.x)-1,Math.round(b.y+sy+o.y),3,1);x.globalAlpha=1;put(birdS(por,f),b.x+sx,b.y+sy)}}
 
 /* ---------- menu wiring ---------- */
+$('#mE').onclick=()=>{S.mode='e';persist();renderMenu()};
 $('#mN').onclick=()=>{S.mode='n';persist();renderMenu()};
 $('#mH').onclick=()=>{S.mode='h';persist();renderMenu()};
 $('#levels').addEventListener('click',ev=>{const b=ev.target.closest('.lv');if(b&&!b.disabled)startLevel(+b.dataset.l,S.mode)});
-$('#playBtn').onclick=()=>{let i=0;for(let k=0;k<NL;k++)if(unlocked(k,'n'))i=k;const first=S.stars.n.findIndex((v,k)=>v===0&&unlocked(k,'n'));startLevel(first>=0?first:i,'n')};
+$('#playBtn').onclick=()=>{let i=0;for(let k=0;k<NL;k++)if(unlocked(k,'n'))i=k;const m=S.mode==='e'?'e':'n',first=S.stars[m].findIndex((v,k)=>v===0&&unlocked(k,m));startLevel(first>=0?first:i,m)};
 $('#contBtn').onclick=()=>{audioInit();resumeRun()};
 $('#prof').onclick=askName;
 $('#infoM').onclick=()=>showInfo('menu');
