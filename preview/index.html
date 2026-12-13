@@ -2095,12 +2095,13 @@ function crysG(v){const W=17,H=19,g=grid(W,H),C=v%2?['#3a1860','#6a2aa0','#a050e
   for(let x=3;x<14;x++){gset(g,x,H-1,STONE[2]);gset(g,x,H-2,STONE[3+(x%2)])}
   prism(5,H-2,9,1,-2);prism(12,H-2,8,1,2);prism(8.5,H-2,15,2,0);prism(10,H-2,6,1,1);return g}
 const crysS=(por,v)=>sp('crys'+v+por,()=>spr(crysG(v),8.5,18,{up:1,por,olc:'#0a0812'}));
-function gmushG(){const g=grid(13,10),cap=['#0e4a5a','#1a7a8a','#2ab8c8','#6ae8e8','#d4fff8'];
-  const one=(cx,cy,r,h)=>{for(let y=Math.floor(cy);y<cy+h;y++)for(let x=Math.floor(cx-.8);x<cx+.8;x++)gset(g,x,y,'#a8d8d0');
-    for(let y=0;y<10;y++)for(let x=0;x<13;x++){const dx=(x+.5-cx)/r,dy=(y+.5-cy)/(r*.7);if(dy>.2||dx*dx+dy*dy>1)continue;ramp(g,x,y,cap,(-dx*.5-dy*.8+.5)*4.2)}
-    gset(g,Math.floor(cx),Math.floor(cy-r*.5),'#ffffff')};
-  one(4,5,3.4,5);one(9.5,7,2.4,3);one(11.5,8.4,1.4,2);return g}
-const gmushS=por=>sp('gmush'+por,()=>spr(gmushG(),6,9,{up:1,por,olc:'#06141a'}));
+function gmushG(){const g=grid(14,13),cap=['#0e4a5a','#1a7a8a','#2ab8c8','#6ae8e8','#d4fff8'];
+  const one=(cx,cy,r,h)=>{for(let y=Math.floor(cy);y<cy+h;y++)for(let x=Math.floor(cx-1);x<cx+1;x++)gset(g,x,y,x<cx-.2?'#c8f0e8':'#86b8b0');
+    for(let y=0;y<13;y++)for(let x=0;x<14;x++){const dx=(x+.5-cx)/r,dy=(y+.5-cy)/r;if(dy>.35||dx*dx+dy*dy>1)continue;
+      if(dy>.05)gset(g,x,y,'#0a3a48');else ramp(g,x,y,cap,(-dx*.6-dy*.9+.35)*4.2)}
+    gset(g,Math.floor(cx-r*.35),Math.floor(cy-r*.55),'#ffffff');if(r>2)gset(g,Math.floor(cx+r*.35),Math.floor(cy-r*.3),'#d4fff8')};
+  one(4.5,6,3.6,6);one(10,8.5,2.6,4);one(12.3,10.4,1.6,2.4);return g}
+const gmushS=por=>sp('gmush'+por,()=>spr(gmushG(),6,12,{up:1,por,olc:'#06141a'}));
 function cartG(){const g=grid(18,15),W=['#3a2414','#5a3a20','#7a5230','#9a6c40'];
   for(let x=0;x<18;x++){gset(g,x,14,'#5a5a66');gset(g,x,13,x%4===1?'#4a3020':'#8a8a96')}
   for(let y=4;y<11;y++)for(let x=2;x<16;x++){const e=x===2||x===15||y===4;ramp(g,x,y,W,e?3:(x%4===0?1:2));if(y===7||y===8)gset(g,x,y,e?'#9aa0a8':'#6a707a')}
@@ -2234,7 +2235,7 @@ const LEAF=['#7a4a1e','#9a5e24','#b8782e','#5a3a1a'].map(RC),SNOW=['#b8c8dc','#e
 /* ---------- the ground of each region ---------- */
 function regGround(k,bx,by,seed){
   if(k==='forest'){const n=vnoise(bx/9,by/9,seed+80),m=vnoise(bx/5,by/5,seed+81);
-    if(n>.63){const h=hsh(bx,by,seed+82);if(n<.65&&h<.5)return GP.d;return h<.3?LEAF[0]:h<.55?LEAF[1]:h<.72?LEAF[2]:h<.86?GP.d:LEAF[3]}
+    if(n>.69){const h=hsh(bx,by,seed+82);if(n<.71&&h<.5)return GP.d;return h<.22?LEAF[0]:h<.42?LEAF[1]:h<.55?LEAF[2]:h<.8?GP.d:h<.9?GP.m:LEAF[3]}
     if(n<.3&&m>.56)return((bx>>1)+(by>>1))&1?GP.h:GP.l;
     const sun=vnoise(bx/15+3,by/15,seed+83);if(sun>.7){const u=(bx+((by>>3)&1)*4)&7,w=by&7,ch=LAWN[w][u];return ch==='h'?GP.t:ch==='l'||ch==='d'?GP.h:GP.l}
     if(hsh(bx>>1,by>>1,seed+84)<.01)return hsh(bx,by,seed+85)<.5?LEAF[2]:RC('#e8e0b0');
@@ -2244,9 +2245,10 @@ function regGround(k,bx,by,seed){
     const h=hsh(bx,by,seed+87);if(h<.05)c=h<.025?GP.l:GP.d;
     if(h>.9985)return RC(h>.9993?'#ffffff':'#f8b8b0');if(h>.997&&h<.9975)return RC('#8a7a6a');
     return c}
-  if(k==='mount'){const sn=vnoise(bx/16,by/16,seed+87)*.75+vnoise(bx/5,by/5,seed+88)*.25;
-    if(sn>.64){if(sn<.665)return hsh(bx,by,seed+89)<.5?SNOW[0]:GP.d;return hsh(bx,by,seed+89)<.04?SNOW[0]:vnoise(bx/4,by/4,seed+90)>.62?SNOW[2]:SNOW[1]}
-    const sc=vnoise(bx/11+7,by/11,seed+91);if(sc>.7){const h=hsh(bx>>1,by>>1,seed+92);return h<.2?SCREE[0]:h<.5?SCREE[1]:h<.7?SCREE[2]:GP.d}
+  if(k==='mount'){const S=(x,y)=>vnoise(x/18,y/18,seed+87)*.85+vnoise(x/6,y/6,seed+88)*.15,sn=S(bx,by);
+    if(sn>.66){if(S(bx,by+2)<=.66)return SNOW[0];if(sn<.675)return hsh(bx,by,seed+89)<.5?SNOW[1]:SNOW[0];return vnoise(bx/5,by/5,seed+90)>.64?SNOW[2]:SNOW[1]}
+    if(sn>.645&&hsh(bx,by,seed+94)<.35)return SNOW[1];
+    const sc=vnoise(bx/9+7,by/9,seed+91);if(sc>.72){const h=hsh(bx,by,seed+92),hy=hsh(bx,by-1,seed+92);if(h<.18)return SCREE[2];if(hy<.18)return SCREE[0];return h<.55?SCREE[1]:GP.d}
     const hb=hsh(bx>>1,by>>1,seed+93);if(hb<.012)return RC(hsh(bx,by,1)<.5?'#c8a0e8':'#9a6ac8');if(hb>.994)return RC('#f4f0e0');
     return null}
   if(k==='cave'){const f=vnoise(bx/10,by/10,seed+94),gg=vnoise(bx/3,by/3,seed+95),cr=Math.abs(vnoise(bx/18,by/18,seed+96)-.5);
