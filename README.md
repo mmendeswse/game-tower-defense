@@ -22,7 +22,8 @@ Cada fase tem de 8 a 15 ondas de inimigos. Cada inimigo que chega ao fim da tril
    - **Mira:** escolhe em quem a torre atira: o **primeiro** da fila, o **último**, o mais **forte** ou o mais **perto**.
    - **Moeda:** vende a torre (devolve 70% do que foi gasto).
    Um toque numa seta já compra a melhoria. A caixa ao lado mostra a próxima melhoria de cada caminho e o preço. Só a venda pede um segundo toque, para confirmar.
-5. Nos apertos, use os poderes nos botões redondos embaixo à esquerda.
+5. Árvores e pedras no meio do campo podem ser limpas: toque nelas e depois no machado. A árvore rende 10 de ouro, a pedra 15, e o espaço fica livre para uma torre.
+6. Nos apertos, use os poderes nos botões redondos embaixo à esquerda.
 
 No alto há uma barra fixa: vidas, ouro e onda à esquerda, o aviso da onda no meio, e tela cheia e pausa à direita. Som e música ficam no menu de pausa. As dicas aparecem embaixo, entre os poderes e o botão Iniciar, sem cobrir o mapa nem os botões.
 
