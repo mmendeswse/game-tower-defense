@@ -1414,7 +1414,7 @@ function renderPanel(){
     const side=cx>cssW/2?`right:${Math.round(cssW-cx+q+66)}px`:`left:${Math.round(cx+q+66)}px`;
     infoPos=cssW<640?`left:${Math.round(clamp(cx,122,cssW-122))}px;${cy>cssH/2?`bottom:${Math.round(cssH-(cy-q-44))}px`:`top:${Math.round(cy+q+50)}px`}`:`${side};top:${Math.round(cy)}px;transform:translateY(-50%)`;
   }
-  const withInfo=sel.type==='deco'||(sel.type==='tile'&&G.tut===1);
+  const withInfo=sel.type==='tile'&&G.tut===1;
   rad.innerHTML=h+(withInfo?`<div class="rinfo win" style="${infoPos}">${info}</div>`:'');
   rad.querySelectorAll('canvas[data-icon]').forEach(c=>iconCanvas(c,c.dataset.icon,1));refreshAfford();
 }
