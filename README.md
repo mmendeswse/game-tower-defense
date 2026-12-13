@@ -4,7 +4,7 @@
 
 <p align="center"><b><a href="https://mmendeswse.github.io/game-tower-defense/">▶ Jogar agora</a></b></p>
 
-Fortim é um jogo de defesa de torres (tower defense) em português, feito para jogar no navegador e pensado para o iPad. O visual é em pixel art, no estilo dos videogames de 16 bits dos anos 90: mapa, torres, inimigos, explosões, botões e letras, tudo desenhado pixel a pixel. Uma coluna de soldados, motos, blindados, tanques, drones, camuflados e transportes avança por uma trilha até a sua base. Você constrói torres ao lado da trilha, melhora as melhores, usa poderes especiais na hora certa e não deixa ninguém passar.
+Fortim é um jogo de defesa de torres (tower defense) em português, feito para jogar no navegador e pensado para o iPad. O visual é em pixel art, no estilo dos videogames de 16 bits dos anos 90: grama com tufos e manchas, trilha de terra com pedrinhas e marcas de roda, contornos escuros, torres, inimigos, explosões, botões e letras, tudo desenhado pixel a pixel. Uma coluna de soldados, motos, blindados, tanques, drones, camuflados e transportes avança por uma trilha até a sua base. Você constrói torres ao lado da trilha, melhora as melhores, usa poderes especiais na hora certa e não deixa ninguém passar.
 
 ![Batalha com torres atirando nos inimigos](screenshots/batalha.png)
 
@@ -14,17 +14,17 @@ Cada fase tem de 8 a 15 ondas de inimigos. Cada inimigo que chega ao fim da tril
 
 ## Como jogar
 
-1. Toque num espaço livre do mapa. Abre um menu redondo com as torres e o preço de cada uma. Toque numa torre para ver o que ela faz e o alcance, e toque de novo para construir.
-2. Toque no botão laranja **Iniciar**, embaixo à direita. Depois ele vira **Onda 2**, **Onda 3**... Se chamar a próxima onda antes da hora, você ganha ouro extra.
+1. Toque num espaço livre do mapa. Abre um menu redondo com as torres e o preço embaixo de cada uma. Toque numa torre e ela é construída na hora, com o alcance aparecendo em volta por um instante.
+2. Toque no botão laranja **Iniciar**, embaixo à direita. Ao lado dele fica o botão verde de velocidade (»), que alterna entre 1x, 2x e 3x. Depois ele vira **Onda 2**, **Onda 3**... Se chamar a próxima onda antes da hora, você ganha ouro extra.
 3. Cada inimigo derrubado rende ouro, e cada onda vencida paga mais um tanto no fim. Use para construir mais torres ou para melhorar as que já existem.
 4. Toque numa torre para abrir o menu dela:
    - **Seta laranja e seta azul:** são os dois caminhos de melhoria, cada um com 3 níveis. Só um dos dois pode passar do nível 1, então você escolhe a especialidade da torre.
    - **Mira:** escolhe em quem a torre atira: o **primeiro** da fila, o **último**, o mais **forte** ou o mais **perto**.
    - **Moeda:** vende a torre (devolve 70% do que foi gasto).
-   Toque de novo para confirmar a compra.
+   Um toque numa seta já compra a melhoria. A caixa ao lado mostra a próxima melhoria de cada caminho e o preço. Só a venda pede um segundo toque, para confirmar.
 5. Nos apertos, use os poderes nos botões redondos embaixo à esquerda.
 
-Vidas, ouro e onda ficam no canto de cima à esquerda. Velocidade, som, música, tela cheia e pausa ficam no canto de cima à direita.
+No alto há uma barra fixa: vidas, ouro e onda à esquerda, o aviso da onda no meio, e som, música, tela cheia e pausa à direita. As dicas aparecem embaixo, entre os poderes e o botão Iniciar, sem cobrir o mapa nem os botões.
 
 A primeira fase tem um tutorial guiado, passo a passo.
 
@@ -79,7 +79,7 @@ Cada poder precisa de um tempo para recarregar, e o botão mostra a contagem.
 
 - Os sons imitam os videogames de 16 bits dos anos 90, com ondas quadradas, triangulares e ruído: tiros, explosões, moedas, uma fanfarra a cada onda vencida e músicas curtas de vitória e derrota. O botão de som alterna entre alto, médio e desligado.
 - Há uma música de fundo própria, em loop, no mesmo estilo. Ela tem um botão separado (a nota musical) e toca um pouco mais baixo que os efeitos.
-- O botão de velocidade acelera o jogo para 2x ou 3x.
+- O botão de velocidade, ao lado do Iniciar, acelera o jogo para 2x ou 3x.
 - No iPad, deitado ou em pé, o mapa ocupa a tela toda.
 
 ## Como pôr na Tela de Início do iPad
