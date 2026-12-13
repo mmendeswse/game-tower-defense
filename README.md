@@ -24,7 +24,7 @@ Cada fase tem de 8 a 15 ondas de inimigos. Cada inimigo que chega ao fim da tril
    Um toque numa seta já compra a melhoria. A caixa ao lado mostra a próxima melhoria de cada caminho e o preço. Só a venda pede um segundo toque, para confirmar.
 5. Nos apertos, use os poderes nos botões redondos embaixo à esquerda.
 
-No alto há uma barra fixa: vidas, ouro e onda à esquerda, o aviso da onda no meio, e som, música, tela cheia e pausa à direita. As dicas aparecem embaixo, entre os poderes e o botão Iniciar, sem cobrir o mapa nem os botões. Antes de cada onda, a caixa de baixo mostra a **próxima onda** com o desenho e a quantidade de cada inimigo.
+No alto há uma barra fixa: vidas, ouro e onda à esquerda, o aviso da onda no meio, e tela cheia e pausa à direita. Som e música ficam no menu de pausa. As dicas aparecem embaixo, entre os poderes e o botão Iniciar, sem cobrir o mapa nem os botões.
 
 Cada torre melhorada ganha marquinhas embaixo: laranja para o primeiro caminho e azul para o segundo. Um toque num lugar onde não dá para construir mostra um X vermelho, e uma torre cara demais treme no menu.
 
@@ -81,8 +81,8 @@ Cada poder precisa de um tempo para recarregar, e o botão mostra a contagem.
 
 ## Som e tela
 
-- Os sons imitam os videogames de 16 bits dos anos 90, com ondas quadradas, triangulares e ruído: tiros, explosões, moedas, uma fanfarra a cada onda vencida e músicas curtas de vitória e derrota. O botão de som alterna entre alto, médio e desligado.
-- Há uma música de fundo própria, em loop, no mesmo estilo. Ela tem um botão separado (a nota musical) e toca um pouco mais baixo que os efeitos.
+- Os sons imitam os videogames de 16 bits dos anos 90, com ondas quadradas, triangulares e ruído: tiros, explosões, moedas, uma fanfarra a cada onda vencida e músicas curtas de vitória e derrota. O botão de som, na pausa, alterna entre alto, médio e desligado.
+- Há uma música de fundo própria, em loop, no mesmo estilo. Ela tem um botão separado, na pausa, e toca um pouco mais baixo que os efeitos.
 - O botão de velocidade, ao lado do Iniciar, acelera o jogo para 2x ou 3x.
 - No iPad, deitado ou em pé, o mapa ocupa a tela toda.
 - No celular em pé, a barra fica mais fina e os botões ficam embaixo. No celular deitado, os botões vão para as laterais e o mapa fica no meio, do tamanho da tela.
