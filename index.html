@@ -14,7 +14,9 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link id="fav" rel="icon">
+<link id="fav" rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -680,7 +682,7 @@ function iconPix(){
   for(const[x,y]of[[6,6],[24,4],[60,24],[4,20]])gset(g,x,y,'#fff4cc');
   return gcan(g);
 }
-function makeIcon(){try{const s=iconPix(),[c,x]=mk(192,192);x.drawImage(s,0,0,192,192);$('#fav').href=c.toDataURL('image/png')}catch(e){}}
+function makeIcon(){try{const s=iconPix(),[c,x]=mk(192,192);x.drawImage(s,0,0,192,192);void c}catch(e){}}
 function iconPage(){const n=512,k=iconPix();k.style.cssText=`position:fixed;left:0;top:0;width:${n}px;height:${n}px;z-index:9999;image-rendering:pixelated`;document.body.appendChild(k)}
 
 /* ---------- menu ---------- */
