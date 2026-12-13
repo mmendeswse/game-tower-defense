@@ -563,7 +563,7 @@ const PAL_FLAG={K:'#2a1a0e',o:'#ff9a3a',O:'#c4500c'};
 const CHEV=["rr...",".rr..","..rr.","...rr","..rr.",".rr..","rr..."];
 const upS=(name,rows,pal,ax,ay,por)=>sp(name+por,()=>spr(gstr(rows,pal),ax,ay,{up:1,por,ol:false}));
 const PAL_WOOD={K:'#2a1a0e',b:'#8a5a2c',B:'#6b4422',d:'#4a2f17',w:'#d9b278',W:'#f0d4a0',R:'#a8763e'};
-const logS=por=>upS('log',LOG,PAL_WOOD,7,5,por),stumpS=por=>upS('stump',STUMP,PAL_WOOD,4,7,por),mushS=por=>upS('mush',MUSH,{K:'#2a1a0e',r:'#d8452c',W:'#fff4e0',w:'#f0e6d0'},5,6,por);
+const logS=por=>upS('log',LOG,PAL_WOOD,7,5,por),stumpS=por=>upS('stump',STUMP,PAL_WOOD,4,7,por),mushS=por=>sp('mush2'+por,()=>spr(mushG(),6,10,{up:1,por,olc:'#2a140c'}));
 const florS=(por,i)=>upS('flor'+i,FLOR,i?{a:'#ff9ad0',y:'#ffe08a',b:'#ffffff',Y:'#ffd84a',c:'#b88cff',g:'#3f8a2e',G:'#5aa83c'}:{a:'#ffd84a',y:'#ff8a2a',b:'#e8584a',Y:'#fff4cc',c:'#ffffff',g:'#3f8a2e',G:'#5aa83c'},5,5,por);
 
 // cozy farmhouse: shingled roof with overhang, stone chimney, plank walls, shuttered windows with flower boxes, stone footing
@@ -591,7 +591,7 @@ function homeG(big,vr){const W=big?24:15,H=big?22:14,g=grid(W,H),RF=ROOFS[vr%ROO
   return g}
 const houseS=(por,vr)=>sp('home1'+(vr|0)+por,()=>spr(homeG(1,vr|0),12,21,{up:1,por}));
 const hutG=(por,vr)=>sp('home0'+(vr|0)+por,()=>spr(homeG(0,vr|0),7,13,{up:1,por}));
-const treeS=(por,v)=>sp('tree3'+(v|0)+por,()=>spr(treeG(v|0),13,28,{up:1,por,olc:'#14260e'})),pineS=por=>sp('pine3'+por,()=>spr(pineG(),11,32,{up:1,por,olc:'#10220e'})),bushS=(por,v)=>sp('bush2'+(v|0)+por,()=>spr(bushG(v|0),6.5,9,{up:1,por,olc:'#14260e'})),rockS=(por,v)=>sp('rock2'+(v|0)+por,()=>spr(rockG(v|0),7,10,{up:1,por,olc:'#221f1a'}));
+const treeS=(por,v)=>sp('tree3'+(v|0)+por,()=>spr(treeG(v|0),13,28,{up:1,por,olc:'#14260e'})),pineS=por=>sp('pine3'+por,()=>spr(pineG(),11,32,{up:1,por,olc:'#10220e'})),bushS=(por,v)=>sp('bush2'+(v|0)+por,()=>spr(bushG(v|0),6.5,9,{up:1,por,olc:'#14260e'})),rockS=(por,v)=>sp('rock3'+(v|0)+por,()=>spr(rockG(v|0),7,11,{up:1,por,olc:'#221f1a'}));
 const tuftS=(por,i)=>upS('tuft'+i,TUFT,i?{G:'#a8d858',g:'#6ca232'}:{G:'#8cc448',g:'#4e8428'},2,3,por);
 const flowS=(por,i)=>upS('flow'+i,i?FLOW2:FLOW,i?{r:'#e8584a',Y:'#ffe08a'}:{w:'#f4f1e6',y:'#ffd84a'},1,2,por);
 const pillarS=por=>upS('pil',PILLAR,PAL_ROCK,4,11,por),flagS=(por,f)=>upS('flag'+f,FLAG[f],PAL_FLAG,0,8,por);
@@ -740,20 +740,12 @@ function terrainPx(bx,by,dd,seed,side){
     return c}
   if(dd<7.6)return hsh(bx>>1,by>>1,seed+10)<.16?GP.m:DP.o;
   if(dd<8.6)return GP.s;
-  // meadow: big soft patches in three greens with a clean checker seam, short blade strokes on a jittered grid,
-  // and clumps of tall grass drawn blade by blade
-  const n=vnoise(bx/30,by/30,seed+1)*.7+vnoise(bx/11,by/11,seed+2)*.3;
-  let c=n>.64?GP.l:n>.6?(ck?GP.l:GP.m):n<.3?GP.d:n<.335?(ck?GP.d:GP.m):GP.m;
-  const tall=vnoise(bx/13+40,by/13,seed+13);
-  if(tall>.7){const u=bx&3,w=(by+((bx>>2)&1)*2)&3,TG=['.h..','hlh.','ldl.','ssd.'],ch=TG[w][u];
-    if(tall<.725)return ck?GP.d:GP.m;return ch==='h'?GP.h:ch==='l'?GP.l:ch==='s'?GP.s:GP.d}
-  const fh=hsh(bx>>2,by>>2,seed+12);if(fh<.011){const fx=(bx>>2)*4+1,fy=(by>>2)*4+1;if(bx===fx&&by===fy)return fh<.004?rgba('#f4f0d8'):rgba('#ffd84a');if((bx===fx-1||bx===fx+1)&&by===fy||(by===fy-1||by===fy+1)&&bx===fx)return fh<.004?rgba('#e8e0c0'):rgba('#f0a830')}
-  const dk=c===GP.l?GP.m:c===GP.m?GP.d:GP.s,lt=c===GP.d?GP.m:c===GP.m?GP.l:GP.h;
-  const cx=Math.floor(bx/6),cy=Math.floor(by/5),h=hsh(cx,cy,seed+5);
-  if(h<.62){const ox=cx*6+((h*977|0)%4),oy=cy*5+((h*3911|0)%3),rx=bx-ox,ry=by-oy;
-    if(ry===1&&(rx===0||rx===2))return dk;if(ry===0&&rx===1)return dk;if(ry===-1&&rx===1&&h<.2)return lt}
-  if(hsh(bx,by,seed+14)<.025)return lt;
-  return c}
+  // lawn: one even green with the same small tuft repeated on a staggered 8x8 tile, so the field reads as a tidy, regular lawn
+  const u=(bx+((by>>3)&1)*4)&7,w=by&7,ch=LAWN[w][u];
+  const fh=hsh(bx>>2,by>>2,seed+12);if(fh<.006){const fx=(bx>>2)*4+1,fy=(by>>2)*4+1;if(bx===fx&&by===fy)return fh<.0025?rgba('#f4f0d8'):rgba('#ffd84a');if((bx===fx-1||bx===fx+1)&&by===fy||(by===fy-1||by===fy+1)&&bx===fx)return fh<.0025?rgba('#e8e0c0'):rgba('#f0a830')}
+  if(ch==='h')return GP.h;if(ch==='l')return GP.l;if(ch==='d')return GP.d;if(ch==='s')return GP.s;
+  return GP.m}
+const LAWN=["........","..l.....",".hld....","..d.....","........","......l.",".....hld","......d."];
 /* TERRAIN-END */
 /* trees: a 7-step leaf ramp lit from the top left, scalloped lobes, bark, roots and fruit or blossom on some */
 const TR={D:'#24481c',d:'#2f5f22',g:'#3f7a2a',m:'#549433',G:'#6cad3c',L:'#92c94e',H:'#c4e67a',b1:'#3e2410',b2:'#5e3818',b3:'#86562a',b4:'#a87440'};
@@ -783,11 +775,21 @@ function bushG(v){const g=grid(13,10),ramp=['#24481c','#2f5f22','#3f7a2a','#5494
   for(let y=0;y<10;y++)for(let x=0;x<13;x++){const a=Math.hypot((x+.5-4.5)/4.2,(y+.5-5.5)/4.2),b=Math.hypot((x+.5-8.5)/4.2,(y+.5-5.5)/4.2),c=Math.hypot((x+.5-6.5)/3.6,(y+.5-3.6)/3.4),q=Math.min(a,b,c);if(q>1)continue;
     let sh=(1-y/9)*.7+(x<6?.15:0)+(q>.8&&y>5?-.3:0)+(hsh(x>>1,y>>1,21)<.2?-.12:0);gset(g,x,y,ramp[Math.max(0,Math.min(5,Math.floor(sh*5.5)))])}
   if(v)for(const[x,y]of[[3,4],[7,3],[9,6],[5,6]]){gset(g,x,y,'#d8402c');gset(g,x,y-1>=0?y:0,'#d8402c')}return g}
-function rockG(v){const W=14,H=11,g=grid(W,H),ramp=['#4a453e','#625c52','#7d776b','#9a9486','#b9b2a2','#dcd6c6'];
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const q=Math.hypot((x+.5-7)/6.6,(y+.5-6.4)/(y<6?5.4:4.4));if(q>1)continue;
-    let sh=(-(x-7)/7)*.35+(1-y/10)*.55+.2;if(q>.82&&y>6)sh-=.3;if(hsh(x>>1,y,31+v)<.16)sh-=.15;let c=ramp[Math.max(0,Math.min(5,Math.floor(sh*5.4)))];
-    if(y<4&&x>3&&x<10&&hsh(x,y,33+v)<.35&&v)c=hsh(x,y,34)<.5?'#6cad3c':'#549433';gset(g,x,y,c)}
-  gset(g,8,5,'#4a453e');gset(g,9,6,'#4a453e');gset(g,9,7,'#625c52');return g}
+function rockG(v){const W=15,H=12,g=grid(W,H),ramp=['#3e3a34','#56514a','#6f6a60','#8a8478','#a8a294','#cbc5b6','#e6e0d0'];
+  // a boulder cut into flat faces: a bright top, a mid left face and a dark right face, with a crack, specks and moss on the top
+  const body=(cx,cy,rx,ry,ox)=>{for(let y=0;y<H;y++)for(let x=0;x<W;x++){const q=Math.hypot((x+.5-cx)/rx,(y+.5-cy)/(y+.5<cy?ry:ry*.8));if(q>1)continue;
+    const top=y+.5<cy-ry*.25-(x+.5-cx)*.15,right=x+.5>cx+(y+.5-cy)*.4+rx*.2;let i=top?5:right?2:4;
+    if(q>.84)i-=1;if(!top&&y>cy+ry*.45)i-=1;if(hsh(x,y,31+v+ox)<.12)i+=1;if(hsh(x>>1,y,41+v+ox)<.1)i-=1;
+    let c=ramp[Math.max(0,Math.min(6,i))];if(top&&q<.55&&hsh(x,y,33+v)<.18)c=ramp[6];
+    if(v&&top&&hsh(x,y,34+ox)<.45)c=hsh(x,y,35)<.5?'#6cad3c':'#4e8a2e';gset(g,x,y,c)}};
+  body(7,6.6,6.6,5.6,0);if(v)body(12.4,9.4,2.4,2,9);
+  for(const[x,y]of[[8,4],[8,5],[9,6],[9,7],[10,8]])gset(g,x,y,'#3e3a34');gset(g,7,5,'#a8a294');return g}
+function mushG(){const g=grid(13,11),cap=['#7a1a14','#a8281e','#d03a2c','#ec5a40','#ff8a6a'];
+  const one=(cx,cy,r,h)=>{for(let y=Math.floor(cy);y<cy+h;y++)for(let x=Math.floor(cx-r*.42);x<cx+r*.42;x++){const t=(x+.5-(cx-r*.42))/(r*.84);gset(g,x,y,t<.35?'#fff6e4':t<.75?'#ece0c4':'#c4b494')}
+    for(let y=0;y<11;y++)for(let x=0;x<13;x++){const dx=(x+.5-cx)/r,dy=(y+.5-cy)/(r*.72);if(dy>.25||dx*dx+dy*dy>1)continue;
+      const i=Math.max(0,Math.min(4,Math.floor((-dx*.45-dy*.7+.6)*4.2)));gset(g,x,y,dy>0?'#5a1410':cap[i])}
+    for(const[a,b]of[[-.35,-.45],[.25,-.6],[.45,-.15],[-.05,-.15]]){const x=Math.floor(cx+a*r),y=Math.floor(cy+b*r*.72);if(g.d[y*13+x])gset(g,x,y,'#fff8ec')}};
+  one(4.5,5,4.2,5);one(10,7.4,2.6,3.4);gset(g,7,9,'#4e8a2e');gset(g,8,10,'#6cad3c');gset(g,1,10,'#4e8a2e');return g}
 const WP={o:rgba('#2e5c6a'),d:rgba('#2a8aaa'),m:rgba('#38a6c6'),l:rgba('#68cade'),h:rgba('#b4ecf6'),w:rgba('#ffffff'),b:rgba('#4a7024'),s:rgba('#e0c890')};
 function waterSD(lv,GX,GY){const F=(lv.water||[]).map(w=>w.t==='river'?{t:'r',h:w.w*P/2,pts:w.pts.map(q=>[GX+q[0]*P,GY+q[1]*P])}:w.t==='pond'?{t:'p',x:GX+w.x*P,y:GY+w.y*P,rx:w.rx*P,ry:w.ry*P}:{t:'m',x:GX+w.x*P,y:GY+w.y*P,r:w.r*P,h:w.w*P/2});
   if(!F.length)return null;
@@ -825,7 +827,7 @@ function paintMap(v,lv,ext){
   const isFree=(px,py)=>{if(WSD&&WSD(px,py)<6)return false;const c=Math.floor((px-GX)/P),r=Math.floor((py-GY)/P);if(c<0||r<0||c>=COLS||r>=ROWS)return true;return lv.block[r][c]!==2&&lv.block[r][c]!==4};
   const cnt=Math.round(BW*BH/240);
   for(let k=0;k<cnt;k++){const px=R()*BW,py=R()*BH,kind=R();if(onPath(px,py)||!isFree(px,py))continue;
-    if(kind<.62)put(tuftS(v.por,R()<.5?1:0),px,py);else if(kind<.8)put(flowS(v.por,R()<.4?1:0),px,py);else if(kind<.86){x.fillStyle=R()<.5?'#8a8478':'#b9b2a2';x.fillRect(Math.round(px),Math.round(py),2,1)}}
+    const mead=vnoise(px/46,py/46,seed+60);if(mead>.66)put(flowS(v.por,mead>.75?1:0),px,py);else if(kind<.1)put(tuftS(v.por,R()<.5?1:0),px,py)}
   paintShore(v,lv,dist,R);
   // wooden bridges where the road crosses water or itself
   for(const b of lv.bridges||[])bridgePx(x,b,GX,GY);
@@ -836,9 +838,17 @@ function paintMap(v,lv,ext){
   // trees and rocks on the board, more of them outside it
   const deco=(kind,px,py,s)=>{if(kind==='rock'){shadowE(px,py+0,7,2,.32);put(rockS(v.por,hsh(Math.round(px),Math.round(py),6)<.4?1:0),px,py)}else if(kind==='log'){shadowE(px,py,7,2,.3);put(logS(v.por),px,py)}else if(kind==='stump'){shadowE(px,py,5,2,.3);put(stumpS(v.por),px,py)}else if(kind==='flor'){put(florS(v.por,s<.5?0:1),px,py)}else if(kind==='mush'){shadowE(px,py,4,1.5,.25);put(mushS(v.por),px,py)}else if(kind==='crate'){shadowE(px,py,6,2,.3);put(boxS(v.por),px,py)}else if(kind==='barrel'){shadowE(px,py,5,2,.3);put(barrelS(v.por),px,py)}else if(kind==='hay'){shadowE(px,py,7,2,.3);put(hayS(v.por),px,py)}else if(kind==='house'){shadowE(px,py,13,3,.3);const vr=Math.floor(s*40)%4;put(houseS(v.por,vr),px,py);const o=sOff(6.5,-22);chim.push({x:px+o.x,y:py+o.y,s:s})}else if(kind==='hut'){shadowE(px,py,8,2,.3);put(hutG(v.por,Math.floor(s*40)%4),px,py);const o=sOff(4,-14);chim.push({x:px+o.x,y:py+o.y,s:s})}else if(kind==='well'){shadowE(px,py,7,2,.3);put(wellS(v.por),px,py)}else if(kind==='fence'){put(fenceS(v.por),px,py)}else if(kind==='sign'){shadowE(px,py,4,1.5,.25);put(signS(v.por),px,py)}else{const tv=Math.floor(hsh(Math.round(px),Math.round(py),5)*10),t=s<.14?pineS(v.por):s<.86?treeS(v.por,tv<2?1:tv<3?2:0):bushS(v.por,tv<4?1:0);shadowE(px,py,s<.14?7:s<.86?9:5,s<.86?3:2,.34);put(t,px,py)}};
   const chim=v.chim=[];const items=[];for(const dc of lv.deco){const o=sOff(0,dc.k==='tree'?5:3);items.push([dc.k,GX+(dc.c+.5)*P+o.x,GY+(dc.r+.5)*P+o.y,dc.s])}
-  if(ext){const n=Math.round((BW*BH-COLS*ROWS*P*P)/460);const big=[];for(let k=0;k<n;k++){const px=R()*BW,py=R()*BH,q=R(),sv=R();if(px>GX-10&&px<GX+COLS*P+10&&py>GY-10&&py<GY+ROWS*P+10)continue;if(dist(px,py)<(q>.9?24:12)||(WSD&&WSD(px,py)<(q>.9?14:7)))continue;
-    let kd=q<.14?'rock':q<.56?'tree':q<.6?'log':q<.63?'stump':q<.68?'flor':q<.71?'crate':q<.74?'barrel':q<.77?'hay':q<.79?'sign':q<.82?'fence':q<.88?'hut':q<.97?'house':'well';
-    if((kd==='house'||kd==='well'||kd==='hut')&&big.some(b=>Math.hypot(b[0]-px,b[1]-py)<34))kd='tree';if(kd==='house'||kd==='well'||kd==='hut')big.push([px,py]);items.push([kd,px,py,sv])}}
+  if(ext){const big=[],S=19;for(let gy=0;gy<BH;gy+=S)for(let gx=0;gx<BW;gx+=S){
+    const px=gx+S/2+(hsh(gx,gy,seed+50)-.5)*S*.6,py=gy+S/2+(hsh(gy,gx,seed+51)-.5)*S*.6;
+    if(px>GX-10&&px<GX+COLS*P+10&&py>GY-10&&py<GY+ROWS*P+10)continue;
+    const forest=vnoise(px/64,py/64,seed+52),vill=vnoise(px/80+20,py/80,seed+53),q=hsh(gx,gy,seed+54),sv=hsh(gx,gy,seed+55);let kd=null;
+    if(vill>.72&&q<.55)kd=q<.1?'well':q<.28?'hut':'house';
+    else if(vill>.64&&q<.4)kd=['hay','barrel','crate','fence','barrel','sign'][(q*13|0)%6];
+    else if(forest>.56&&q<.82)kd='tree';
+    else if(q<.06)kd='rock';else if(q<.1)kd='flor';else if(q<.12)kd='log';else if(q<.14)kd='stump';else if(q<.17)kd='mush';else if(q<.25)kd='tree';
+    if(!kd)continue;const bigK=kd==='house'||kd==='well'||kd==='hut';
+    if(dist(px,py)<(bigK?24:12)||(WSD&&WSD(px,py)<(bigK?14:7)))continue;
+    if(bigK&&big.some(b=>Math.hypot(b[0]-px,b[1]-py)<34)){kd='tree'}else if(bigK)big.push([px,py]);items.push([kd,px,py,sv])}}
   items.sort((a,b)=>v.por?a[1]-b[1]:a[2]-b[2]);for(const it of items)deco(...it);
   buildAmb(v,lv,dist,WSD,items,rng(seed+77));
   V2.x=dx;V=prev;
@@ -1637,6 +1647,9 @@ const COW=["............c..c.","...........EWWWWE","..WWWWWWWWWWWWeWW",".tWBBBWW
 const HEN=[".....rr.","....WWeO","..HWWWW.","WHWWWWW.","WwWHwWw.",".wwwww..","..o..o.."];
 const RAB=["......Bb.","......Bb.",".....BBBB","..BBBBBeB","tBBBBBBBn",".bBBBBbb.","..b...bb."],RABH=[".......Bb","......BB.",".....BBBB","tBBBBBBeB",".BBBBBBBn","bb....bb.","........."];
 const DEER=[".........A.A",".........AAA",".........DDE","........DDDe",".DDDDDDDDDDn","tDDsDDsDDDd.","tDDDDDDDDd..",".dDDDDDDDd..",".L.L...L.L..",".L.L...L.L..",".k.k...k.k.."];
+const BEAR=["..........E..E..","...BBBBBB.BBBB..","..BBBBBBBBBBBBeB",".BBBBBBBBBBBBBmn",".BBBBBBBBBBBBmm.",".BBBBBBBBBBBB...",".bBBBBBBBBBBb...","..bbBb...bBbb...","..BB.BB..BB.BB..","..kk.kk..kk.kk.."];
+const LION=["..........MMMM..",".........MMMMMM.",".........MMYYeY.","t.YYYYYYYMMYYYmn","tYYYYYYYYMMYYYm.",".YYYYYYYYYMMM...",".yYYYYYYYYYy....","..Y.Y.....Y.Y...","..k.k.....k.k..."];
+const JAG=["...........O.O..","..........OOOOO.",".tOOoOOOoOOOOeOn","t.OoOOoOOOoOOOmm","..OOOoOOoOOOO...","..wwwwwwwwww....","..O.O.....O.O...","..k.k.....k.k..."];
 const CRIT={
   sheep:{f:[SHEEP,legs(SHEEP,"...L.L..L.L....","...k.k..k.k...."),graze(SHEEP,11,2)],
     p:{W:'#f6f1e2',H:'#ffffff',w:'#d4cab2',s:'#aea28a',F:'#3e3028',f:'#6a5848',e:'#f6f2e6',E:'#5a4a3e',L:'#4a3a30',k:'#2a2018'},ax:6,ay:9,sp:4,rad:11},
@@ -1648,27 +1661,48 @@ const CRIT={
     p:{B:'#c09670',b:'#8c6844',e:'#1a1612',t:'#ffffff',n:'#f0a0a0'},ax:4,ay:6,sp:14,rad:15},
   deer:{f:[DEER,legs(DEER,".L..L.L..L..",".k..k.k..k.."),graze(DEER,9,3)],
     p:{A:'#e8dcb8',D:'#b8743a',d:'#8c5428',s:'#f4e4c4',E:'#8c5428',e:'#1a1612',n:'#2a1a10',t:'#f4e4c4',L:'#8c5428',k:'#3a2414'},ax:5,ay:10,sp:7,rad:16},
+  bear:{f:[BEAR,legs(BEAR,"...BB.BB.BB.BB..","...kk.kk.kk.kk.."),graze(BEAR,11,2)],
+    p:{B:'#7a4e2c',b:'#5a3a20',E:'#5a3a20',e:'#1a1210',m:'#c09868',n:'#1a1210',k:'#2a1a10'},ax:8,ay:9,sp:4,rad:14},
+  lion:{f:[LION,legs(LION,"...Y.Y...Y.Y....","...k.k...k.k...."),graze(LION,9,2)],
+    p:{Y:'#d8a24a',y:'#b07a30',M:'#8a4a1e',e:'#1a1210',m:'#f0d8a8',n:'#3a2010',t:'#6a3a18',k:'#4a2a10'},ax:7,ay:8,sp:5,rad:14},
+  jag:{f:[JAG,legs(JAG,"...O.O...O.O....","...k.k...k.k...."),graze(JAG,10,1)],
+    p:{O:'#e0a838',o:'#3a2412',w:'#f4e2b8',e:'#3a8a2a',n:'#2a1a10',m:'#f4e2b8',t:'#2a1a10',k:'#2a1a10'},ax:7,ay:7,sp:9,rad:16},
   duck:{f:[["....GG.","....GeY",".WWWWG.","WWWWWW.",".wwww.."],["....GG.","....GeY",".WWWWG.","WWWWWW.","..www.."]],
     p:{G:'#2e8a3e',e:'#1a1612',Y:'#f0a028',W:'#c8b490',w:'#9c8664'},ax:3,ay:3,sp:3,rad:12}
 };
-const FISH=["F.FFF.","FFFFFe","F.FFF."],FIN=["....K","...Gg","..GGg",".GGGg","GGGGg"],BIRD=[["K...K",".K.K.","..K.."],[".....","KKKKK","..K.."]],HUT=[".......CC....","....rrrCCr...","...rRrrRrrr..","..rrrrrrrrrr.",".RRRRRRRRRRRR","..WWWWWWWWW..","..WbbWWWDDW..","..WbbWWWDDW..","..WWWWWWDdW..","..sssssssss.."],CHIM=["CC","CC","Cc","Cc"];
-const fishS=(por,fl,c)=>critS('fish'+c,FISH,{F:c,e:'#1a1612'},3,1,por,fl),finS=(por,fl)=>critS('fin2',FIN,{K:'#5c6878',G:'#5c6878',g:'#9aa6b4'},2,4,por,fl),birdS=(por,f)=>sp('bird'+f+por,()=>spr(gstr(BIRD[f],{K:'#22262e'}),2,1,{up:1,por,ol:false}));
+const FISH=["F.FFF.","FFFFFe","F.FFF."],FIN=["....K","...Gg","..GGg",".GGGg","GGGGg"],BIRD=[["W.......W","wW.....Ww",".wWWKWWw.","...wWw...","....K...."],[".........",".........","wwWWKWWww","...wWw...","....K...."]],HUT=[".......CC....","....rrrCCr...","...rRrrRrrr..","..rrrrrrrrrr.",".RRRRRRRRRRRR","..WWWWWWWWW..","..WbbWWWDDW..","..WbbWWWDDW..","..WWWWWWDdW..","..sssssssss.."],CHIM=["CC","CC","Cc","Cc"];
+const fishS=(por,fl,c)=>critS('fish'+c,FISH,{F:c,e:'#1a1612'},3,1,por,fl),finS=(por,fl)=>critS('fin2',FIN,{K:'#5c6878',G:'#5c6878',g:'#9aa6b4'},2,4,por,fl),birdS=(por,f)=>sp('bird2'+f+por,()=>spr(gshade(gstr(BIRD[f],{W:'#ffffff',w:'#c4cad4',K:'#5a6070'})),4,2,{up:1,por,olc:'#3a3e48'}));
 const hutOld=por=>sp('hut'+por,()=>spr(gstr(HUT,{r:'#d2a24c',R:'#9c6e2a',C:'#8a7e72',W:'#f2e6cc',b:'#6cc8ff',D:'#6b4422',d:'#ffe08a',s:'#b9a582'}),6,9,{up:1,por,olc:'#2a1a0e'}));
 const chimS=por=>sp('chim'+por,()=>spr(gstr(CHIM,{C:'#8a7e72',c:'#5e544a'}),-3,17,{up:1,por,olc:'#2a1a0e'}));
 // villagers: original little farm folk, only for show
-const VF={ // fisher sitting on a stool, rod over the water (two frames: rod up, rod dipped)
-  fish:[["........R","..hhh..R.",".hhhhhR..","..sesR...","..cccs...",".ccccc...",".cCcccpp.","..WpppppB","..W....B."],[".........","..hhh....",".hhhhh..R","..ses.RR.","..ccRs...",".ccccc...",".cCcccpp.","..WpppppB","..W....B."]],
-  chop:[["......AA.","..hhh.AW.",".hhhhh.W.","..ses.sW.","..ccccs..",".cccccc..",".cCcccc..","..cccc...","..pppp...","..pp.pp..","..pp.pp..",".BBB.BBB."],[".........","..hhh....",".hhhhh...","..ses....","..ccccsWW",".cccccc.A",".cCcccc.A","..cccc...","..pppp...","..pp.pp..","..pp.pp..",".BBB.BBB."]],
-  plant:[["..hhh.....","hhhhhh....","..ses.....","..cccc....",".ccccs....",".cCccs.g.g",".pppppp.gg",".BBpppB..W",".......WWW"],["..hhh.....","hhhhhh....","..ses...s.","..ccccsUU.",".ccccc.UU.",".cCcc...ug",".pppppp.gg",".BBpppB..W",".......WWW"]],
-  herd:[["..hhh..R.",".hhhhh.RR","..ses...R","..ccccsR.",".ccccccR.",".cCcccc..","..cccc...","..pppp...","..pp.pp..","..pp.pp..",".BBB.BBB."],["..hhh....",".hhhhh.R.","..ses..RR","..ccccs.R",".ccccccR.",".cCccccR.","..cccc.R.","..pppp.R.","..pp.pp..","..pp.pp..",".BBB.BBB."]]};
-for(const j in VF)VF[j]=VF[j].map(fr=>{const R=fr.slice();const hi=R.findIndex(r=>r.includes('hh'));if(hi>=0){const k=R[hi].indexOf('hh')+1;R[hi]=R[hi].slice(0,k)+'H'+R[hi].slice(k+1)}
-  const pi=R.findIndex(r=>/^\.*p/.test(r)||r.includes('pppp'));if(pi>0&&/c/.test(R[pi-1])){let n=0;R[pi-1]=R[pi-1].replace(/c/g,()=>n++===1?'y':'b')}
-  const si=R.findIndex(r=>r.includes('ses'));if(si>=0)R[si]=R[si].replace('ses','sen');return R});
 const VPAL=[{h:'#e8c870',s:'#f0c49a',c:'#4a7ab8',C:'#3a5e90',p:'#6a4a30'},{h:'#7a4a2a',s:'#c08860',c:'#c8503c',C:'#9a3a2a',p:'#3e5a8a'},{h:'#e8c870',s:'#e8b088',c:'#5a9a4a',C:'#3e7a34',p:'#7a5a3a'},{h:'#3a2a20',s:'#f4cca4',c:'#d8a040',C:'#a87828',p:'#4a5a7a'}];
-const vilS=(job,f,vr,por,fl)=>{const P0=VPAL[vr%VPAL.length],rows=VF[job][f],w=Math.max(...rows.map(r=>r.length));
-  return sp('vil'+job+f+vr+(fl?'L':'R')+por,()=>{const R=fl?mirr(rows):rows;return spr(gshade(gstr(R,{...P0,e:'#1a1612',R:'#8a5a30',W:'#8a6a44',A:'#b8c0c8',B:'#4a3020',g:'#5aa040',U:'#8a9aa8',u:'#7cc8f0',H:mix(P0.h,'#fff4d0',.4),b:'#4a2c14',y:'#e8c050',n:'#d88a6a'})),fl?w-1-4:4,rows.length-1,{up:1,por,olc:'#2a1a10'})})};
+// villagers: small 16-bit style farm folk, drawn by hand on a 15x15 grid: a big head with three-tone hair and two eyes,
+// a shaded shirt with a belt, trousers and boots; each job has its own pose, tool and two frames of movement
+const VHEAD=["....jjjj...","..jjhHHhj..",".jhhHHHhhj.",".jhhhhhhhhj",".jhhSSSSSS.",".jhjSSeSSe.","..jzSSSSSz.","....zssz..."],
+  VHAT=["...tTTTt...","..tkkkkkt..","ttTTTTTTTtt"],
+  VBODY=["...CccxX...","..sCccxXs..","..sCyyyXs.."],
+  VLEG={a:["...ppqpq...","...pq.pq...","...pq.pq...","..Bbb.Bbb.."],b:["...ppqpq...","..pq...pq..","..pq...pq..",".Bbb...Bbb."],
+    sit:["...pppppq..","...WWWWpq..","...W..WBbb.","...W..W...."],kneel:["...ppppq...","..pppqqBb..","..Bbqq.....","..........."]};
+function vilG(job,f,vr){const P0=VPAL[vr%VPAL.length],g=grid(15,15),O=2;
+  const pal={j:mix(P0.h,'#1a1008',.45),h:P0.h,H:mix(P0.h,'#fff4d8',.4),S:mix(P0.s,'#fff4e8',.18),s:P0.s,z:mix(P0.s,'#5a2a14',.3),e:'#1a1210',
+    C:mix(P0.c,'#ffffff',.28),c:P0.c,x:P0.C,X:mix(P0.C,'#10141a',.35),y:'#3a2410',p:P0.p,q:mix(P0.p,'#10141a',.4),b:'#4a3020',B:'#7a5434',
+    t:'#d8b050',T:'#f4d880',k:'#9a6a2a',W:'#8a5a30'};
+  const draw=(rows,y0)=>rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const c=pal[r[x]];if(c)gset(g,x+O,y+y0,c)}});
+  const legs=job==='fish'?VLEG.sit:job==='plant'?VLEG.kneel:job==='herd'&&f?VLEG.b:VLEG.a;
+  draw(legs,11);draw(VBODY,8);draw(VHEAD,0);if(vr%2===0)draw(VHAT,0);
+  const P=(pts,c)=>{for(const[x,y]of pts)gset(g,x,y,c)};
+  if(job==='fish'){const tip=f?[14,5]:[14,1];const rod=[];for(let i=0;i<=6;i++)rod.push([Math.round(10+(tip[0]-10)*i/6),Math.round(9+(tip[1]-9)*i/6)]);P(rod,'#8a5a30');P(rod.slice(4),'#c08a4e');
+    for(let y=tip[1]+1;y<tip[1]+(f?4:6);y++)gset(g,tip[0],y,'#e8f0f4');gset(g,tip[0],tip[1]+(f?4:6),'#e8402c')}
+  else if(job==='chop'){if(!f){P([[11,9],[11,8],[11,7],[11,6],[11,5],[11,4]],'#8a5a30');P([[10,2],[11,2],[12,2],[10,3],[11,3],[12,3],[13,3]],'#b8c0c8');P([[10,2],[13,3]],'#e8eef2');gset(g,12,2,'#7a828c')}
+    else{P([[11,10],[12,11],[13,12]],'#8a5a30');P([[13,13],[14,13],[14,12],[14,14],[13,14]],'#b8c0c8');gset(g,14,12,'#e8eef2');P([[9,14],[10,14],[11,14],[12,14]],'#9a6a38');gset(g,9,14,'#c8985c')}}
+  else if(job==='plant'){P([[11,9],[12,9],[11,10],[12,10],[11,11],[12,11]],'#7a8a98');P([[11,9],[11,10]],'#a8b8c6');P([[13,9],[14,8]],'#5a6a78');P([[10,8],[11,8]],'#5a6a78');
+    if(!f)P([[14,10],[14,12],[13,13]],'#7cc8f0');P([[12,14],[13,13],[14,14]],'#5aa040');P([[13,12]],'#8cd060')}
+  else{const sw=f?1:0;for(let y=3;y<15;y++)gset(g,11+(y<8?sw:0),y,y<6?'#c08a4e':'#8a5a30');P([[11+sw,2],[12+sw,1],[13+sw,1],[14,2+sw]],'#c08a4e')}
+  return g}
+const gflip=g=>{const o=grid(g.w,g.h);for(let y=0;y<g.h;y++)for(let x=0;x<g.w;x++)o.d[y*g.w+(g.w-1-x)]=g.d[y*g.w+x];return o};
+const vilS=(job,f,vr,por,fl)=>sp('vil3'+job+f+vr+(fl?'L':'R')+por,()=>{let g=vilG(job,f,vr);if(fl)g=gflip(g);return spr(g,fl?g.w-1-7:7,g.h-1,{up:1,por,olc:'#2a1a10'})});
 // which animals fit each map
-const FAUNA=[['cow','sheep','chick'],['deer','rabbit','chick'],['sheep','deer','rabbit'],['chick','rabbit','cow'],['cow','chick','sheep'],['deer','rabbit','sheep'],['sheep','cow','deer'],['chick','sheep','rabbit']];
+const FAUNA=[['cow','sheep','chick','jag'],['deer','rabbit','chick','bear'],['sheep','deer','rabbit','lion'],['chick','rabbit','cow','bear'],['cow','chick','sheep','lion'],['deer','rabbit','sheep','jag'],['sheep','cow','deer','bear'],['chick','sheep','rabbit','lion']];
 const BFLY=['#ffd84a','#ff9ad0','#ffffff','#b88cff','#ff8a2a'];
 
 function buildAmb(v,lv,dist,WSD,items,R){
@@ -1682,7 +1716,7 @@ function buildAmb(v,lv,dist,WSD,items,R){
   v.ambKey=key;const crit=v.crit=[],fau=FAUNA[lv.i%FAUNA.length],area=BW*BH/(COLS*ROWS*P*P);
   const groups=Math.max(6,Math.round(8*area));
   for(let g=0;g<groups;g++){let cx=0,cy=0,t=0;do{cx=R()*BW;cy=R()*BH;t++}while(!ok(cx,cy,22)&&t<60);if(t>=60)continue;
-    const k=fau[g%fau.length],n=k==='chick'?3+(R()*3|0):k==='deer'?1+(R()*2|0):k==='cow'?1+(R()*2|0):2+(R()*2|0);
+    const k=fau[g%fau.length],n=(k==='bear'||k==='lion'||k==='jag')?1:k==='chick'?3+(R()*3|0):k==='deer'?1+(R()*2|0):k==='cow'?1+(R()*2|0):2+(R()*2|0);
     for(let j=0;j<n;j++){let x=cx,y=cy,u=0;while(u<20){const a=R()*6.28,d=R()*CRIT[k].rad;x=cx+Math.cos(a)*d;y=cy+Math.sin(a)*d;if(ok(x,y))break;u++}if(u>=20)continue;
       crit.push({k,hx:cx,hy:cy,x,y,tx:x,ty:y,w:R()*3,fl:R()<.5,ph:R()*6})}}
   // ducks and fish shadows live in the water
@@ -1717,7 +1751,7 @@ function tickAmb(g,v,dt){if(!v.crit)return;const A=v.amb,tm=g.time;
     const dx=c.tx-c.x,dy=c.ty-c.y,d=Math.hypot(dx,dy);if(d<.6){c.w=1+Math.random()*(c.k==='chick'?2:4);continue}
     const s=Math.min(d,C.sp*dt*(c.k==='rabbit'&&Math.sin(tm*9+c.ph)<0?.2:1));c.x+=dx/d*s;c.y+=dy/d*s;const fx=v.por?-dy:dx;if(Math.abs(fx)>.05)c.fl=fx<0}
   // birds cross the map now and then
-  v.birdT-=dt;if(v.birdT<=0){v.birdT=7+Math.random()*9;const n=3+(Math.random()*3|0),side=Math.random()<.5,dir=Math.random()<.5?1:-1,yy=v.BH*(.15+Math.random()*.6),xx=v.BW*(.15+Math.random()*.7);
+  v.birdT-=dt;if(v.birdT<=0){v.birdT=4+Math.random()*5;const n=3+(Math.random()*3|0),side=Math.random()<.5,dir=Math.random()<.5?1:-1,yy=v.BH*(.15+Math.random()*.6),xx=v.BW*(.15+Math.random()*.7);
     for(let i=0;i<n;i++){const o=(i+1>>1)*(i%2?1:-1);const b=side?{x:dir>0?-10-Math.abs(o)*7:v.BW+10+Math.abs(o)*7,y:yy+o*6,vx:dir*26,vy:(Math.random()-.5)*4}:{y:dir>0?-10-Math.abs(o)*7:v.BH+10+Math.abs(o)*7,x:xx+o*6,vy:dir*26,vx:(Math.random()-.5)*4};b.ph=Math.random()*6;v.birds.push(b)}}
   for(const b of v.birds){b.x+=b.vx*dt;b.y+=b.vy*dt}v.birds=v.birds.filter(b=>b.x>-60&&b.x<v.BW+60&&b.y>-60&&b.y<v.BH+60);
   // a fish jumps
