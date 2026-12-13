@@ -811,8 +811,7 @@ function layout(){
   else{BW=Math.ceil(DH/S);BH=Math.ceil(DW/S);GX=Math.round(cy/S-COLS*P/2);GY=Math.round(BH-cx/S-ROWS*P/2)}
   tile=P*S/dpr;UP=portrait?{x:-1,y:0}:{x:0,y:-1};ROT=portrait?Math.PI/2:0;
   OX=portrait?(BH-GY-ROWS*P)*S/dpr:GX*S/dpr;OY=portrait?GX*S/dpr:GY*S/dpr;
-  {const tip=$('#tip'),ar=ab.right-sr.left,pl=$('.play').getBoundingClientRect().left-sr.left,span=pl-ar-28;
-   tip.classList.toggle('low',span>=180&&span<300);if(span>=180){tip.style.top='auto';tip.style.bottom='calc(16px + env(safe-area-inset-bottom))';tip.style.left=Math.round((ar+pl)/2)+'px';tip.style.maxWidth=Math.round(span)+'px'}else{tip.style.top=tip.style.bottom=tip.style.left=tip.style.maxWidth=''}}
+  placeTip();
   cssW=SW;cssH=SH;cv.width=DW;cv.height=DH;cv.style.width=SW+'px';cv.style.height=SH+'px';
   if(G){GV=makeView(BW,BH,GX,GY,portrait);paintMap(GV,G.lv,true);panelKey='';if(G.paused||G.over)render()}
 }
@@ -833,6 +832,10 @@ function banner(t){const b=$('#banner');b.textContent=t;b.classList.remove('show
 function tutStep(n){if(!G||G.tut<0||n<=G.tut)return;G.tut=n;panelKey='';if(n>=5){G.tut=-1;S.tut=1;persist()}}
 const TUT_CELL={c:3,r:2};
 
+
+let tipPL=-1;
+function placeTip(){const tip=$('#tip'),st=$('#stage')||document.body,sr=st.getBoundingClientRect(),ar=$('.abs').getBoundingClientRect().right-sr.left,pl=$('.play').getBoundingClientRect().left-sr.left,span=pl-ar-28;tipPL=pl;
+  tip.classList.toggle('low',span>=180&&span<300);if(span>=180){tip.style.top='auto';tip.style.bottom='calc(16px + env(safe-area-inset-bottom))';tip.style.left=Math.round((ar+pl)/2)+'px';tip.style.maxWidth=Math.round(span)+'px'}else{tip.style.top=tip.style.bottom=tip.style.left=tip.style.maxWidth=''}}
 
 function startWave(){
   if(G.waveNo>=G.waves.length)return;
@@ -1134,7 +1137,9 @@ function updateHud(){
   else{wb.disabled=g.over;if(g.waveNo===0){t1='INICIAR';t2='Onda 1'}
     else{const b=waveBonus();t1='ONDA '+(g.waveNo+1);t2=(g.timer!=null?Math.ceil(g.timer)+'s · ':'')+'+'+b+' de ouro'}}
   setTxt('#waveBtn b',t1);setTxt('#waveBtn small',t2);
+  if(t2!==hudT2&&typeof placeTip==='function'&&(hudT2=t2,1)&&Math.abs($('.play').getBoundingClientRect().left-$('#stage').getBoundingClientRect().left-tipPL)>1)placeTip();
 }
+let hudT2='';
 function updSnd(){const im=$('#snd img');if(im)im.src=pic('snd'+(S.snd|0));const m=$('#sndM');if(m)m.textContent='Som: '+['alto','médio','desligado'][S.snd|0];const mi=$('#mus img');if(mi)mi.src=pic('mus'+(S.mus|0));const mm=$('#musM');if(mm)mm.textContent='Música: '+(S.mus?'desligada':'ligada')}
 
 /* ---------- render ---------- */
