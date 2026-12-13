@@ -848,10 +848,10 @@ function vsp(key,w,h,ax,ay,draw,o){o=o||{};const k=(V&&V.k)||K,up=!!(o.up&&o.por
   return sp('V'+k+key+(up?'p':''),()=>{let W=w,H=h,A=[ax,ay];if(up){W=h;H=w;A=[ay,w-ax]}const pad=2,[c,x]=mk((W+2*pad)*k,(H+2*pad)*k);
     x.imageSmoothingEnabled=true;x.setTransform(k,0,0,k,pad*k,pad*k);if(up){x.translate(0,w);x.rotate(-Math.PI/2)}x.lineJoin='round';x.lineCap='round';draw(x);
     return{c,ax:A[0]+pad,ay:A[1]+pad,w:W+2*pad,h:H+2*pad,v:1,k}})}
-function variant(s,kind){if(s[kind])return s[kind];
-  if(!s.v)return s[kind]={c:gcan(s.g,kind==='w'?v=>[255,255,255,v[3]]:v=>[...mix(v,'#a8ecff',.55).slice(0,3),v[3]]),ax:s.ax,ay:s.ay};
+function variant(s,kind){const vk='_'+kind;if(s[vk])return s[vk];
+  if(!s.v)return s[vk]={c:gcan(s.g,kind==='w'?v=>[255,255,255,v[3]]:v=>[...mix(v,'#a8ecff',.55).slice(0,3),v[3]]),ax:s.ax,ay:s.ay};
   const[c,x]=mk(s.c.width,s.c.height);x.drawImage(s.c,0,0);x.globalCompositeOperation='source-atop';x.fillStyle=kind==='w'?'rgba(255,255,255,.85)':'rgba(150,228,255,.55)';x.fillRect(0,0,c.width,c.height);
-  return s[kind]={c,ax:s.ax,ay:s.ay,w:s.w,h:s.h,v:1,k:s.k}}
+  return s[vk]={c,ax:s.ax,ay:s.ay,w:s.w,h:s.h,v:1,k:s.k}}
 // smooth versions of the small drawing helpers (dith 1 and 2 used to thin a fill out; now they are lighter)
 function disc(cx,cy,r,col,dith){if(r<=0)return;const x=V.x,ga=x.globalAlpha;if(dith)x.globalAlpha=ga*(dith===1?.55:.3);x.fillStyle=col;x.beginPath();x.arc(cx,cy,r,0,TAU);x.fill();x.globalAlpha=ga}
 function ring(cx,cy,r,col,dash,th){const x=V.x;x.strokeStyle=col;x.lineWidth=th||1;if(dash)x.setLineDash([dash*1.2,dash*1.2]);x.beginPath();x.arc(cx,cy,Math.max(.5,r),0,TAU);x.stroke();if(dash)x.setLineDash([])}
