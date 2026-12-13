@@ -1294,6 +1294,7 @@ function demo(m){S.tut=1;startLevel(3,'n');G.tut=-1;G.gold=5000;const ks=['mg','
   G.towers.forEach((t,i)=>{if(i%2===0)upgrade(t);if(i%3===0)upgrade(t)});G.fx=[];G.gold=640;G.waveNo=5;callWave();callWave();G.speed=2;setSpd();
   if(m==='3'){const b2=G.lv.block;let best=null,bd=1e9;for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(b2[r][c])continue;const q=Math.hypot(c-7.5,r-4.5);if(q<bd){bd=q;best={c,r}}}if(best)setTimeout(()=>select({type:'tile',c:best.c,r:best.r,pick:null}),400)}
   if(m==='2'){const t=G.towers.find(t=>t.lvl===2)||G.towers[0];if(t)setTimeout(()=>select({type:'tower',t}),400)}}
+{const q=location.search.match(/[?&]phone=(\d+)x(\d+)/);if(q){const a=$('#app');a.style.inset='auto';a.style.left=a.style.top='0';a.style.width=q[1]+'px';a.style.height=q[2]+'px';a.style.outline='2px solid #f0f'}}
 {const m=location.search.match(/[?&]demo=(\d)/);if(m)demo(m[1])}
 let mrT=0;new ResizeObserver(()=>{clearTimeout(mrT);mrT=setTimeout(()=>{if(!$('#menu').classList.contains('hidden')){renderMenu();if(HERO.view)sizeHero()}},150)}).observe($('#menu'));
 }
