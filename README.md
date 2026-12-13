@@ -24,7 +24,11 @@ Cada fase tem de 8 a 15 ondas de inimigos. Cada inimigo que chega ao fim da tril
    Um toque numa seta já compra a melhoria. A caixa ao lado mostra a próxima melhoria de cada caminho e o preço. Só a venda pede um segundo toque, para confirmar.
 5. Nos apertos, use os poderes nos botões redondos embaixo à esquerda.
 
-No alto há uma barra fixa: vidas, ouro e onda à esquerda, o aviso da onda no meio, e som, música, tela cheia e pausa à direita. As dicas aparecem embaixo, entre os poderes e o botão Iniciar, sem cobrir o mapa nem os botões.
+No alto há uma barra fixa: vidas, ouro e onda à esquerda, o aviso da onda no meio, e som, música, tela cheia e pausa à direita. As dicas aparecem embaixo, entre os poderes e o botão Iniciar, sem cobrir o mapa nem os botões. Antes de cada onda, a caixa de baixo mostra a **próxima onda** com o desenho e a quantidade de cada inimigo.
+
+Cada torre melhorada ganha marquinhas embaixo: laranja para o primeiro caminho e azul para o segundo. Um toque num lugar onde não dá para construir mostra um X vermelho, e uma torre cara demais treme no menu.
+
+No menu de pausa dá para continuar, recomeçar a fase, voltar ao menu e ligar ou desligar som e música.
 
 A primeira fase tem um tutorial guiado, passo a passo.
 
@@ -81,6 +85,12 @@ Cada poder precisa de um tempo para recarregar, e o botão mostra a contagem.
 - Há uma música de fundo própria, em loop, no mesmo estilo. Ela tem um botão separado (a nota musical) e toca um pouco mais baixo que os efeitos.
 - O botão de velocidade, ao lado do Iniciar, acelera o jogo para 2x ou 3x.
 - No iPad, deitado ou em pé, o mapa ocupa a tela toda.
+- No celular em pé, a barra fica mais fina e os botões ficam embaixo. No celular deitado, os botões vão para as laterais e o mapa fica no meio, do tamanho da tela.
+- Para jogar deitado com o celular travado em pé, toque no botão do celular com a seta, no alto (ou em **Tela** na pausa e no menu). O jogo gira na tela: vire o celular para a esquerda. Toque de novo para voltar.
+
+![No celular deitado](screenshots/celular-deitado.png)
+
+<p align="center"><img src="screenshots/celular-em-pe.png" width="300" alt="No celular em pé"></p>
 
 ## Como pôr na Tela de Início do iPad
 
