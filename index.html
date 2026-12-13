@@ -566,6 +566,8 @@ function terrainPx(bx,by,dd,seed){
   if(dd<8.6)return GP.s;
   let n=vnoise(bx/26,by/26,seed+1)*.75+vnoise(bx/9,by/9,seed+2)*.25;
   let c=n>.6?(n<.625&&ck?GP.m:GP.l):n<.33?(n>.305&&ck?GP.m:GP.d):GP.m;
+  const pv=vnoise(bx/14,by/14,seed+11);if(pv>.72&&c!==GP.d)c=(pv>.78&&ck)?GP.d:GP.m;else if(pv<.2&&c===GP.m&&ck)c=GP.l;
+  const fh=hsh(bx>>2,by>>2,seed+12);if(fh<.018){const fx=(bx>>2)*4+1,fy=(by>>2)*4+1;if(bx===fx&&by===fy)return fh<.009?rgba('#f4f0d8'):rgba('#ffd84a');if((bx===fx-1||bx===fx+1)&&by===fy||(by===fy-1||by===fy+1)&&bx===fx)return fh<.009?rgba('#e8e0c0'):rgba('#f0a830')}
   const cx=bx>>3,cy=by>>3,h=hsh(cx,cy,seed+5);
   if(h<.5){const ox=cx*8+1+((h*977|0)%4),oy=cy*8+1+((h*3911|0)%4),rx=bx-ox,ry=by-oy;
     if(rx>=0&&rx<3&&ry>=0&&ry<3){const ch=GTUFT[(h*31|0)%3][ry][rx];if(ch==='t')c=n>.6?GP.t:GP.h;else if(ch==='l')c=n>.6?GP.h:GP.l;else if(ch==='s')c=GP.d}}
@@ -583,9 +585,6 @@ function paintMap(v,lv,ext){
     const o=(by*BW+bx)*4;d[o]=col[0];d[o+1]=col[1];d[o+2]=col[2];d[o+3]=255}
   x.putImageData(im,0,0);
   const V2=V,dx=V2.x;V2.x=x; // the drawing helpers write into the background buffer while it is painted
-  // build spots: little corner marks so you can see where towers go
-  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)if(lv.block[r][c]===0||lv.block[r][c]===3){const X=GX+c*P,Y=GY+r*P;x.fillStyle='rgba(16,40,12,.55)';
-    for(const[ox,oy,sx,sy]of[[1,1,1,1],[14,1,-1,1],[1,14,1,-1],[14,14,-1,-1]]){x.fillRect(X+ox,Y+oy,1,1);x.fillRect(X+ox+sx,Y+oy,1,1);x.fillRect(X+ox,Y+oy+sy,1,1)}}
   const onPath=(px,py)=>dist(px,py)<9;
   const isFree=(px,py)=>{const c=Math.floor((px-GX)/P),r=Math.floor((py-GY)/P);if(c<0||r<0||c>=COLS||r>=ROWS)return true;return lv.block[r][c]!==2};
   const cnt=Math.round(BW*BH/520);
@@ -1208,6 +1207,7 @@ function renderScene(g,v,ens){
   const ff=Math.abs(Math.floor(tm*3))%2;for(const f of v.flag||[])put(flagS(por,ff),f.x+sx,f.y+sy);
   const S0=isG?sel:null;
   if(isG&&g.tut===0&&Math.floor(tm*3)%2===0)cellBox(TUT_CELL.c,TUT_CELL.r,'#ff8a2a',.35);
+  if(isG&&(S0&&S0.type==='tile'||g.tut===0)){x.fillStyle='rgba(255,246,208,.45)';for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)if(g.lv.block[r][c]===0&&!(S0&&S0.c===c&&S0.r===r)){const X=bxw(c),Y=byw(r);for(const[ox,oy,dx,dy]of[[1,1,1,1],[P-2,1,-1,1],[1,P-2,1,-1],[P-2,P-2,-1,-1]]){x.fillRect(X+ox,Y+oy,1,1);x.fillRect(X+ox+dx,Y+oy,1,1);x.fillRect(X+ox,Y+oy+dy,1,1)}}}
   if(S0&&S0.type==='tile'){cellBox(S0.c,S0.r,'#ffb347',.25);if(S0.pick){rangeView(bxw(S0.c+.5),byw(S0.r+.5),ST({k:S0.pick,a:0,b:0}).rng*P,'#fff6d0')}}
   if(S0&&S0.type==='tower'){const t=S0.t,st=t.st||(t.st=ST(t));rangeView(bxw(t.x),byw(t.y),st.rng*P,'#fff6d0');if((S0.pick==='a'||S0.pick==='b')&&canUp(t,S0.pick)){const r2=ST({k:t.k,a:t.a+(S0.pick==='a'),b:t.b+(S0.pick==='b')}).rng;if(r2>st.rng+.01)ring(bxw(t.x),byw(t.y),r2*P,'#9fe07c',0,1)}}
   // towers, back to front on screen
