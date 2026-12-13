@@ -792,7 +792,7 @@ const dmgMul=()=>1+.08*rl('dmg'),rngMul=()=>1+.06*rl('rng'),costOf=n=>Math.round
 function toScreen(x,y){return portrait?{x:OX+(ROWS-y)*tile,y:OY+x*tile}:{x:OX+x*tile,y:OY+y*tile}}
 const fin=v=>isFinite(v)?v:0;
 function fixVh(){if(!navigator.standalone)return;let vh=innerHeight;const land=innerWidth>innerHeight,sh=land?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height);if(sh>vh&&sh-vh<=80)vh=sh;document.documentElement.style.setProperty('--vh',vh+'px')}
-addEventListener('resize',fixVh);addEventListener('orientationchange',()=>setTimeout(fixVh,300));fixVh();
+window.addEventListener('resize',fixVh);window.addEventListener('orientationchange',()=>setTimeout(fixVh,300));fixVh();
 function layout(){
   fixVh();const st=$('#stage'),SW=st.clientWidth,SH=st.clientHeight;if(!(SW>=20&&SH>=20))return;
   dpr=Math.min(3,window.devicePixelRatio||1);const DW=Math.round(SW*dpr),DH=Math.round(SH*dpr);
@@ -1229,8 +1229,8 @@ makeIcon();paintPics();document.querySelectorAll('.orb').forEach(o=>o.style.back
 // página de demonstração para os prints do README: ?demo=1 (batalha) ou ?demo=2 (torre selecionada)
 function demo(m){S.tut=1;startLevel(3,'n');G.tut=-1;G.gold=5000;const ks=['mg','cn','cr','sn','ts','ms'],b=G.lv.block;let n=0;
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(b[r][c]!==0||n>=12)continue;let adj=0;for(const[dc,dr]of[[1,0],[-1,0],[0,1],[0,-1]]){const R=b[r+dr];if(R&&R[c+dc]===1)adj=1}if(adj&&(r+c)%2===0&&build(ks[n%6],c,r))n++}
-  G.towers.forEach((t,i)=>{if(i%2===0)upgrade(t);if(i%3===0)upgrade(t)});G.gold=640;G.waveNo=5;callWave();callWave();G.speed=2;setSpd();
-  if(m==='3'){const b2=G.lv.block;let best=null,bd=1e9;for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(b2[r][c])continue;const q=Math.hypot(c-7.5,r-4.5);if(q<bd){bd=q;best={c,r}}}if(best)setTimeout(()=>select({type:'tile',c:best.c,r:best.r,pick:'cn'}),400)}
+  G.towers.forEach((t,i)=>{if(i%2===0)upgrade(t);if(i%3===0)upgrade(t)});G.fx=[];G.gold=640;G.waveNo=5;callWave();callWave();G.speed=2;setSpd();
+  if(m==='3'){const b2=G.lv.block;let best=null,bd=1e9;for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(b2[r][c])continue;const q=Math.hypot(c-7.5,r-4.5);if(q<bd){bd=q;best={c,r}}}if(best)setTimeout(()=>select({type:'tile',c:best.c,r:best.r,pick:null}),400)}
   if(m==='2'){const t=G.towers.find(t=>t.lvl===2)||G.towers[0];if(t)setTimeout(()=>select({type:'tower',t}),400)}}
 {const m=location.search.match(/[?&]demo=(\d)/);if(m)demo(m[1])}
 let mrT=0;new ResizeObserver(()=>{clearTimeout(mrT);mrT=setTimeout(()=>{if(!$('#menu').classList.contains('hidden')){renderMenu();if(HERO.view)sizeHero()}},150)}).observe($('#menu'));
