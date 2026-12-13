@@ -1893,15 +1893,15 @@ const GLOWC={};function glowC(r,col){const k=r+col;if(GLOWC[k])return GLOWC[k];c
   return GLOWC[k]=c}
 
 /* ---------- the day: dawn, morning, noon, golden hour, dusk, night. Only the land and its life take the light; towers and enemies stay clear ---------- */
-const DAYK=[[0,[255,196,150],.2,.15],[.1,[255,232,196],.07,0],[.22,[255,255,255],0,0],[.48,[255,255,255],0,0],[.58,[255,186,104],.2,0],[.66,[214,118,140],.32,.5],[.73,[76,96,176],.46,1],[.9,[76,96,176],.46,1],[1,[255,196,150],.2,.15]];
+const DAYK=[[0,[255,196,150],.2,.15],[.1,[255,232,196],.07,0],[.22,[255,255,255],0,0],[.48,[255,255,255],0,0],[.58,[255,186,104],.2,0],[.66,[206,112,140],.42,.5],[.73,[62,82,156],.74,1],[.9,[62,82,156],.74,1],[1,[255,196,150],.2,.15]];
 const DAYLEN=240;
 function dayAt(t){const p=TODF?TOD%1:((t/DAYLEN)+.12)%1;let i=0;while(i<DAYK.length-2&&DAYK[i+1][0]<=p)i++;const a=DAYK[i],b=DAYK[i+1],q=(p-a[0])/Math.max(1e-6,b[0]-a[0]),s=q*q*(3-2*q);
   return{c:[0,1,2].map(j=>a[1][j]+(b[1][j]-a[1][j])*s),a:a[2]+(b[2]-a[2])*s,dark:a[3]+(b[3]-a[3])*s,p}}
 function drawLight(v,g,tm,sx,sy){if(!REGv(v))return;const x=v.x,L=v.day=dayAt(tm),rn=v.rainA||0;
-  const a=Math.min(.6,L.a+rn*.22),c=L.c.map((q,j)=>q*(1-rn*.35)+[138,150,170][j]*rn*.35);
-  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;if(a>.003){const k=.5+.5*(1-L.dark);x.globalAlpha=Math.min(.62,a*.95);x.fillStyle=`rgb(${c.map(q=>Math.round(q*k*.8)).join(',')})`;const fs0=x.fillStyle,ga0=x.globalAlpha,gc0=x.globalCompositeOperation;x.fillRect(0,0,v.BW,v.BH);x.globalAlpha=1;if(QS&&QS.get('dbg')){document.title='L '+fs0+' '+ga0+' '+gc0+' '+a}}
+  const a=Math.min(.8,L.a+rn*.22),c=L.c.map((q,j)=>q*(1-rn*.35)+[138,150,170][j]*rn*.35);
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;if(a>.003){x.globalCompositeOperation='multiply';x.fillStyle=`rgb(${c.map(q=>Math.round(255-a*(255-q))).join(',')})`;x.fillRect(0,0,v.BW,v.BH);x.globalCompositeOperation='source-over'}
   const dk=Math.max(L.dark,rn*.35);
-  if(dk>.02){x.globalCompositeOperation='lighter';for(const l of v.lights||[]){const fl=l.f?(.85+.15*Math.sin(tm*9+l.x)):1;x.globalAlpha=dk*.85*fl;x.drawImage(glowC(l.r,l.c),Math.round(l.x+sx-l.r),Math.round(l.y+sy-l.r))}x.globalAlpha=1;x.globalCompositeOperation='source-over';
+  if(dk>.02){x.globalCompositeOperation='lighter';if(g&&g.towers)for(const t of g.towers){x.globalAlpha=dk*.55;const X=bxw(t.x),Y=byw(t.y);x.drawImage(glowC(20,'#ffd08a'),Math.round(X-20),Math.round(Y-20))}for(const l of v.lights||[]){const fl=l.f?(.85+.15*Math.sin(tm*9+l.x)):1;x.globalAlpha=dk*.85*fl;x.drawImage(glowC(l.r,l.c),Math.round(l.x+sx-l.r),Math.round(l.y+sy-l.r))}x.globalAlpha=1;x.globalCompositeOperation='source-over';
     for(const l of v.lights||[])if(l.dot){x.globalAlpha=Math.min(1,dk*1.4);x.fillStyle=l.dot;x.fillRect(Math.round(l.x+sx)-1,Math.round(l.y+sy)-1,2,2)}x.globalAlpha=1}}
 const REGv=v=>v&&v.reg;
 
