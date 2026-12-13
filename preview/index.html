@@ -652,23 +652,41 @@ function coilS(f,por){return sp('coil'+f+por,()=>{const g=grid(10,14);for(let y=
 
 /* enemies, drawn facing right and turned a quarter at a time */
 function enemyG(k,f){let g;
-  if(k==='rc'||k==='md'){g=grid(11,9);const md=k==='md',body=md?'#e8e2cf':'#5c7a34',hel=md?'#f4f1e6':'#3e5a24';
-    gell(g,4.5,4.5,2.6,4,body);grect(g,1,3,2,3,md?'#d63b2b':'#6b5530');if(md){gset(g,1,4,'#ffffff')}
-    gcirc(g,5,4.5,2.1,hel);if(!md)grect(g,6,5+(f?0:-1),5,1,'#2a2a2a');else grect(g,6,6,2,2,'#a33');
-    grect(g,5,f?1:2,2,1,body);grect(g,5,f?7:6,2,1,body)}
+  // light comes from the top left: each part gets a lit edge, a mid tone and a dark edge, with rivets and small highlights
+  const plate=(x0,y0,w,h,m,l,d)=>{grect(g,x0,y0,w,h,m);grect(g,x0,y0,w,1,l);grect(g,x0,y0,1,h,l);grect(g,x0,y0+h-1,w,1,d);grect(g,x0+w-1,y0,1,h,d)};
+  const tread=(x0,y0,w,h)=>{grect(g,x0,y0,w,h,'#2e2e28');grect(g,x0,y0,w,1,'#4a4a40');for(let x=x0+((f)&1);x<x0+w;x+=2)for(let y=y0+1;y<y0+h;y++)gset(g,x,y,'#1a1a16');for(let x=x0+1;x<x0+w-1;x+=4)gset(g,x,y0+(h>>1),'#6a6a5e')};
+  if(k==='rc'||k==='md'){g=grid(11,9);const md=k==='md',body=md?'#e8e2cf':'#5c7a34',bd=md?'#b8b09a':'#3e5a24',bl=md?'#ffffff':'#7a9a48',hel=md?'#f4f1e6':'#4a6a2a';
+    gell(g,4.5,4.5,2.6,4,body);for(let y=1;y<9;y++){gset(g,3,y,bl)}gset(g,5,8,bd);gset(g,5,1,bl);
+    grect(g,1,3,2,3,md?'#d63b2b':'#6b5530');gset(g,1,3,md?'#ff7a6a':'#8a7040');gset(g,2,5,md?'#8a1a14':'#4a3a20');if(md)gset(g,1,4,'#ffffff');
+    grect(g,5,f?1:2,2,1,body);grect(g,5,f?7:6,2,1,body);gset(g,6,f?1:2,'#e0b890');gset(g,6,f?7:6,'#e0b890');
+    gcirc(g,5,4.5,2.1,hel);gset(g,4,3,md?'#ffffff':'#7a9a48');gset(g,5,3,md?'#ffffff':'#6a8a3a');gset(g,6,6,bd);
+    if(!md){grect(g,6,5+(f?0:-1),5,1,'#2a2a2a');gset(g,10,5+(f?0:-1),'#7a7a7a');gset(g,7,5+(f?0:-1),'#5a3a1a')}else{grect(g,6,6,2,2,'#a33');gset(g,6,6,'#ff6a5a')}}
   else if(k==='cm'){g=grid(11,9);gell(g,4.5,4.5,2.8,4.1,'#4f6236');for(const[x,y]of[[3,2],[5,6],[2,5],[4,7],[6,1]])gset(g,x,y,'#6f8a44');for(const[x,y]of[[3,6],[5,2],[2,3]])gset(g,x,y,'#2e3a1e');
-    gcirc(g,5,4.5,2.2,'#3a4a26');gset(g,4,4,'#6f8a44');gset(g,6,5,'#2e3a1e');grect(g,6,5+(f?0:-1),5,1,'#2a2a2a');grect(g,5,f?1:2,2,1,'#4f6236');grect(g,5,f?7:6,2,1,'#4f6236')}
-  else if(k==='ap'){g=grid(18,12);for(const x of[2,6,13])for(const y of[0,11])grect(g,x,y,3,1,(x+f)%2?'#1e1e1e':'#333');grect(g,1,1,11,10,'#8a7a52');for(let y=2;y<10;y+=2)grect(g,2,y,9,1,'#a8955f');
-    grect(g,12,2,5,8,'#6a5a36');grect(g,15,3,1,6,'#bfe8ff');gset(g,17,3,'#ffe08a');gset(g,17,8,'#ffe08a');grect(g,3,4,2,4,'#5f5236')}
-  else if(k==='bt'){g=grid(14,7);grect(g,0,3,3,1,'#1e1e1e');grect(g,11,3,3,1,'#1e1e1e');grect(g,2,2,9,3,'#d9b23a');grect(g,10,1,1,5,'#3a3a3a');grect(g,3,3,7,1,'#a8872a');gcirc(g,6.5,3.5,1.9,'#c0392b');gset(g,6,3,'#ff7a6a');if(f)gset(g,0,2,'#9a9a9a')}
-  else if(k==='bl'){g=grid(16,12);for(const x of[2,6,10])for(const y of[0,11])grect(g,x,y,3,1,(x+f)%2?'#1e1e1e':'#333');grect(g,1,1,13,10,'#77808a');grect(g,12,2,2,8,'#5d656e');
-    grect(g,3,3,7,6,'#868f99');gcirc(g,6.5,6,2,'#5d656e');grect(g,8,5,7,2,'#2e3236');gset(g,13,3,'#bfe8ff');gset(g,13,8,'#bfe8ff')}
-  else if(k==='tq'){g=grid(18,14);grect(g,0,0,15,3,'#3a3a32');grect(g,0,11,15,3,'#3a3a32');for(let x=f;x<15;x+=2){gset(g,x,1,'#22221c');gset(g,x,12,'#22221c')}
-    grect(g,1,3,13,8,'#56653f');grect(g,2,4,11,6,'#617248');gcirc(g,6.5,7,3.4,'#6d7f4f');grr(g,6.5,7,0,2,11.5,0,.95,'#2c3324');gcirc(g,6.5,7,1.5,'#4d5c38')}
-  else if(k==='dr'){g=grid(13,13);const c=6.5;for(const a of[Math.PI/4,-Math.PI/4])grr(g,c,c,a,-5,5,0,.6,'#2a3340');gcirc(g,c,c,2.3,'#3b4b5e');gset(g,c+1,c,'#ff5040');
-    for(const[x,y]of[[2.5,2.5],[10.5,2.5],[2.5,10.5],[10.5,10.5]]){if(f)gcirc(g,x,y,2.1,'#a9b4c2');else{grect(g,x-2.5,y-.5,5,1,'#d4dce6');grect(g,x-.5,y-2.5,1,5,'#d4dce6')}}}
-  else{g=grid(24,20);grect(g,0,0,19,4,'#2a2a24');grect(g,0,16,19,4,'#2a2a24');for(let x=f;x<19;x+=2){gset(g,x,1,'#141410');gset(g,x,2,'#141410');gset(g,x,17,'#141410');gset(g,x,18,'#141410')}
-    grect(g,1,4,17,12,'#2f3527');grect(g,2,5,15,10,'#3a4230');grect(g,2,9,15,2,'#ff8a2a');gcirc(g,8.5,10,5,'#454d3a');grr(g,8.5,10,0,3,15.5,-1.8,.95,'#1e221a');grr(g,8.5,10,0,3,15.5,1.8,.95,'#1e221a');gcirc(g,8.5,10,2.2,'#5a6448');gset(g,7,8,'#ff8a2a');grect(g,3,6,1,3,'#9a9a8a')}
+    for(const[x,y]of[[1,3],[1,6],[7,2],[7,7]])gset(g,x,y,'#7a9a3a');grect(g,5,f?1:2,2,1,'#4f6236');grect(g,5,f?7:6,2,1,'#4f6236');
+    gcirc(g,5,4.5,2.2,'#3a4a26');gset(g,4,4,'#6f8a44');gset(g,4,3,'#88a858');gset(g,6,5,'#2e3a1e');grect(g,6,5+(f?0:-1),5,1,'#2a2a2a');gset(g,10,5+(f?0:-1),'#7a7a7a')}
+  else if(k==='ap'){g=grid(18,12);for(const x of[1,5,12])for(const y of[0,9]){grect(g,x,y,4,3,'#1e1e1e');grect(g,x+1,y+1,2,1,(x+f)%2?'#5a5a50':'#3a3a34');gset(g,x+1+((f)&1),y+1,'#8a8a7a')}
+    plate(1,1,11,10,'#8a7a52','#b4a370','#5f5236');for(let y=3;y<9;y+=2)grect(g,2,y,9,1,'#9c8b5c');for(const[x,y]of[[2,2],[10,2],[2,9],[10,9]])gset(g,x,y,'#d8c88e');
+    plate(12,2,5,8,'#6a5a36','#8a7a4a','#4a3e24');grect(g,15,3,1,6,'#7ac8f0');gset(g,15,3,'#e0f6ff');gset(g,15,4,'#bfe8ff');gset(g,17,3,'#ffe08a');gset(g,17,8,'#ffe08a');gset(g,17,4,'#c89a3a');gset(g,17,7,'#c89a3a');
+    grect(g,3,4,3,4,'#5f5236');grect(g,3,4,3,1,'#7a6c48');gcirc(g,7.5,6,1.3,'#4a3e24');gset(g,7,5,'#9c8b5c')}
+  else if(k==='bt'){g=grid(14,7);grect(g,0,3,3,1,'#1e1e1e');grect(g,11,3,3,1,'#1e1e1e');gset(g,1,3,'#5a5a5a');gset(g,12,3,'#5a5a5a');
+    grect(g,2,2,9,3,'#d9b23a');grect(g,2,2,9,1,'#f6d870');grect(g,2,4,9,1,'#a8872a');grect(g,10,1,1,5,'#3a3a3a');gset(g,10,1,'#7a7a7a');gset(g,9,3,'#ffe9a0');
+    gcirc(g,6.5,3.5,1.9,'#c0392b');gset(g,6,3,'#ff7a6a');gset(g,5,3,'#ff9a8a');gset(g,7,4,'#7a1a14');gset(g,8,3,'#e8c8a0');if(f)gset(g,0,2,'#9a9a9a');else gset(g,0,4,'#7a7a7a')}
+  else if(k==='bl'){g=grid(16,12);for(const x of[2,6,10])for(const y of[0,9]){grect(g,x,y,4,3,'#1e1e1e');grect(g,x+1,y+1,2,1,(x+f)%2?'#5a5a54':'#3a3a36');gset(g,x+1+((f)&1),y+1,'#9a9a90')}
+    plate(1,1,13,10,'#77808a','#a4adb8','#4e555d');plate(12,2,2,8,'#5d656e','#7d858e','#3e444a');
+    plate(3,3,7,6,'#868f99','#b0b8c2','#5d656e');for(const[x,y]of[[4,4],[8,4],[4,7],[8,7],[2,2],[11,2],[2,9],[11,9]])gset(g,x,y,'#cfd6de');
+    gcirc(g,6.5,6,2,'#5d656e');gset(g,6,5,'#9aa3ad');grect(g,8,5,7,2,'#2e3236');grect(g,8,5,7,1,'#4e555c');gset(g,14,5,'#1a1c1e');gset(g,13,3,'#bfe8ff');gset(g,13,8,'#bfe8ff');gset(g,13,4,'#6ab0d8')}
+  else if(k==='tq'){g=grid(18,14);tread(0,0,15,3);tread(0,11,15,3);
+    plate(1,3,13,8,'#56653f','#7a8c58','#3a4628');plate(2,4,11,6,'#617248','#7e9160','#4a5836');for(const[x,y]of[[2,4],[12,4],[2,9],[12,9]])gset(g,x,y,'#9aac78');
+    gcirc(g,6.5,7,3.4,'#6d7f4f');gcirc(g,6.5,7,3.4-1,'#7a8c58');gset(g,5,5,'#a0b47e');gset(g,4,6,'#90a46e');gset(g,8,9,'#4a5836');gset(g,9,8,'#4a5836');
+    grr(g,6.5,7,0,2,11.5,0,.95,'#2c3324');grect(g,10,6,5,1,'#4a5438');grect(g,16,6,1,2,'#1a1e16');gcirc(g,6.5,7,1.5,'#4d5c38');gset(g,6,6,'#8a9c68');gset(g,4,8,'#ffd84a')}
+  else if(k==='dr'){g=grid(13,13);const c=6.5;for(const a of[Math.PI/4,-Math.PI/4])grr(g,c,c,a,-5,5,0,.6,'#2a3340');gcirc(g,c,c,2.3,'#3b4b5e');gcirc(g,c-.5,c-.5,1.2,'#5a6e86');gset(g,c+1,c,'#ff5040');gset(g,c+1,c-1,'#ffb0a0');
+    for(const[x,y]of[[2.5,2.5],[10.5,2.5],[2.5,10.5],[10.5,10.5]]){if(f){gcirc(g,x,y,2.1,'#a9b4c2');gset(g,x-1,y-1,'#e4eaf2')}else{grect(g,x-2.5,y-.5,5,1,'#d4dce6');grect(g,x-.5,y-2.5,1,5,'#d4dce6')}gset(g,x,y,'#2a3340')}}
+  else{g=grid(24,20);tread(0,0,19,4);tread(0,16,19,4);
+    plate(1,4,17,12,'#2f3527','#4a5440','#1e2218');plate(2,5,15,10,'#3a4230','#525c46','#282e20');grect(g,2,9,15,2,'#ff8a2a');grect(g,2,9,15,1,'#ffb060');
+    for(let x=3;x<17;x+=3){gset(g,x,6,'#6a745c');gset(g,x,13,'#6a745c')}
+    gcirc(g,8.5,10,5,'#454d3a');gcirc(g,8.5,10,4,'#4e5742');gset(g,6,7,'#727c62');gset(g,5,8,'#6a745a');gset(g,7,6,'#626c52');
+    grr(g,8.5,10,0,3,15.5,-1.8,.95,'#1e221a');grr(g,8.5,10,0,3,15.5,1.8,.95,'#1e221a');grect(g,13,8,3,1,'#3a4030');grect(g,13,11,3,1,'#3a4030');
+    gcirc(g,8.5,10,2.2,'#5a6448');gset(g,8,9,'#8a9476');gset(g,7,8,'#ff8a2a');grect(g,3,6,1,3,'#9a9a8a');gset(g,3,6,'#e0e0d0')}
   return g}
 const ANIM={rc:1,md:1,bt:1,bl:1,tq:1,dr:1,bs:1,cm:1,ap:1};
 function enemyS(k,dir,f,por){return sp('e'+k+dir+f+por,()=>{const g=grot(enemyG(k,f),dir);return spr(g,g.w/2,g.h/2,{bev:.22,por})})}
@@ -770,6 +788,8 @@ function waterSD(lv,GX,GY){const F=(lv.water||[]).map(w=>w.t==='river'?{t:'r',h:
 function waterPx(bx,by,sd,seed){if(sd>-1.2)return WP.o;if(sd>-2.4)return hsh(bx>>1,by>>1,seed+24)<.45?WP.h:WP.l;if(sd>-3.4&&hsh(bx,by,seed+25)<.25)return WP.l;
   const t=hsh(bx>>2,by,seed+21);if(t<.06&&((bx+by*3)&3)!==0)return sd>-4?WP.h:WP.l; // short ripple dashes
   if(hsh(bx,by,seed+22)<.004)return WP.w;
+  const lp=hsh(bx>>3,by>>3,seed+27);if(lp<.09&&sd<-5){const ox=(bx>>3)*8+2+((lp*900|0)%3),oy=(by>>3)*8+2,rx=bx-ox,ry=by-oy,q=rx*rx*.36+ry*ry*.5;
+    if(q<2.4&&!(rx>=1&&ry===0))return q<.6&&lp<.03?rgba('#ff9ac2'):ry<0||rx<0?rgba('#7cc04a'):rgba('#4e8a2e');if(q<3.6&&ry>=0)return WP.d}
   if(sd<-6)return((bx+by)&1)&&sd>-7?WP.m:WP.d;return WP.m}
 function bridgePx(x,b,GX,GY){const h=b.o==='h',L=Math.round(b.len?Math.max(1.5,b.len)*P:b.w?P*1.75:P*1.5),Wd=18,cx=GX+(b.x!=null?b.x:b.c+.5)*P,cy=GY+(b.y!=null?b.y:b.r+.5)*P;
   const R=(u,w,a,bb,col)=>{x.fillStyle=col;if(h)x.fillRect(Math.round(cx-L/2+u),Math.round(cy-Wd/2+w),a,bb);else x.fillRect(Math.round(cx-Wd/2+w),Math.round(cy-L/2+u),bb,a)};
@@ -1533,7 +1553,7 @@ function renderScene(g,v,ens){
     if(t.lvl>=3&&Math.floor(tm*5+t.c*3)%9===0){const o=sOff(5,-9);pxl(bxw(t.x)+o.x,byw(t.y)+o.y,'#fff6c8')}}
   const frozen=g.freezeT>0;
   if(isG&&!g.over)for(const t of tw)if(canAfford(t))upArrow(bxw(t.x),byw(t.y),tm+t.x*.37);
-  if(isG&&g.clearing)for(const d of g.clearing){const X=bxw(d.c+.5),Y=byw(d.r+.5),q=Math.min(1,d.clr.t/d.clr.T),w=16,top=d.k==='tree'?-24:-16;
+  if(isG&&g.clearing)for(const d of g.clearing){const X=bxw(d.c+.5),Y=byw(d.r+.5),q=Math.min(1,d.clr.t/d.clr.T),w=16,top=d.k==='tree'?-32:-16;
     urect(X,Y,-w/2-1,top-1,w+2,5,'#1a1206');urect(X,Y,-w/2,top,w,3,'#4a3a20');urect(X,Y,-w/2,top,Math.max(1,Math.round(w*q)),3,'#ffd84a');urect(X,Y,-w/2,top,Math.max(1,Math.round(w*q)),1,'#fff6c8');
     const sw=Math.floor(tm*6)%2,ax=-w/2-6;urect(X,Y,ax+2,top-2+sw,1,6,'#7c4c24');urect(X,Y,ax,top-2+sw,3,3,'#d6d0c2');urect(X,Y,ax,top-2+sw,1,3,'#57524a')}
   const drawE=e=>{const air=e.air,dir=dirOf(e.ang),f=Math.abs(e.k==="dr"?Math.floor(tm*14):Math.floor(tm*6+(e.wob||0)))%2,s=enemyS(e.k,dir,f,por),X=bxw(e.x),Y=byw(e.y),rp=Math.round(e.def.r*P);
