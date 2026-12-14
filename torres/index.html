@@ -2865,7 +2865,7 @@ function demo(m){S.tut=1;const lq=/[?&]lv=(\d)/.exec(location.search);startLevel
   for(const{c,r}of cells){if(n>=12)break;let adj=0;for(const[dc,dr]of[[1,0],[-1,0],[0,1],[0,-1]]){const R=b[r+dr];if(R&&R[c+dc]===1)adj=1}if(adj&&(r+c)%2===0&&!G.towers.some(t=>Math.hypot(t.x-c-.5,t.y-r-.5)<1.6)&&build(ks[n%6],c,r))n++}
   G.towers.forEach((t,i)=>{if(i%2===0)upgrade(t);if(i%3===0)upgrade(t)});G.fx=[];G.gold=640;G.waveNo=5;callWave();callWave();G.speed=2;setSpd();
   if(m==='3'){const b2=G.lv.block;let best=null,bd=1e9;for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(b2[r][c])continue;const q=Math.hypot(c-COLS/2+.5,r-ROWS/2+.5);if(q<bd){bd=q;best={c,r}}}if(best)setTimeout(()=>select({type:'tile',c:best.c,r:best.r,pick:null}),400)}
-  if(m==='4'){const ds=G.lv.deco.slice().sort((a,b)=>Math.hypot(a.c-COLS/2,a.r-ROWS/2)-Math.hypot(b.c-COLS/2,b.r-ROWS/2)),d=ds[0];if(d)setTimeout(()=>select({type:'deco',d,c:d.c,r:d.r,pick:null}),400)}
+  if(m==='4'){const big=G.lv.deco.filter(d=>decoTime(d)>=3),ds=(big.length?big:G.lv.deco).slice().sort((a,b)=>Math.hypot(a.c-COLS/2,a.r-ROWS/2)-Math.hypot(b.c-COLS/2,b.r-ROWS/2)),d=ds[0];if(d)setTimeout(()=>select({type:'deco',d,c:d.c,r:d.r,pick:null}),400)}
   if(m==='2'){const t=G.towers.filter(t=>t.lvl===2).sort((p,q)=>Math.hypot(p.x-COLS/2,p.y-ROWS/2)-Math.hypot(q.x-COLS/2,q.y-ROWS/2))[0]||G.towers[0];if(t)setTimeout(()=>select({type:'tower',t}),400)}}
 {const q=location.search.match(/[?&]phone=(\d+)x(\d+)/);if(q){const a=$('#app');a.style.inset='auto';a.style.left=a.style.top='0';a.style.width=q[1]+'px';a.style.height=q[2]+'px';a.style.outline='2px solid #f0f'}}
 {const m=location.search.match(/[?&]demo=(\d)/);if(m)demo(m[1])}
