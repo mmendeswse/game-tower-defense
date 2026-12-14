@@ -1,8 +1,17 @@
-<p align="center"><img src="screenshots/icone.png" width="128" alt="Ícone do jogo: torre de pedra com bandeira laranja ao entardecer"></p>
+<p align="center"><img src="logo-192.png" width="128" alt="Logo M Games: letra M em pixel art"></p>
 
-<h1 align="center">Fortim: Defesa do Planalto</h1>
+<h1 align="center">M Games</h1>
 
-<p align="center"><b><a href="https://mmendeswse.github.io/game-tower-defense/">▶ Jogar agora</a></b></p>
+<p align="center"><b><a href="https://mmendeswse.github.io/game-tower-defense/">▶ Abrir o M Games</a></b></p>
+
+M Games é uma central de jogos em pixel art, em português, feita para o navegador e pensada para o iPad. Na tela inicial você escolhe o jogo:
+
+- **[Fortim: Defesa de Torres](https://mmendeswse.github.io/game-tower-defense/torres/)**: defesa de torres com regiões, castelo e mapa cheio de vida.
+- **[Turbo Kart](https://mmendeswse.github.io/game-tower-defense/kart/)**: corrida de kart com piso em perspectiva, derrapagem com turbo, itens, pérolas, 3 voltas e 7 rivais na pista Baía Coral. Controles por toque (botões na tela) ou teclado (setas, Shift ou Z para derrapar, X para item).
+
+Todos os jogos, desenhos e músicas são originais. Endereços antigos do Fortim levam direto para a nova página dele, e os jogos salvos continuam valendo.
+
+## Fortim: Defesa de Torres
 
 Fortim é um jogo de defesa de torres (tower defense) em português, feito para jogar no navegador e pensado para o iPad. O visual é em pixel art, no estilo dos videogames de 16 bits dos anos 90: grama com tufos e flores, trilha de terra, rios e lagos com brilhos na água, pontes de madeira, árvores, pedras, caixotes, barris, fardos de feno, casinhas com fumaça na chaminé e poços, e um castelo no fim da estrada. O mapa tem vida: ovelhas, vacas, galinhas, coelhos e cervos passeando, patos e vitórias-régias nos lagos, peixes pulando, uma barbatana de tubarão subindo o rio, juncos nas margens, borboletas e bandos de pássaros cruzando o céu. Tudo isso é só enfeite: não bloqueia a estrada nem atrapalha a mira das torres. Uma coluna de soldados, motos, blindados, tanques, drones, camuflados e transportes avança por uma trilha até a sua base. Você constrói torres ao lado da trilha, melhora as melhores, usa poderes especiais na hora certa e não deixa ninguém passar.
 
@@ -19,15 +28,11 @@ Cada fase tem de 8 a 15 ondas de inimigos. Cada inimigo que chega ao castelo, no
 1. Toque em qualquer espaço de grama livre do mapa. Só a trilha, a água, as árvores e as pedras não aceitam torre. Abre um menu redondo com as torres e o preço embaixo de cada uma. Toque numa torre e ela é construída na hora, com o alcance aparecendo em volta por um instante.
 2. Toque no botão laranja **Iniciar**, embaixo à direita. Ao lado dele fica o botão verde de velocidade (»), que alterna entre 1x, 2x e 3x. Depois ele vira **Onda 2**, **Onda 3**... Se chamar a próxima onda antes da hora, você ganha ouro extra.
 3. Cada inimigo derrubado rende ouro, e cada onda vencida paga mais um tanto no fim. Use para construir mais torres ou para melhorar as que já existem.
-4. Toque numa torre para abrir o menu dela:
-   - **Seta laranja e seta azul:** são os dois caminhos de melhoria, cada um com 3 níveis. Só um dos dois pode passar do nível 1, então você escolhe a especialidade da torre.
-   - **Mira:** escolhe em quem a torre atira: o **primeiro** da fila, o **último**, o mais **forte** ou o mais **perto**.
-   - **Moeda:** vende a torre (devolve 70% do que foi gasto).
-   Um toque numa seta já compra a melhoria. A caixa ao lado mostra a próxima melhoria de cada caminho e o preço. Só a venda pede um segundo toque, para confirmar.
+4. Toque numa torre para abrir o menu dela, com dois botões: **Melhorar** (mostra o preço da próxima melhoria) e **Vender** (devolve parte do que foi gasto e pede um segundo toque para confirmar).
 5. Árvores, pedras, caixotes, barris e fardos no meio do campo podem ser limpos: toque neles e depois no machado. A limpeza leva um tempinho, com uma barra enchendo em cima do objeto, e o jogo continua enquanto isso (flores levam 1,5 segundo, árvores 4 e pedras 6). Quando a barra enche, o objeto some, você ganha o ouro (10 pela árvore, 15 pela pedra) e o espaço fica livre para uma torre.
 6. Nos apertos, use os poderes nos botões redondos embaixo à esquerda.
 
-No alto há uma barra fixa: vidas, ouro e onda à esquerda, o aviso da onda no meio, e tela cheia e pausa à direita. O volume dos efeitos e da música fica no menu de pausa. As dicas aparecem embaixo, entre os poderes e o botão Iniciar, sem cobrir o mapa nem os botões.
+No alto há uma barra fixa: vidas, ouro e onda à esquerda, o aviso da onda no meio, e som, tela cheia e pausa à direita. O volume dos efeitos e da música fica no menu de pausa. As dicas aparecem embaixo, entre os poderes e o botão Iniciar, sem cobrir o mapa nem os botões.
 
 Quando o ouro já dá para melhorar uma torre, aparece uma setinha amarela em cima dela, e no menu da torre o botão dessa melhoria fica verde e piscando. Cada torre melhorada ganha marquinhas embaixo: laranja para o primeiro caminho e azul para o segundo. Um toque num lugar onde não dá para construir mostra um X vermelho, e uma torre cara demais treme no menu.
 

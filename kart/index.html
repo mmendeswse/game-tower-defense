@@ -69,7 +69,8 @@ h2{margin:0;font-size:clamp(14px,3vw,22px);color:#ffd84a;text-shadow:3px 3px #1a
 .st i b{position:absolute;left:0;top:0;bottom:0;background:#7ae0ff}
 .hint{font-size:9px;color:#b8b0e0;line-height:1.8;max-width:760px}
 table{border-collapse:collapse;font-size:clamp(9px,1.6vw,13px)}
-td{padding:6px 10px;text-align:left}
+td{padding:6px 10px;text-align:left;white-space:nowrap}
+td:last-child{padding-left:28px;text-align:right}
 tr.me td{color:#ffd84a}
 td.sw i{display:inline-block;width:14px;height:14px;border:2px solid #1a1030;border-radius:3px;vertical-align:middle}
 .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
@@ -102,7 +103,7 @@ td.sw i{display:inline-block;width:14px;height:14px;border:2px solid #1a1030;bor
 </div>
 <div class="scr" id="sTitle">
  <div class="tpan"><div class="logo">TURBO<em>KART</em></div>
- <div class="tsub">Pista Coral · 8 karts · 3 voltas</div>
+ <div class="tsub">Baía Coral · 8 karts · 3 voltas</div>
  <div class="blink px">TOQUE PARA COMEÇAR</div></div>
  <div class="row"><a class="btn b2" href="../">◀ Mais jogos</a></div>
 </div>
@@ -324,7 +325,7 @@ function placeScenery(){SEED=99;
 const LAPS=3,CAMD=40,CAMH=19.2;
 const G={st:'load',t:0,karts:[],orbs:[],pearls:[],shots:[],oils:[],fx:[],cam:{x:0,y:0,a:0},player:null,cnt:0,timer:0,finishT:0,order:[],msgT:0,att:0,attT:0};
 const SAVE=(()=>{try{return Object.assign({mute:0,pick:0,best:{}},JSON.parse(localStorage.getItem('turbokart-v1')||'{}'))}catch(e){return{mute:0,pick:0,best:{}}}})();
-const persist=()=>{try{localStorage.setItem('turbokart-v1',JSON.stringify(SAVE))}catch(e){}};
+const persist=()=>{if(typeof DEMO!=='undefined'&&DEMO)return;try{localStorage.setItem('turbokart-v1',JSON.stringify(SAVE))}catch(e){}};
 function newKart(ri,slot,isPlayer){const R=RACERS[ri],back=Math.floor(slot/2)*7+4,side=slot%2?7:-7,j=((-back)%N+N)%N,p=TR[j];
   return{ri,R,isP:!!isPlayer,x:p.x+p.nx*side,y:p.y+p.ny*side,a:p.a,vx:0,vy:0,z:0,vz:0,steer:0,idx:j,lap:0,half:true,prog:-back,done:false,ft:0,
     drift:0,dch:0,boost:0,spin:0,shield:0,fall:0,item:null,roll:0,pearls:0,lapT:0,bestLap:0,lapStart:0,

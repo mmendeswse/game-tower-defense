@@ -1,6 +1,6 @@
 {
-  "name": "Game",
-  "short_name": "Game",
+  "name": "Fortim: Defesa de Torres",
+  "short_name": "Fortim",
   "description": "Fortim: Defesa do Planalto, um jogo de defesa de torres.",
   "start_url": "./",
   "scope": "./",
