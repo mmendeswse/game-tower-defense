@@ -451,7 +451,7 @@ function layout(){const vw=innerWidth,vh=innerHeight;portrait=vh>vw*1.05;let nw,
   CSS={w:cw,h:ch,l:cl,t:ct};Object.assign(cvs.style,{width:cw+'px',height:ch+'px',left:cl+'px',top:ct+'px'});
   const hud=$('#hud');Object.assign(hud.style,{left:cl+'px',top:ct+'px',width:cw+'px',height:ch+'px'});
   const u=Math.min(ch,cw*.75);hud.style.setProperty('--f0',Math.round(u*.085)+'px');hud.style.setProperty('--f1',Math.round(u*.036)+'px');hud.style.setProperty('--f2',Math.round(u*.03)+'px');hud.style.setProperty('--ib',Math.round(u*.11)+'px');
-  $('#pos').style.top=(portrait?10:Math.round(u*.02)+56)+'px';
+  const pt=portrait?10:Math.round(u*.02)+56;$('#pos').style.top=pt+'px';$('#tim').style.top=(pt+Math.round(u*.085*1.12))+'px';
   const mp=$('#map'),ms=Math.round(u*.2);Object.assign(mp.style,{width:ms+'px',height:ms+'px',left:portrait?'2%':'auto',right:portrait?'auto':'2.2%',top:portrait?'auto':'auto',bottom:portrait?'3%':Math.round(ch*.33)+'px'});
   if(portrait)mp.style.left='auto',mp.style.right='2.2%',mp.style.bottom='3%';
   // touch buttons
@@ -663,6 +663,7 @@ function frame(ts){requestAnimationFrame(frame);let d=Math.min(.1,(ts-last)/1000
   if(G.st==='select'&&PREV.length&&ts-prevTick>110){prevTick=ts;const f=(ts/110|0)%24;for(const[c,fr]of PREV){const x=c.getContext('2d');x.clearRect(0,0,96,96);x.drawImage(fr[f],0,0)}}}
 
 /* ---------------- start ---------------- */
+if(DEMO)addEventListener('error',e=>{document.title='ERR '+e.message+' @'+e.lineno});
 function boot(){buildTexture();buildSprites();placeScenery();BANNER=bannerText('TURBO KART · BAIA CORAL',112);buildMap();layout();updMute();$('#load').remove();
   if(DEMO){G.autopilot=!QS.has('drive');G.pick=+(QS.get('p')||0);startRace(G.pick);const ff=+(QS.get('t')||0);if(ff){G.cnt=.001;for(let i=0;i<ff*120;i++)update(DT)}}
   else goTitle();requestAnimationFrame(frame)}
