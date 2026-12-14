@@ -208,6 +208,7 @@ html.rot #app{inset:auto;left:0;top:0;width:var(--rw);height:var(--rh);transform
 .hbtns{display:flex;gap:12px;flex-wrap:wrap}
 #contBtn{min-height:58px;font-size:18px;padding:0 22px;background:#2f8a3a;line-height:1.25}
 #contBtn small{display:block;font-size:13px;opacity:.9}
+#hubBtn{display:inline-flex;align-items:center;min-height:58px;padding:0 20px;font:700 17px system-ui,-apple-system,sans-serif;color:#f8e2b0;background:#3a2a5e;border:3px solid #1a1206;border-radius:8px;text-decoration:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.3)}
 #toast{position:absolute;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:12px 20px;z-index:9;opacity:0;pointer-events:none;transition:opacity .3s;color:#fff;font-size:16px}
 #toast.show{opacity:1}
 #ov .card{max-height:calc(100% - 10px);overflow:auto;-webkit-overflow-scrolling:touch}
@@ -244,7 +245,7 @@ html.rot #app{inset:auto;left:0;top:0;width:var(--rw);height:var(--rh);transform
       <div class="sub">DEFESA DO PLANALTO</div>
       <p>Segure a trilha contra soldados, motos, blindados, tanques e drones. Construa torres, melhore cada uma, chame ataques aéreos e pesquise novas vantagens entre as batalhas.</p>
       <div id="prof" class="win"></div>
-      <div class="hbtns"><button class="pri hidden" id="contBtn"></button><button class="pri" id="playBtn">▶ Jogar</button></div>
+      <div class="hbtns"><button class="pri hidden" id="contBtn"></button><button class="pri" id="playBtn">▶ Jogar</button><a id="hubBtn" href="../">◀ Mais jogos</a></div>
     </div>
     <div class="win heroBox"><canvas id="heroCv" aria-label="Batalha de exemplo com torres atirando em inimigos"></canvas></div>
   </div>
@@ -639,39 +640,52 @@ function castleG(){const g=grid(26,26),st=(x,y)=>{const row=y>>1,off=row&1?2:0;r
   for(let y=15;y<26;y++)for(let x=10;x<16;x++){const top=y===15&&(x===10||x===15);if(!top)gset(g,x,y,x%2?'#9a6a38':'#6b4422')}
   grect(g,10,20,6,1,'#4a2f17');gset(g,14,21,'#ffd84a');grect(g,6,25,14,1,'#57524a');
   return g}
-const castleS=por=>sp('castle'+por,()=>spr(castleG(),13,25,{up:1,por,bev:.15,olc:'#1a140e'}));
 /* towers: a stone base that stays upright, a barrel that turns, a dome on top */
 /* each tower has its own base shape, material and a badge with its symbol, so they are told apart at a glance */
 const EMB={mg:["W.W.W","W.W.W","W.W.W","Y.Y.Y"],cn:["...Y.",".WWY.","WWWW.","WWWW.",".WW.."],cr:["W.W.W",".WWW.","WWWWW",".WWW.","W.W.W"],
   sn:["..W..",".W.W.","WW.WW",".W.W.","..W.."],ts:["...W.","..W..",".WWW.","..W..",".W..."],ms:["..W..",".WWW.",".WWW.","WWWWW","Y.Y.Y"]};
 // each tower stands on the same plain stone disc; a pad in the tower's colour, with its own shape, tells it apart at a glance
 const PADSH={mg:'sq',cn:'ci',cr:'di',sn:'oc',ts:'ci2',ms:'sq2'};
-function baseS(k,lvl,por){return sp('b2'+k+lvl+por,()=>{const g=grid(23,26),D=T[k],pad=PADSH[k];
-  for(let y=12;y<26;y++)for(let x=0;x<23;x++){const ex=x+.5-11.5,ey=y+.5-14.5;if(ex*ex+ey*ey>10.4*10.4)continue;gset(g,x,y,ex<-5?'#6e675b':ex>5?'#463f35':'#585146')}
-  for(let y=0;y<23;y++)for(let x=0;x<23;x++){const ex=x+.5-11.5,ey=y+.5-11.5,r=Math.hypot(ex,ey);if(r>10.4)continue;
-    let c=r>9.3?(ey>2?'#5c564b':'#8f887a'):(ex+ey<-5?'#bdb6a6':'#a8a193');
-    if(r>8.1&&r<=9.3)c=lvl>=3?((x+y)%2?'#ffd84a':'#f0b630'):D.color;
+// towers: chunky army turrets on four steel feet, green armour with a stripe in the tower's colour and cyan lights
+const TG_={g0:'#2a4a22',g1:'#3e6e30',g2:'#58983e',g3:'#82c454',g4:'#b8e88a',s0:'#2c3036',s1:'#4e555e',s2:'#7a848f',s3:'#aab4be',s4:'#dfe6ec',cy:'#5ae8ff',cy2:'#c8fbff'};
+function baseS(k,lvl,por){return sp('b3'+k+lvl+por,()=>{const g=grid(25,27),D=T[k],C=TG_,cx=12.5,cy=12.5;
+  // ground shadow ring of the feet
+  // four clawed feet at the corners
+  for(const[fx,fy]of[[-1,-1],[1,-1],[-1,1],[1,1]]){
+    for(let i=0;i<=6;i++){const x=cx+fx*(3+i*1.05),y=cy+fy*(3+i*1.05)+1.5;gcirc(g,x,y,i<5?1.6:1.2,i<3?C.s1:C.s2)}
+    const tx=cx+fx*9.6,ty=cy+fy*9.6+2;grect(g,Math.round(tx-2.5),Math.round(ty-1.5),5,4,C.s1);grect(g,Math.round(tx-2.5),Math.round(ty-1.5),5,1,C.s3);grect(g,Math.round(tx-2.5),Math.round(ty+2),5,1,C.s0);
+    gset(g,Math.round(tx-2.5+(fx<0?0:4)),Math.round(ty+2),'#ffd84a')}
+  // the armoured deck: an octagon of green plates with a stripe in the tower colour
+  const oct=(dx,dy,r)=>Math.abs(dx)<r&&Math.abs(dy)<r&&Math.abs(dx)+Math.abs(dy)<r*1.42;
+  for(let y=0;y<27;y++)for(let x=0;x<25;x++){const dx=x+.5-cx,dy=y+.5-cy-1.6;if(oct(dx,dy,8.4))gset(g,x,y,C.g0)}
+  for(let y=0;y<27;y++)for(let x=0;x<25;x++){const dx=x+.5-cx,dy=y+.5-cy;if(!oct(dx,dy,8.4))continue;
+    let c=dx+dy<-6?C.g3:dx+dy>6?C.g1:C.g2;
+    if(oct(dx,dy,8.4)&&!oct(dx,dy,7.3))c=lvl>=3?((x+y)%2?'#ffd84a':'#f0b630'):(dy<0?mix(D.color,'#ffffff',.25):D.color);
+    if(oct(dx,dy,5.4)&&!oct(dx,dy,4.6))c=C.g1;
     gset(g,x,y,c)}
-  const inPad=(dx,dy)=>{const ax=Math.abs(dx),ay=Math.abs(dy);return pad==='sq'?ax<6.1&&ay<6.1&&ax+ay<10.4:pad==='sq2'?ax<6.2&&ay<6.2:pad==='di'?ax+ay<7.7:pad==='oc'?ax<6.3&&ay<6.3&&ax+ay<8.9:Math.hypot(dx,dy)<6.7};
-  for(let y=0;y<23;y++)for(let x=0;x<23;x++){const dx=x+.5-11.5,dy=y+.5-11.5;if(!inPad(dx,dy))continue;
-    const edge=!inPad(dx+1,dy)||!inPad(dx-1,dy)||!inPad(dx,dy+1)||!inPad(dx,dy-1);
-    let c=edge?D.dark:(dx+dy<-3.5?mix(D.color,'#ffffff',.28):mix(D.color,D.dark,.15));
-    if(!edge&&pad==='ci2'){const r=Math.hypot(dx,dy);if(r>4.4&&r<5.4)c=D.dark}
-    if(!edge&&pad==='sq2'&&(Math.abs(dx)>4.7||Math.abs(dy)>4.7))c=((x+y)>>1)&1?'#ffd84a':'#2a2a2a';
-    gset(g,x,y,c)}
-  gcirc(g,11.5,11.5,3.5,mix(D.dark,'#000000',.35));
-  const sc=['#e09a5a','#eef3f8','#ffd84a'][Math.max(0,Math.min(2,lvl-1))];for(let i=0;i<lvl;i++){const x=Math.round(11.5+(i-(lvl-1)/2)*3.4)-1;grect(g,x,22,2,2,sc);gset(g,x,22,'#ffffff')}
-  return spr(g,11.5,11.5,{up:1,por,bev:.1})})}
-function domeS(k,lvl,por){return sp('d'+k+lvl+por,()=>{const D=T[k],r=k==='cn'?4.6:k==='sn'?3.4:3.9,n=Math.ceil(r*2)+1,g=grid(n,n),c=n/2;
-  gcirc(g,c,c,r,D.color);gcirc(g,c+.6,c+.6,r*.55,mix(D.color,D.dark,.35));gset(g,c-1.6,c-1.6,mix(D.color,'#ffffff',.6));
-  if(lvl>=3)gset(g,c,c,'#ffd84a');return spr(g,c,c,{bev:.35,por})})}
-function barS(k,lvl,dir){return sp('t'+k+lvl+dir,()=>{const g=grid(30,30),a=dir*TAU/32,c=15,L=lvl-1,steel='#4c535c',dk='#24272c';
-  if(k==='mg'){for(const v of[-1.7,1.7]){grr(g,c,c,a,1,9+L,v,.85,steel);grr(g,c,c,a,8+L,10+L,v,.95,dk)}grr(g,c,c,a,-5,-2,-2.5,1.6,'#6b5a2a')}
-  else if(k==='cn'){grr(g,c,c,a,0,9+L,0,1.75,steel);grr(g,c,c,a,7.5+L,10.5+L,0,2.3,dk)}
-  else if(k==='sn'){grr(g,c,c,a,0,12+L*1.5,0,.8,steel);grr(g,c,c,a,11+L*1.5,13+L*1.5,0,1.25,dk);grr(g,c,c,a,1,5.5,-2.4,.95,'#34452a');grr(g,c,c,a,4.6,5.6,-2.4,.6,'#8fd3ff')}
-  else if(k==='ms'){grr(g,c,c,a,-5.5,5.5,0,5.2,'#c9473a');grr(g,c,c,a,-5.5,5.5,0,.9,'#8a2a20');const tubes=lvl>=3?[-3.4,-1.15,1.15,3.4]:lvl>=2?[-3,0,3]:[-2.4,2.4];
-    for(const v of tubes){grr(g,c,c,a,3,6.4,v,.95,'#26211e');grr(g,c,c,a,5.4,6.4,v,.55,'#f0e6d0')}}
-  return spr(g,c,c,{bev:.28})})}
+  for(const[rx,ry]of[[-5,-5],[5,-5],[-5,5],[5,5],[0,-6.6],[0,6.6],[-6.6,0],[6.6,0]]){const x=Math.round(cx+rx*.92-.5),y=Math.round(cy+ry*.92-.5);if(Math.abs(rx)+Math.abs(ry)>7)gset(g,x,y,C.s4)}
+  gcirc(g,cx,cy,3.6,C.s0);gcirc(g,cx-.4,cy-.4,2.6,C.s1);
+  const sc=['#e09a5a','#eef3f8','#ffd84a'][Math.max(0,Math.min(2,lvl-1))];for(let i=0;i<lvl;i++){const x=Math.round(cx+(i-(lvl-1)/2)*3.4)-1;grect(g,x,22,2,2,sc);gset(g,x,22,'#ffffff')}
+  return spr(g,cx,cy,{up:1,por,bev:.08,olc:'#10140c'})})}
+// the turret head: a rounded armoured box with a visor that glows cyan
+function domeS(k,lvl,por){return sp('d3'+k+lvl+por,()=>{const D=T[k],C=TG_,w=k==='cn'?12:k==='sn'?9:10,h=k==='cn'?11:k==='sn'?8:9,g=grid(w+2,h+3),ox=1,oy=1;
+  const inb=(x,y)=>{const ex=Math.min(x-ox,ox+w-1-x),ey=Math.min(y-oy,oy+h-1-y);return x>=ox&&y>=oy&&x<ox+w&&y<oy+h&&!(ex+ey<2)};
+  for(let y=0;y<g.h;y++)for(let x=0;x<g.w;x++){if(inb(x,y-1)&&!inb(x,y))gset(g,x,y,C.g0)}
+  for(let y=0;y<g.h;y++)for(let x=0;x<g.w;x++){if(!inb(x,y))continue;const fy=(y-oy)/h,fx=(x-ox)/w;let c=fy<.18?C.g4:fy<.42?C.g3:fy>.8?C.g1:C.g2;if(fx>.82&&fy>.2)c=C.g1;if(fx<.12&&fy<.8)c=mix(c,'#ffffff',.18);gset(g,x,y,c)}
+  // stripe in the tower's colour and the cyan visor
+  const sy=oy+Math.round(h*.55);for(let x=ox+1;x<ox+w-1;x++)if(inb(x,sy))gset(g,x,sy,D.color);
+  const vy=oy+Math.round(h*.3);for(let x=ox+2;x<ox+w-2;x++)gset(g,x,vy,x<ox+4?C.cy2:C.cy);
+  gset(g,ox+2,oy+1,'#ffffff');if(lvl>=3){gset(g,ox+w-3,oy+h-2,'#ffd84a');gset(g,ox+w-4,oy+h-2,'#ffd84a')}
+  return spr(g,(w+2)/2,(h+3)/2,{bev:.25,por,olc:'#10140c'})})}
+function barS(k,lvl,dir){return sp('t3'+k+lvl+dir,()=>{const g=grid(32,32),a=dir*TAU/32,c=16,L=lvl-1,C=TG_;
+  const tube=(u0,u1,v,hw)=>{grr(g,c,c,a,u0,u1,v,hw+.6,C.s0);grr(g,c,c,a,u0,u1,v,hw,C.s2);grr(g,c,c,a,u0,u1,v-hw*.45,hw*.35,C.s3)};
+  if(k==='mg'){for(const v of[-1.9,1.9]){tube(1,9.5+L,v,.95);grr(g,c,c,a,6+L,7+L,v,1.25,C.cy);grr(g,c,c,a,9+L,10.5+L,v,1.15,C.s0)}grr(g,c,c,a,-6,-2,-3,1.8,'#6b5a2a');grr(g,c,c,a,-6,-2,-3,.7,'#c8a040')}
+  else if(k==='cn'){tube(0,9.5+L,0,2);grr(g,c,c,a,3,4.4,0,2.6,C.s1);grr(g,c,c,a,6.4,7.4,0,2.4,C.cy);grr(g,c,c,a,8.4+L,11.2+L,0,2.7,C.s0);grr(g,c,c,a,8.8+L,10.6+L,0,1.9,C.s1);grr(g,c,c,a,10.4+L,11.2+L,0,1.2,'#0c0e10')}
+  else if(k==='sn'){tube(0,12.5+L*1.5,0,.9);grr(g,c,c,a,11.5+L*1.5,14+L*1.5,0,1.4,C.s0);grr(g,c,c,a,9+L,10+L,0,1.3,C.cy);grr(g,c,c,a,1,6,-2.6,1.1,C.g1);grr(g,c,c,a,4.6,6,-2.6,.7,C.cy2)}
+  else if(k==='ms'){grr(g,c,c,a,-5.8,5.8,0,5.8,'#10140c');grr(g,c,c,a,-5.5,5.5,0,5.2,C.g2);grr(g,c,c,a,-5.5,5.5,-3.4,1.4,C.g3);grr(g,c,c,a,-5.5,5.5,0,.9,D_RED);
+    const tubes=lvl>=3?[-3.4,-1.15,1.15,3.4]:lvl>=2?[-3,0,3]:[-2.4,2.4];for(const v of tubes){grr(g,c,c,a,2.6,6.6,v,1.05,C.s0);grr(g,c,c,a,5.2,6.6,v,.6,'#ff6a4a');grr(g,c,c,a,6,6.6,v,.4,'#ffe0c0')}}
+  return spr(g,c,c,{bev:.22,olc:'#10140c'})})}
+const D_RED='#c9473a';
 function crystalS(f,por){return sp('cry'+f+por,()=>{const g=grid(9,14);for(let y=0;y<14;y++)for(let x=0;x<9;x++){const dx=x+.5-4.5,dy=y+.5-7;if(Math.abs(dx)/4.2+Math.abs(dy)/6.8>1)continue;gset(g,x,y,dx<-.5?'#bff2ff':dx>.5?'#4fb3cf':'#e8fbff')}
   if(f)gset(g,3,3,'#ffffff');else gset(g,5,9,'#ffffff');return spr(g,4.5,9,{up:1,por,olc:'#0c2c38'})})}
 function coilS(f,por){return sp('coil'+f+por,()=>{const g=grid(10,14);for(let y=5;y<13;y++)grect(g,1,y,8,1,y%2?'#d9a050':'#8a5a20');grect(g,3,5,4,8,'#3b2a7a');for(let y=5;y<13;y+=2)grect(g,1,y,8,1,'#e8b866');
@@ -860,10 +874,10 @@ function paintMap(v,lv,ext){
   // entry arrows and exit gates
   for(const Pt of lv.paths){for(const dd of[1.05,1.55]){const p=posAt(Pt,dd);put(chevS(dirOf(p.ang)),bxw(p.x),byw(p.y))}}
   // the base the enemies march to, at the end of the road
-  if(lv.base){const X=bxw(lv.base.c+.5),Y=byw(lv.base.r+.5);shadowE(X,Y+4,12,4,.35);const o=sOff(0,6);put(castleS(v.por),X+o.x,Y+o.y);const f=sOff(-1,-10);v.flag.push({x:X+f.x,y:Y+f.y})}
+  if(lv.base){const X=bxw(lv.base.c+.5),Y=byw(lv.base.r+.5);shadowE(X,Y+4,12,4,.35);const o=sOff(0,6);put(castleS(v.por,v.reg?v.reg.k:'farm'),X+o.x,Y+o.y);const f=sOff(7,-32);v.flag.push({x:X+f.x,y:Y+f.y})}
   // trees and rocks on the board, more of them outside it
   const farm=v.reg&&v.reg.k==='farm',light=(o,r,c,f)=>v.lights.push({x:o[0],y:o[1],r,c,f});
-  const deco=(kind,px,py,s)=>{if(v.reg&&v.reg.k!=='farm'&&typeof regDeco==='function'&&regDeco(kind,px,py,s,v,light))return;if(kind==='crop'){shadowE(px,py-1,8,2,.18);put(cropS(v.por,Math.floor(s*97)%4),px,py)}else if(kind==='scare'){shadowE(px,py,5,2,.3);put(scareS(v.por,Math.floor(s*7)%3),px,py)}else if(kind==='barn'){shadowE(px,py,16,3,.32);put(barnS(v.por),px,py);const o=sOff(0,-20);light([px+o.x,py+o.y],9,'#ffc860')}else if(kind==='lamp'){shadowE(px,py,3,1,.3);put(lampS(v.por),px,py);const o=sOff(0,-10);light([px+o.x,py+o.y],13,'#ffcf6a',1);v.lights[v.lights.length-1].dot='#fff6c8'}else if(kind==='rock'){shadowE(px,py+0,7,2,.32);put(rockS(v.por,hsh(Math.round(px),Math.round(py),6)<.4?1:0),px,py)}else if(kind==='log'){shadowE(px,py,7,2,.3);put(logS(v.por),px,py)}else if(kind==='stump'){shadowE(px,py,5,2,.3);put(stumpS(v.por),px,py)}else if(kind==='flor'){put(florS(v.por,s<.5?0:1),px,py)}else if(kind==='mush'){shadowE(px,py,4,1.5,.25);put(mushS(v.por),px,py)}else if(kind==='crate'){shadowE(px,py,6,2,.3);put(boxS(v.por),px,py)}else if(kind==='barrel'){shadowE(px,py,5,2,.3);put(barrelS(v.por),px,py)}else if(kind==='hay'){shadowE(px,py,7,2,.3);put(hayS(v.por),px,py)}else if(kind==='house'){shadowE(px,py,13,3,.3);const vr=Math.floor(s*40)%4;put(houseS(v.por,vr),px,py);const o=sOff(6.5,-22);chim.push({x:px+o.x,y:py+o.y,s:s});const w=sOff(0,-6);light([px+w.x,py+w.y],10,'#ffc860')}else if(kind==='hut'){shadowE(px,py,8,2,.3);put(hutG(v.por,Math.floor(s*40)%4),px,py);const o=sOff(4,-14);chim.push({x:px+o.x,y:py+o.y,s:s});const w=sOff(0,-4);light([px+w.x,py+w.y],8,'#ffc860')}else if(kind==='well'){shadowE(px,py,7,2,.3);put(wellS(v.por),px,py)}else if(kind==='fence'){put(fenceS(v.por),px,py)}else if(kind==='sign'){shadowE(px,py,4,1.5,.25);put(signS(v.por),px,py)}else{const tv=Math.floor(hsh(Math.round(px),Math.round(py),5)*10),pine=s<.14&&!farm,t=pine?pineS(v.por):s<.86?(farm?fruitS(v.por,tv<4?1:tv<6?2:tv<8?3:0):treeS(v.por,tv<2?1:tv<3?2:0)):bushS(v.por,tv<4?1:0);shadowE(px,py,pine?7:s<.86?9:5,s<.86?3:2,.34);if(s<.86)v.sway.push({s:t,x:px,y:py});else put(t,px,py)}};
+  const deco=(kind,px,py,s)=>{if(v.reg&&v.reg.k!=='farm'&&typeof regDeco==='function'&&regDeco(kind,px,py,s,v,light))return;if(kind==='crop'){shadowE(px,py-1,8,2,.18);put(cropS(v.por,Math.floor(s*97)%4),px,py)}else if(kind==='scare'){shadowE(px,py,5,2,.3);put(scareS(v.por,Math.floor(s*7)%3),px,py)}else if(kind==='barn'){shadowE(px,py,16,3,.32);put(barnS(v.por),px,py);const o=sOff(0,-20);light([px+o.x,py+o.y],9,'#ffc860')}else if(kind==='lamp'){shadowE(px,py,3,1,.3);put(lampS(v.por),px,py);const o=sOff(0,-10);light([px+o.x,py+o.y],13,'#ffcf6a',1);v.lights[v.lights.length-1].dot='#fff6c8'}else if(kind==='rock'){shadowE(px,py+0,10,3,.32);put(rockS2(v.por,Math.floor(hsh(Math.round(px),Math.round(py),6)*3)),px,py)}else if(kind==='log'){shadowE(px,py,7,2,.3);put(logS(v.por),px,py)}else if(kind==='stump'){shadowE(px,py,5,2,.3);put(stumpS(v.por),px,py)}else if(kind==='flor'){put(florS(v.por,s<.5?0:1),px,py)}else if(kind==='mush'){shadowE(px,py,4,1.5,.25);put(mushS(v.por),px,py)}else if(kind==='crate'){shadowE(px,py,6,2,.3);put(boxS(v.por),px,py)}else if(kind==='barrel'){shadowE(px,py,5,2,.3);put(barrelS(v.por),px,py)}else if(kind==='hay'){shadowE(px,py,7,2,.3);put(hayS(v.por),px,py)}else if(kind==='house'){shadowE(px,py,13,3,.3);const vr=Math.floor(s*40)%4;put(houseS2(v.por,vr),px,py);const o=sOff(6.5,-22);chim.push({x:px+o.x,y:py+o.y,s:s});const w=sOff(0,-6);light([px+w.x,py+w.y],10,'#ffc860')}else if(kind==='hut'){shadowE(px,py,8,2,.3);put(hutG(v.por,Math.floor(s*40)%4),px,py);const o=sOff(4,-14);chim.push({x:px+o.x,y:py+o.y,s:s});const w=sOff(0,-4);light([px+w.x,py+w.y],8,'#ffc860')}else if(kind==='well'){shadowE(px,py,7,2,.3);put(wellS(v.por),px,py)}else if(kind==='fence'){put(fenceS(v.por),px,py)}else if(kind==='sign'){shadowE(px,py,4,1.5,.25);put(signS(v.por),px,py)}else{const tv=Math.floor(hsh(Math.round(px),Math.round(py),5)*10),pine=s<.14&&!farm,t=pine?pineS(v.por):s<.86?(farm?fruitS(v.por,tv<4?1:tv<6?2:tv<8?3:0):treeS(v.por,tv<2?1:tv<3?2:0)):bushS(v.por,tv<4?1:0);shadowE(px,py,pine?7:s<.86?9:5,s<.86?3:2,.34);if(s<.86)v.sway.push({s:t,x:px,y:py});else put(t,px,py)}};
   const chim=v.chim=[];const items=[];for(const dc of lv.deco){const o=sOff(0,dc.k==='tree'?5:3);items.push([dc.k,GX+(dc.c+.5)*P+o.x,GY+(dc.r+.5)*P+o.y,dc.s])}
   if(ext){const big=[],S=19;for(let gy=0;gy<BH;gy+=S)for(let gx=0;gx<BW;gx+=S){
     const px=gx+S/2+(hsh(gx,gy,seed+50)-.5)*S*.6,py=gy+S/2+(hsh(gy,gx,seed+51)-.5)*S*.6;
@@ -1077,6 +1091,95 @@ function renderRes(){
 }
 
 if(/[?&]debug\b/.test(location.search)){const sh=m=>{const d=document.createElement('pre');d.style.cssText='position:fixed;left:0;bottom:0;z-index:99999;background:#000;color:#f88;font-size:12px;max-height:40vh;overflow:auto;white-space:pre-wrap;margin:0;padding:6px';d.textContent=m;document.body.appendChild(d)};addEventListener('error',e=>sh('ERR '+e.message+' @'+e.lineno+':'+e.colno+'\n'+(e.error&&e.error.stack||'')))}
+/* ---------- castle, houses and rocks, redrawn bigger and with more detail ---------- */
+// the castle: two round towers with cone roofs, a keep with a banner, battlements, an arched gate with a portcullis and torches
+const CROOF={farm:['#ff9a70','#e0573a','#b03a26','#7a2418'],vila:['#ff9a70','#e0573a','#b03a26','#7a2418'],forest:['#a8e070','#5aa83c','#3a7a2a','#22501c'],mount:['#9ac8f0','#5a8ac8','#3a5a9a','#24386a'],beach:['#ffd08a','#e8963a','#b8642a','#7a3e1c'],cave:['#d0a0ff','#9a60d8','#6a3aa8','#3e2070']};
+function castleG2(rk){const W=40,H=42,g=grid(W,H),R=CROOF[rk]||CROOF.farm;
+  const SS=['#3e3a40','#5a5660','#78747c','#97939a','#b9b5ba','#dad6d8'];
+  const sand=rk==='beach',dark=rk==='cave';const S=sand?['#5a4630','#7a6244','#9c8260','#bca27c','#d8c09a','#f0dcb8']:dark?['#2a2634','#3e3a4c','#565266','#706c80','#8e8aa0','#b0acc0']:SS;
+  const brick=(x,y,i)=>{const row=y>>1,off=row&1?2:0;if(y%2===1&&(x+off)%5===4)return S[Math.max(0,i-2)];if(y%2===1)return S[Math.max(0,i-1)];if((x+off)%5===4)return S[Math.max(0,i-1)];return hsh(x,y,7)<.12?S[Math.min(5,i+1)]:S[i]};
+  // round tower: a cylinder lit from the left
+  const tower=(x0,w,y0,y1)=>{for(let y=y0;y<y1;y++)for(let x=x0;x<x0+w;x++){const u=(x-x0+.5)/w,i=u<.2?4:u<.45?3:u<.75?2:1;gset(g,x,y,brick(x,y,i))}
+    // battlement ring
+    for(let x=x0-1;x<x0+w+1;x++){const u=(x-x0+.5)/w,i=u<.25?5:u<.6?4:2;gset(g,x,y0,S[i]);gset(g,x,y0+1,S[i-1]);gset(g,x,y0+2,S[1])}
+    // cone roof with shingles
+    const cx=x0+w/2,rh=13;for(let y=y0-rh;y<y0;y++){const t=(y-(y0-rh))/rh,hw=Math.max(.5,(w/2+1.2)*Math.pow(t,.85));for(let x=Math.floor(cx-hw);x<Math.ceil(cx+hw);x++){const u=(x+.5-(cx-hw))/(2*hw);let i=u<.3?0:u<.7?1:2;if((y-y0)%3===0&&(x+y)%2===0)i=Math.min(3,i+1);gset(g,x,y,R[i])}}
+    gset(g,Math.floor(cx),y0-rh-1,'#ffd84a');
+    // windows: a lit slit and a small arched window
+    const wx=Math.floor(cx)-1;grect(g,wx,y0+6,2,4,'#1a1218');gset(g,wx,y0+7,'#ffd06a');gset(g,wx+1,y0+7,'#ff9a3a');gset(g,wx,y0+8,'#ffb84a');
+    grect(g,wx,y0+15,2,3,'#1a1218');gset(g,wx,y0+16,'#ffd06a');
+    // stone bands
+    for(let x=x0;x<x0+w;x++){gset(g,x,y0+12,S[(x-x0)<w*.4?5:3]);gset(g,x,y1-1,S[1])}};
+  // the keep behind the wall
+  for(let y=10;y<30;y++)for(let x=13;x<27;x++){const u=(x-13+.5)/14,i=u<.15?4:u<.8?3:1;gset(g,x,y,brick(x,y,i-1))}
+  for(let x=12;x<28;x++){if((x-12)%4<2){grect(g,x,6,1,4,S[x<15?5:x>24?2:4])}grect(g,x,9,1,2,S[x<15?4:2])}
+  grect(g,18,13,4,6,'#1a1218');grect(g,19,12,2,1,'#1a1218');grect(g,19,14,2,4,'#ffd06a');gset(g,18,15,'#ff9a3a');gset(g,21,15,'#ff9a3a');gset(g,19,14,'#fff2b0');
+  // banner hanging from the keep in the roof colour, with a golden emblem
+  for(let y=20;y<28;y++){const w=y<26?4:y===26?3:1;grect(g,20-Math.ceil(w/2)+(w===1?0:0),y,w,1,y===20?R[0]:R[1]);}gset(g,19,22,'#ffd84a');gset(g,20,22,'#ffd84a');gset(g,19,23,'#ffd84a');gset(g,20,23,'#ffd84a');grect(g,17,20,6,1,'#5a3a1a');
+  // flag pole on the keep
+  grect(g,26,0,1,7,'#3a2a1a');
+  // curtain wall with merlons
+  for(let y=24;y<H;y++)for(let x=8;x<32;x++){const i=y<26?4:3;gset(g,x,y,brick(x,y,x<10?4:x>29?1:i-1))}
+  for(let x=8;x<32;x++){if((x-8)%5<3)grect(g,x,21,1,3,S[(x-8)%5===0?5:4]);gset(g,x,24,S[5]);gset(g,x,25,S[2])}
+  tower(0,11,16,H);tower(29,11,16,H);
+  // the gate: arch with voussoirs, dark inside, portcullis, wooden doors open, a lantern above
+  const gx=15,gw=10,gt=29;for(let y=gt;y<H;y++)for(let x=gx;x<gx+gw;x++){const cx=gx+gw/2-.5,arch=y<gt+4?Math.hypot((x-cx)/(gw/2),(y-gt-4)/4)<=1:true;if(!arch)continue;gset(g,x,y,'#140c10')}
+  for(let a=0;a<=12;a++){const t=Math.PI*a/12,x=Math.round(gx+gw/2-.5-Math.cos(t)*(gw/2+.6)),y=Math.round(gt+4-Math.sin(t)*4.6);gset(g,x,y,a%2?S[5]:S[3])}
+  for(let y=gt+2;y<H-3;y++)for(let x=gx+1;x<gx+gw-1;x++)if(x%2===0||y%3===0)gset(g,x,y,'#5a5048');
+  for(let y=gt+5;y<H;y++){gset(g,gx,y,'#7a4a22');gset(g,gx+1,y,'#9a6230');gset(g,gx+gw-1,y,'#6a3e1c');gset(g,gx+gw-2,y,'#8a5428')}
+  grect(g,gx-1,H-2,gw+2,2,S[2]);grect(g,gx,H-1,gw,1,S[1]);
+  for(const tx of[gx-3,gx+gw+2]){gset(g,tx,gt+2,'#5a3a1a');gset(g,tx,gt+1,'#ffd84a');gset(g,tx,gt,'#ff8a2a')}
+  // moss and grass at the foot
+  if(rk!=='cave'&&rk!=='mount')for(let x=0;x<W;x++){if(hsh(x,3,rk.length)<.45&&gget(g,x,H-1))gset(g,x,H-1,'#4e8a2e');if(hsh(x,5,rk.length)<.2&&gget(g,x,H-2))gset(g,x,H-2,'#6cad3c')}
+  if(rk==='mount')for(let x=0;x<W;x++){for(let y=0;y<H;y++){const v=gget(g,x,y);if(!v)continue;if(!gget(g,x,y-1)&&y>0&&hsh(x,y,9)<.8){gset(g,x,y,'#ffffff');if(gget(g,x,y+1)&&hsh(x,y,10)<.5)gset(g,x,y+1,'#e0ecf8')}}}
+  return g}
+const castleS=(por,rk)=>sp('castle2'+(rk||'farm')+por,()=>spr(castleG2(rk||'farm'),20,40,{up:1,por,bev:.08,olc:'#140e10'}));
+
+// a farmhouse with two floors: stone footing, plank and timber walls, a shingled roof with a dormer, a chimney, shuttered windows with flower boxes, a porch lamp
+function homeG2(vr){const W=30,H=30,g=grid(W,H),RF=ROOFS[vr%ROOFS.length];
+  const wall=['#7a4a26','#9a6232','#b87c42','#d29a5a','#e8b878'],plaster=['#c8b48a','#e0ceA4','#f2e4c0','#fff4dc'];
+  const r0=3,r1=14,ov=2;
+  // chimney
+  for(let y=0;y<9;y++)for(let x=21;x<24;x++)gset(g,x,y,y<1?'#4a4440':((x+(y>>1))%3===0?'#7a7468':x===21?'#b8b0a4':'#9a9488'));gset(g,22,0,'#2a2624');
+  // roof: a trapezoid with shingle rows, a lighter ridge and a dark eave
+  for(let y=r0;y<=r1;y++){const l=Math.max(0,Math.round(ov+6-(y-r0)*(6+ov)/(r1-r0))),r=W-1-l;
+    for(let x=l;x<=r;x++){const row=(y-r0)>>1,off=row&1?2:0;let c=(x+off)%4===0?RF.b:(y-r0)%2?RF.a:RF.c;if(y===r0)c=RF.r;if(y===r1||y===r1-1)c=y===r1?'#3a2418':RF.b;if(x===l||x===r)c=RF.b;if(x<l+3&&y<r1-1&&c!==RF.b)c=mix(c,'#ffffff',.15);gset(g,x,y,c)}}
+  // dormer window in the roof
+  for(let y=6;y<11;y++)for(let x=12;x<18;x++)gset(g,x,y,y===6?RF.r:'#f2e4c0');grect(g,13,8,4,3,'#3a6aa0');gset(g,13,8,'#bfe6ff');grect(g,14,8,1,3,'#f2e4c0');grect(g,11,6,8,1,RF.b);
+  // upper floor: plaster with timber frame
+  const f0=r1+1,f1=21;for(let y=f0;y<f1;y++)for(let x=2;x<W-2;x++){let c=plaster[x<5?3:x>W-6?0:2];if(x===2||x===W-3||x===9||x===20||y===f1-1)c=wall[0];if((x-9)===(y-f0)||(x-20)===-(y-f0)+0)c=wall[1];gset(g,x,y,c)}
+  // ground floor: planks
+  for(let y=f1;y<H-2;y++)for(let x=2;x<W-2;x++){let c=(y-f1)%2?wall[2]:wall[3];if(x===2||x===W-3)c=wall[0];if(x<5)c=mix(c,'#ffffff',.12);gset(g,x,y,c)}
+  // stone footing
+  for(let y=H-2;y<H;y++)for(let x=1;x<W-1;x++)gset(g,x,y,(x*3+y*5)%7<2?'#6a645a':y===H-2?'#c4bdb0':'#a8a094');
+  // windows with shutters and flower boxes
+  const fl=['#ff7a9a','#ffd84a','#ffffff','#ff9a5a','#b88cff'];
+  const win=(x0,y0,w,h)=>{for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++){const e=x===x0||x===x0+w-1||y===y0||y===y0+h-1;gset(g,x,y,e?'#fff2d6':(x===x0+(w>>1)||y===y0+(h>>1))?'#e8dcc0':'#5aa0d0')}
+    gset(g,x0+1,y0+1,'#d4f4ff');for(let y=y0;y<y0+h;y++){gset(g,x0-1,y,'#3e7a34');gset(g,x0+w,y,'#3e7a34')}
+    for(let x=x0-1;x<=x0+w;x++)gset(g,x,y0+h,'#6a4422');for(let x=x0;x<x0+w;x++)gset(g,x,y0+h-1+0,fl[(x+vr)%5])};
+  win(4,f0+1,4,4);win(22,f0+1,4,4);win(4,f1+2,5,4);
+  // door with a step, frame, knob and a lamp
+  for(let y=f1+1;y<H-2;y++)for(let x=19;x<24;x++){const e=x===19||x===23||y===f1+1;gset(g,x,y,e?'#4a2a14':((x-19)%2?'#8a5228':'#a06232'))}gset(g,22,f1+4,'#ffd84a');grect(g,18,H-2,7,1,'#d8d0c0');
+  gset(g,25,f1+1,'#3a2a1a');gset(g,25,f1+2,'#ffd84a');gset(g,25,f1+3,'#ffb84a');
+  // a barrel and a little bush by the house
+  grect(g,12,H-5,3,3,'#8a5a2c');grect(g,12,H-4,3,1,'#4a2f17');gset(g,12,H-5,'#c08a4e');
+  for(const[x,y]of[[0,H-3],[1,H-4],[1,H-3],[0,H-2],[28,H-3],[29,H-3],[28,H-4]])gset(g,x,y,(x+y)%2?'#4e8a2e':'#6cad3c');
+  return g}
+const houseS2=(por,vr)=>sp('home2'+(vr|0)+por,()=>spr(homeG2(vr|0),15,28,{up:1,por,olc:'#1e140c'}));
+
+// bigger boulders: flat faces, a crack, specks, a little moss and grass at the foot
+function rockG2(v){const W=21,H=16,g=grid(W,H),ramp=['#36322e','#4c4842','#646058','#7e796e','#9a958a','#bcb6a8','#ddd8ca','#f2eee2'];
+  const body=(cx,cy,rx,ry,ox)=>{for(let y=0;y<H;y++)for(let x=0;x<W;x++){const ang=Math.atan2(y+.5-cy,x+.5-cx),wob=1+.08*Math.sin(ang*5+ox+v)+.05*Math.sin(ang*3+v*2);const q=Math.hypot((x+.5-cx)/rx,(y+.5-cy)/(y+.5<cy?ry:ry*.82))/wob;if(q>1)continue;
+    const top=y+.5<cy-ry*.18-(x+.5-cx)*.22,right=x+.5>cx+(y+.5-cy)*.45+rx*.18,left=x+.5<cx-rx*.35;let i=top?6:right?2:left?5:4;
+    if(q>.86)i-=1;if(!top&&y>cy+ry*.5)i-=1;if(hsh(x,y,31+v+ox)<.1)i+=1;if(hsh(x>>1,y,41+v+ox)<.09)i-=1;
+    let c=ramp[Math.max(0,Math.min(7,i))];if(top&&q<.5&&hsh(x,y,33+v)<.16)c=ramp[7];
+    if(v%2&&top&&hsh(x,y,34+ox)<.4)c=hsh(x,y,35)<.5?'#6cad3c':'#4e8a2e';gset(g,x,y,c)}};
+  body(9,8.2,8.6,7.2,0);body(16.6,11.6,3.6,3.2,9);if(v%3===2)body(3.4,12.8,2.6,2.3,4);
+  for(const[x,y]of[[10,4],[10,5],[11,6],[11,7],[12,8],[12,9]])gset(g,x,y,'#36322e');gset(g,9,5,'#bcb6a8');gset(g,9,6,'#bcb6a8');
+  for(let x=0;x<W;x++){if(gget(g,x,H-1)&&hsh(x,7,v)<.3)gset(g,x,H-1,'#4e8a2e')}
+  return g}
+const rockS2=(por,v)=>sp('rock4'+(v|0)+por,()=>spr(rockG2(v|0),10,15,{up:1,por,olc:'#1e1b16'}));
+
 /* ---------- sound: square and triangle waves with crunchy 8-bit noise, like an old console ---------- */
 let AC=null,MASTER=null,NOISE=null;const lastSnd={};
 let SFXG=null;const volOf=()=>S.vfx??1,musVol=()=>.5*(S.vmus??1);
@@ -2131,11 +2234,11 @@ function beamG(){const g=grid(20,20),W=['#3a2414','#5a3a20','#7a5230','#9a6c40',
   for(let y=1;y<4;y++)for(let x=0;x<20;x++)ramp(g,x,y,W,y===1?4:y===2?2:1);
   gset(g,10,4,'#2a2a32');gset(g,10,5,'#2a2a32');for(let y=6;y<9;y++)for(let x=9;x<12;x++)gset(g,x,y,y===6?'#2a2a32':'#ffc860');gset(g,10,7,'#fff6c8');return g}
 const beamS=RS('beam',beamG,10,19,'#0c0a08');
-function oreG(){const g=rockG(1);for(let y=0;y<g.h;y++)for(let x=0;x<g.w;x++){const v=gget(g,x,y);if(!v)continue;const L=lum(v);gset(g,x,y,STONE[Math.max(0,Math.min(6,Math.round(L*7.4)))]);
+function oreG(){const g=rockG2(1);for(let y=0;y<g.h;y++)for(let x=0;x<g.w;x++){const v=gget(g,x,y);if(!v)continue;const L=lum(v);gset(g,x,y,STONE[Math.max(0,Math.min(6,Math.round(L*7.4)))]);
   const h=hsh(x,y,77);if(L>.3&&h<.12)gset(g,x,y,h<.05?'#fff0a0':'#ffc838')}return g}
-const oreS=RS('ore',oreG,7,11,'#0a0810');
-function crockG(){return recol(rockG(0),v=>STONE[Math.max(0,Math.min(6,Math.round(lum(v)*7.4)))])}
-const crockS=RS('crock',crockG,7,11,'#0a0810');
+const oreS=RS('ore',oreG,10,15,'#0a0810');
+function crockG(){return recol(rockG2(0),v=>STONE[Math.max(0,Math.min(6,Math.round(lum(v)*7.4)))])}
+const crockS=RS('crock',crockG,10,15,'#0a0810');
 function mineG(){const g=grid(30,26),W=['#3a2414','#5a3a20','#7a5230','#9a6c40','#b8885a'];
   for(let y=0;y<26;y++)for(let x=0;x<30;x++){const d=Math.hypot((x+.5-15)/15,(y+.5-26)/26);if(d>1)continue;ramp(g,x,y,STONE,(1-d)*3+2.2-(hsh(x>>1,y>>1,9)<.3?1:0)+((x-15)*-.05))}
   for(let y=8;y<26;y++)for(let x=8;x<22;x++)gset(g,x,y,y<11?'#0a0810':'#120e18');
@@ -2151,7 +2254,7 @@ function snowOn(g,depth){const o=gcopy(g),SN=['#c8d8ec','#e4eefa','#ffffff'];
     for(let k=0;k<depth;k++){if(!gget(g,x,y+k))break;if(k===depth-1&&hsh(x,y,61)<.5)break;gset(o,x,y+k,SN[Math.max(0,2-k)])}}
   return o}
 const spineS=(por,v)=>sp('spine'+v+por,()=>spr(snowOn(pineG(),v?3:2),11,32,{up:1,por,olc:'#0e1c14'}));
-const srockS=(por,v)=>sp('srock'+v+por,()=>spr(snowOn(rockG(v),3),7,11,{up:1,por,olc:'#1a1a22'}));
+const srockS=(por,v)=>sp('srock'+v+por,()=>spr(snowOn(rockG2(v),3),10,15,{up:1,por,olc:'#1a1a22'}));
 function cairnG(){const g=grid(11,15);const st=(cx,cy,rx,ry)=>{for(let y=0;y<15;y++)for(let x=0;x<11;x++){const q=((x+.5-cx)/rx)**2+((y+.5-cy)/ry)**2;if(q>1)continue;ramp(g,x,y,['#4a4a52','#6a6a74','#8a8a94','#aeaeb8','#d0d0da'],(1-q)*2+(y<cy?1.6:.4)-(x>cx?.6:0))}};
   st(5.5,12.5,5,2.4);st(5,9.2,3.8,2);st(6,6.4,2.8,1.7);st(5.4,4,2,1.4);st(5.5,2,1.2,1);gset(g,5,1,'#ffffff');gset(g,4,3,'#ffffff');return g}
 const cairnS=RS('cairn',cairnG,5.5,14,'#16161c');
@@ -2232,7 +2335,7 @@ function berryG(){const g=bushG(1);for(const[x,y]of[[3,3],[7,2],[9,5],[4,6],[6,4
 const berryS=RS('berry',berryG,6.5,9,'#14260e');
 const mossy=(g,n)=>{const o=gcopy(g),M=['#2e5a1e','#3e7a28','#5a9a34','#7cb848'];for(let x=0;x<g.w;x++)for(let y=0;y<g.h;y++){const v=gget(g,x,y);if(!v||gget(g,x,y-1))continue;
   for(let k=0;k<n;k++){if(!gget(g,x,y+k)||(k>=1&&hsh(x,y+k,7)<.4))break;gset(o,x,y+k,M[Math.max(0,3-k-(hsh(x,y,8)<.3?1:0))])}}return o};
-const mrockS=(por,v)=>sp('mrock'+v+por,()=>spr(mossy(rockG(v),3),7,11,{up:1,por,olc:'#141a12'}));
+const mrockS=(por,v)=>sp('mrock'+v+por,()=>spr(mossy(rockG2(v),3),10,15,{up:1,por,olc:'#141a12'}));
 const mlogS=por=>sp('mlog'+por,()=>spr(mossy(gstr(LOG,PAL_WOOD),2),7,5,{up:1,por,ol:false}));
 const bigTreeS=(por,v)=>sp('dtree'+v+por,()=>spr(recol(treeG(v),c=>{const L=lum(c);return c[1]>c[0]&&c[1]>c[2]?hex([c[0]*.78,c[1]*.86,c[2]*.92+6]):hex(c)}),13,28,{up:1,por,olc:'#0a1a08'}));
 
@@ -2335,11 +2438,11 @@ function regDeco(kind,px,py,s,v,light){const por=v.por,k=v.reg&&v.reg.k,hv=Math.
     case 'gmush':put(gmushS(por),px,py);light(o(0,-4),10,'#5ae8d8',0);return true;
     case 'cart':shadowE(px,py,9,2,.35);put(cartS(por),px,py);return true;
     case 'beam':put(beamS(por),px,py);light(o(0,-12),16,'#ffc860',1);v.lights[v.lights.length-1].dot='#fff6c8';return true;
-    case 'ore':shadowE(px,py,7,2,.32);put(oreS(por),px,py);return true;
-    case 'crock':shadowE(px,py,7,2,.32);put(crockS(por),px,py);return true;
+    case 'ore':shadowE(px,py,10,3,.32);put(oreS(por),px,py);return true;
+    case 'crock':shadowE(px,py,10,3,.32);put(crockS(por),px,py);return true;
     case 'mine':shadowE(px,py,15,3,.4);put(mineS(por),px,py);light(o(0,-20),12,'#ffc860',1);v.lights[v.lights.length-1].dot='#fff0a0';light(o(0,-6),14,'#ff9a4a',1);return true;
     case 'torch':shadowE(px,py,3,1,.3);put(torchS(por),px,py);light(o(0,-9),16,'#ffa24a',1);v.lights[v.lights.length-1].dot='#fff0a0';(v.fire||(v.fire=[])).push(o(0,-9));return true;
-    case 'srock':shadowE(px,py,7,2,.32);put(srockS(por,hv%2),px,py);return true;
+    case 'srock':shadowE(px,py,10,3,.32);put(srockS(por,hv%2),px,py);return true;
     case 'cairn':shadowE(px,py,5,2,.3);put(cairnS(por),px,py);return true;
     case 'edel':put(edelS(por),px,py);return true;
     case 'cabin':{shadowE(px,py,12,3,.34);put(cabinS(por),px,py);const c=o(7,-19);v.chim.push({x:c[0],y:c[1],s});light(o(-5,-7),9,'#ffc860');light(o(7,-7),9,'#ffc860');return true}
@@ -2353,7 +2456,7 @@ function regDeco(kind,px,py,s,v,light){const por=v.por,k=v.reg&&v.reg.k,hv=Math.
     case 'bench':shadowE(px,py,7,2,.28);put(benchS(por),px,py);return true;
     case 'stall':shadowE(px,py,11,3,.3);put(stallS(por,hv%2),px,py);light(o(0,-9),11,'#ffc860',1);return true;
     case 'fount':shadowE(px,py,12,3,.3);put(fountS(por),px,py);(v.founts||(v.founts=[])).push(o(0,-16));return true;
-    case 'mrock':shadowE(px,py,7,2,.34);put(mrockS(por,hv%2),px,py);return true;
+    case 'mrock':shadowE(px,py,10,3,.34);put(mrockS(por,hv%2),px,py);return true;
     case 'mlog':shadowE(px,py,7,2,.3);put(mlogS(por),px,py);return true;
     case 'fern':put(fernS(por,hv%2),px,py);return true;
     case 'berry':shadowE(px,py,6,2,.3);put(berryS(por),px,py);return true;
