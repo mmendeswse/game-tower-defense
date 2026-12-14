@@ -1652,8 +1652,9 @@ function clearDeco(d){if(!G.lv.deco.includes(d)||d.clr)return;d.clr={t:0,T:decoT
 const walkable=(x,y)=>{const c=Math.floor(x),r=Math.floor(y);if(c<0||r<0||c>=COLS||r>=ROWS)return true;const b=G.lv.block[r][c];return b===0||b===2||b===3};
 function clearWalk(x0,y0,x1,y1){const L=Math.hypot(x1-x0,y1-y0),n=Math.ceil(L/.2);for(let i=1;i<n;i++){const t=i/n;if(!walkable(x0+(x1-x0)*t,y0+(y1-y0)*t))return false}return true}
 function sendWorker(d){const w={d,tool:TOOLOF(d.k),st:'go',ph:0,vr:G.lv.i*3+(G.workers?G.workers.length:0)};G.workers=G.workers||[];
-  const sd=portrait?[[0,-.62],[0,.62]]:[[-.62,0],[.62,0]];let best=null;
-  for(const[ox,oy]of sd){const tx=d.c+.5+ox,ty=d.r+.5+oy+(portrait?0:.1);if(!walkable(tx,ty))continue;
+  const wd=['rock','mrock','srock','crock','hut','cabin','bhut','stall','fount','tree','pine','palm','spine','cart','mine','cairn','ore','stal','crys','hay','log','mlog','drift'].includes(d.k)?.98:.66;
+  const sd=portrait?[[.3,-wd],[.3,wd]]:[[-wd,.3],[wd,.3]];let best=null;
+  for(const[ox,oy]of sd){const tx=d.c+.5+ox,ty=d.r+.5+oy;if(!walkable(tx,ty))continue;
     if(GV&&GV.crit)for(const c of GV.crit){if(c.busy||c.wet||c.gone||c.st==='in'||!(c.k==='vil'||c.rt))continue;const x=(c.x-GV.GX)/P,y=(c.y-GV.GY)/P,q=Math.hypot(x-tx,y-ty);
       if(q<12&&(!best||q<best.q)&&clearWalk(x,y,tx,ty))best={q,x,y,tx,ty,c}}
     if(!best||best.c){for(let a=0;a<8;a++){const an=a*TAU/8,x=tx+Math.cos(an)*2.4,y=ty+Math.sin(an)*2.4;if(walkable(x,y)&&clearWalk(x,y,tx,ty)&&!best){best={q:99,x,y,tx,ty,c:null};break}}}}
