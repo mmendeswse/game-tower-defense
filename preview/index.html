@@ -366,7 +366,7 @@ const sum=a=>a.reduce((x,y)=>x+y,0);
 const totalStars=()=>S.stars.n.reduce((a,v,i)=>a+Math.max(v,S.stars.e[i]),0)+sum(S.stars.h);
 // three ways to play, as in most games of the kind: fewer lives and dearer towers as it gets harder
 /* regions: a level can be a region with its own ground, plants, animals, villagers, light, weather and music (the farm comes first) */
-const REGIONS=[{k:'farm',name:'Fazenda'},{k:'cave',name:'Cavernas e Minas'},{k:'mount',name:'Montanhas'},{k:'beach',name:'Praia',sea:1,water:[{t:'river',w:9,pts:[[26.6,-3],[26.3,3],[26.9,8],[26.4,12],[26.8,18]]},{t:'pond',x:16,y:18.2,rx:11,ry:4.6},{t:'pond',x:1.7,y:12.9,rx:1.3,ry:.9}]},{k:'vila',name:'Vila'},{k:'forest',name:'Floresta'}];
+const REGIONS=[{k:'farm',name:'Fazenda'},{k:'cave',name:'Cavernas e Minas'},{k:'mount',name:'Montanhas'},{k:'beach',name:'Praia',sea:1,water:[{t:'river',w:9,pts:[[26.6,-3],[26.3,3],[26.9,8],[26.4,12],[26.8,18]]},{t:'pond',x:16,y:17.3,rx:12.5,ry:4.6},{t:'pond',x:1.7,y:12.9,rx:1.3,ry:.9}]},{k:'vila',name:'Vila'},{k:'forest',name:'Floresta'}];
 // every region swaps the board's scenery for its own kinds; the cells, the road and the clearing rules stay the same
 const RDECO={
   cave:{tree:['stal','stal','crys'],rock:['crock'],hut:['cart'],log:['beam'],stump:['ore'],crate:['cart'],barrel:['barrel'],hay:['crys'],flor:['gmush'],mush:['gmush']},
@@ -653,8 +653,8 @@ function baseS(k,lvl,por){return sp('b3'+k+lvl+por,()=>{const g=grid(25,27),D=T[
   // four clawed feet at the corners
   for(const[fx,fy]of[[-1,-1],[1,-1],[-1,1],[1,1]]){
     for(let i=0;i<=6;i++){const x=cx+fx*(3+i*1.05),y=cy+fy*(3+i*1.05)+1.5;gcirc(g,x,y,i<5?1.6:1.2,i<3?C.s1:C.s2)}
-    const tx=cx+fx*9.6,ty=cy+fy*9.6+2;grect(g,Math.round(tx-2.5),Math.round(ty-1.5),5,4,C.s1);grect(g,Math.round(tx-2.5),Math.round(ty-1.5),5,1,C.s3);grect(g,Math.round(tx-2.5),Math.round(ty+2),5,1,C.s0);
-    gset(g,Math.round(tx-2.5+(fx<0?0:4)),Math.round(ty+2),'#ffd84a')}
+    const tx=Math.round(cx+fx*9.4-1.5),ty=Math.round(cy+fy*9.4+.5);grect(g,tx,ty,3,3,C.s1);grect(g,tx,ty,3,1,C.s3);gset(g,tx+(fx<0?0:2),ty+3,C.s0);gset(g,tx+1,ty+3,C.s0);gset(g,tx+(fx<0?-1:3),ty+2,C.s2);gset(g,tx+(fx<0?-1:3),ty+3,C.s0);
+    gset(g,tx+1,ty+1,'#ffd84a')}
   // the armoured deck: an octagon of green plates with a stripe in the tower colour
   const oct=(dx,dy,r)=>Math.abs(dx)<r&&Math.abs(dy)<r&&Math.abs(dx)+Math.abs(dy)<r*1.42;
   for(let y=0;y<27;y++)for(let x=0;x<25;x++){const dx=x+.5-cx,dy=y+.5-cy-1.6;if(oct(dx,dy,8.4))gset(g,x,y,C.g0)}
@@ -2499,7 +2499,7 @@ function grotA(g,a){const c=Math.cos(a),s=Math.sin(a),R=Math.ceil(Math.hypot(g.w
 const dolphS=(por,fl,i)=>sp('dolph'+i+(fl?'L':'R')+por,()=>{let g=gshade(gstr(DOLPH,{G:'#5a7c9c',w:'#dce6ee',F:'#3e5c7c',T:'#3e5c7c',e:'#101418',b:'#7a98b4'}));g=grotA(g,(i-2)*.5);if(fl)g=gflip(g);return spr(g,g.w/2,g.h/2,{up:1,por,olc:'#1a2838'})});
 const TURTT=["..f...f..",".SSSSSSS.","SsSsSsSSH","SSsSsSsSHe","SsSsSsSSH",".SSSSSSS.","..f...f.."];
 const turtTS=(por,fl,f)=>critS('turtt'+f,f?TURTT.map((r,y)=>y===0||y===6?".f.....f.":r):TURTT,{S:'#3a6a2a',s:'#6a9a3a',H:'#8ab060',e:'#1a1210',f:'#5a8a3a'},5,3,por,fl);
-const jellyS=(i)=>sp('jelly'+i,()=>{const g=grid(7,5),c=i%2?['#ff9ad8','#ffc8ec','#d070b8']:['#b8a0ff','#e0d4ff','#8a70d8'];for(let y=0;y<4;y++)for(let x=0;x<7;x++){const q=((x+.5-3.5)/3.5)**2+((y+.5-3.6)/3.4)**2;if(q<1)gset(g,x,y,y<1||x<2?c[1]:q>.6?c[2]:c[0])}gset(g,2,1,'#ffffff');return{c:gcan(g),ax:3,ay:3,col:c}});
+const jellyS=(i)=>sp('jelly2'+i,()=>{const g=grid(9,6),c=i%2?['#ff8ad0','#ffd0f0','#c860b0']:['#a890ff','#e4daff','#7a60d8'];for(let y=0;y<6;y++)for(let x=0;x<9;x++){const q=((x+.5-4.5)/4.5)**2+((y+.5-5)/4.6)**2;if(q<1)gset(g,x,y,y<1||x<2?c[1]:q>.62?c[2]:c[0])}for(let x=1;x<8;x+=2)gset(g,x,5,c[2]);gset(g,2,1,'#ffffff');gset(g,3,1,'#ffffff');gset(g,2,2,'#ffffff');return{c:gcan(g),ax:4,ay:4,col:c}});
 function boatG(){const W=20,H=24,g=grid(W,H);
   for(let y=1;y<18;y++){gset(g,10,y,'#6a4424')}
   for(let y=2;y<16;y++){const w=Math.round((y-1)*.62);for(let x=11;x<=11+w;x++)gset(g,x,y,x===11+w?'#d8d0c0':y%5===3?'#e8483a':'#fcf8f0')}
@@ -2540,7 +2540,7 @@ function regShore(v,lv,dist,R,W){const{BW,BH}=v,x=v.bx,k=v.reg.k;
     if(sf.length>1400){const st=Math.ceil(sf.length/1400);v.surf=sf.filter((q,i)=>i%st===0)}}
   else if(k==='cave'){for(let n=0;n<BW*BH/60;n++){const px=Math.round(R()*BW),py=Math.round(R()*BH),s=W(px,py);if(dist(px,py)<12||s<0||s>5)continue;
     const h=R();x.fillStyle=h<.15?'#5ae0d8':h<.5?'#3c3448':'#524866';x.fillRect(px,py,h<.15?1:2,1);if(h<.06){x.fillStyle='#2a8a90';x.fillRect(px,py-1,1,1)}}}}
-function regAmb(v,lv,dist,WSD,items,R,ok){const k=v.reg.k,{BW,BH,GX,GY}=v,wl=v.wl=[];v.dyn=[];v.ev=QS&&QS.get('sea')?{dol:1,wh:3,boat:1,row:1}:{dol:6+R()*8,wh:14+R()*12,boat:4+R()*10,row:8+R()*12};v.dol=null;v.whale=null;v.boat=null;v.row=null;
+function regAmb(v,lv,dist,WSD,items,R,ok){const k=v.reg.k,{BW,BH,GX,GY}=v,wl=v.wl=[];v.dyn=[];v.ev=QS&&QS.get('sea')?{dol:1,wh:3,boat:1,row:1}:{dol:2+R()*3,wh:8+R()*5,boat:4+R()*8,row:8+R()*12};v.dol=null;v.whale=null;v.boat=null;v.row=null;
   const inB=(x,y,m)=>x>m&&y>m&&x<BW-m&&y<BH-m;
   const pick=(f,n,tries)=>{const out=[];for(let t=0;t<(tries||600)&&out.length<n;t++){const x=R()*BW,y=R()*BH;if(f(x,y)&&!out.some(q=>Math.hypot(q[0]-x,q[1]-y)<20))out.push([x,y])}return out};
   if(WSD){const fresh=k==='farm'||k==='vila'||k==='forest';
@@ -2549,7 +2549,7 @@ function regAmb(v,lv,dist,WSD,items,R,ok){const k=v.reg.k,{BW,BH,GX,GY}=v,wl=v.w
       for(const[x,y]of pick((x,y)=>{const s=WSD(x,y);return s<-1.5&&s>-4.5&&dist(x,y)>18&&inB(x,y,14)},1))wl.push({t:'heron',x,y,w:3+R()*5,st:0,fl:R()<.5,ph:R()*6});
       for(const[x,y]of pick((x,y)=>WSD(x,y)<-2&&inB(x,y,10),3))wl.push({t:'dfly',x,y,hx:x,hy:y,c:DFLY[(R()*3)|0],ph:R()*6,tx:x,ty:y,w:0})}
     if(k==='forest'||k==='vila')for(const[x,y]of pick((x,y)=>WSD(x,y)<-8&&dist(x,y)>14,1))wl.push({t:'turt',x,y,tx:x,ty:y,w:0,fl:R()<.5,ph:R()*6,dv:0});
-    if(k==='beach'){for(const[x,y]of pick((x,y)=>WSD(x,y)<-9&&inB(x,y,6),6))wl.push({t:'jelly',x,y,hx:x,hy:y,ph:R()*6,i:(R()*2)|0});
+    if(k==='beach'){for(const[x,y]of pick((x,y)=>WSD(x,y)<-6&&inB(x,y,7),8))wl.push({t:'jelly',x,y,hx:x,hy:y,ph:R()*6,i:(R()*2)|0});
       for(const[x,y]of pick((x,y)=>WSD(x,y)<-10&&inB(x,y,8),2))wl.push({t:'turt',x,y,tx:x,ty:y,w:0,fl:R()<.5,ph:R()*6,dv:0});
       for(let n=0;n<3;n++)for(const[x,y]of pick((x,y)=>WSD(x,y)<-6&&inB(x,y,6),1))v.crit.push({k:'fsh',x,y,tx:x,ty:y,w:0,fl:R()<.5,ph:R()*6,wet:1});
       // the boat sails along the middle of the sea that can be seen
@@ -2572,12 +2572,12 @@ function regTick(g,v,dt){const W=v.amb&&v.amb.WSD,L=v.day||{dark:0},k=v.reg.k;if
     else if(c.t==='dfly'){c.w-=dt;if(c.w<=0){c.w=.3+Math.random()*1.4;c.tx=c.hx+(Math.random()-.5)*40;c.ty=c.hy+(Math.random()-.5)*26}const dx=c.tx-c.x,dy=c.ty-c.y,d=Math.hypot(dx,dy);if(d>.5){const s=Math.min(d,70*dt);c.x+=dx/d*s;c.y+=dy/d*s}}
     else if(c.t==='turt'){c.w-=dt;if(c.w<=0||Math.hypot(c.tx-c.x,c.ty-c.y)<1){for(let t=0;t<10;t++){const a=Math.random()*6.28,d=8+Math.random()*20,x=c.x+Math.cos(a)*d,y=c.y+Math.sin(a)*d;if(W&&W(x,y)<-7){c.tx=x;c.ty=y;break}}c.w=4+Math.random()*4;c.dv=Math.random()<.3?3:0}
       if(c.dv>0)c.dv-=dt;const dx=c.tx-c.x,dy=c.ty-c.y,d=Math.hypot(dx,dy);if(d>.3){const s=Math.min(d,5*dt);c.x+=dx/d*s;c.y+=dy/d*s;c.fl=(v.por?-dy:dx)<0}}
-    else if(c.t==='jelly'){c.ph+=dt;c.x=c.hx+Math.sin(c.ph*.13)*10;c.y=c.hy+Math.sin(c.ph*.09+1)*7}}
+    else if(c.t==='jelly'){c.ph+=dt;c.x=c.hx+Math.sin(c.ph*.13)*10;c.y=c.hy+Math.sin(c.ph*.09+1)*4}}
   // sea events: dolphins, a whale, a sailboat; a rowboat on rivers
   const E=v.ev;if(!E)return;
-  if(k==='beach'&&W){E.dol-=dt;if(!v.dol&&E.dol<=0){E.dol=QS&&QS.get('sea')?5:14+Math.random()*12;for(let t=0;t<40;t++){const x=Math.random()*v.BW,y=Math.random()*v.BH,a=Math.random()*6.28,ux=Math.cos(a),uy=Math.sin(a);if(W(x,y)<-7&&W(x+ux*34,y+uy*34)<-7&&x>6&&y>6&&x<v.BW-6&&y<v.BH-6&&x+ux*34>6&&x+ux*34<v.BW-6&&y+uy*34>6&&y+uy*34<v.BH-6){v.dol={x,y,ux,uy,t:0,n:2+(Math.random()*2|0)};animalCall('dolphin');break}}}
+  if(k==='beach'&&W){E.dol-=dt;if(!v.dol&&E.dol<=0){E.dol=QS&&QS.get('sea')?5:7+Math.random()*5;for(let t=0;t<120;t++){const x=Math.random()*v.BW,y=Math.random()*v.BH,a=t<80?(Math.random()<.5?0:Math.PI)+(Math.random()-.5)*.5:Math.random()*6.28,ux=Math.cos(a),uy=Math.sin(a),L=28;if(W(x,y)<-5&&W(x+ux*L/2,y+uy*L/2)<-5&&W(x+ux*L,y+uy*L)<-5&&x>8&&y>8&&x<v.BW-8&&y<v.BH-7&&x+ux*L>8&&x+ux*L<v.BW-8&&y+uy*L>8&&y+uy*L<v.BH-7){v.dol={x,y,ux,uy,t:0,n:2+(Math.random()*2|0)};animalCall('dolphin');break}}}
     if(v.dol){v.dol.t+=dt;if(v.dol.t>4.5)v.dol=null}
-    E.wh-=dt;if(!v.whale&&E.wh<=0){E.wh=QS&&QS.get('sea')?9:30+Math.random()*25;for(let t=0;t<60;t++){const x=Math.random()*v.BW,y=Math.random()*v.BH;if(W(x,y)<-11&&x>16&&y>12&&x<v.BW-16&&y<v.BH-9){v.whale={x,y,t:0,fl:Math.random()<.5};setTimeout(()=>animalCall('whale'),900);break}}}
+    E.wh-=dt;if(!v.whale&&E.wh<=0){E.wh=QS&&QS.get('sea')?9:16+Math.random()*9;for(let t=0;t<120;t++){const x=Math.random()*v.BW,y=Math.random()*v.BH;if(W(x,y)<-9&&W(x-12,y)<-6&&W(x+12,y)<-6&&x>18&&y>12&&x<v.BW-18&&y<v.BH-6){v.whale={x,y,t:0,fl:Math.random()<.5};setTimeout(()=>animalCall('whale'),900);break}}}
     if(v.whale){v.whale.t+=dt;if(v.whale.t>7)v.whale=null}
     if(v.routes&&v.routes.length){E.boat-=dt;if(!v.boat&&E.boat<=0){const r=v.routes[(Math.random()*v.routes.length)|0];v.boat={pts:Math.random()<.5?r:r.slice().reverse(),d:0,L:plen(r)};animalCall('bell')}
       if(v.boat){v.boat.d+=dt*7;if(v.boat.d>v.boat.L){v.boat=null;E.boat=20+Math.random()*25}}}}
@@ -2600,9 +2600,9 @@ function regDrawWater(v,tm,sx,sy){const x=v.x,por=v.por,k=v.reg.k;
     const nt=sOff(2,1);x.fillStyle='#3a8ac0';x.fillRect(X+nt.x,Y+nt.y,1,1);if(!c.fr&&((c.ph*7)|0)%2===0){x.fillStyle='#f4a8c8';x.fillRect(X,Y-1,2,1);x.fillStyle='#ffffff';x.fillRect(X,Y-2,1,1)}
     if(c.fr){const cr=(v.day&&v.day.dark>.5)?Math.sin(tm*4+c.ph)>.6:Math.sin(tm*2+c.ph)>.93;put(frogS(por,c.fl,cr?1:0),X,Y);if(cr)wring(x,X,Y+1,4+Math.sin(tm*8)*1,'#e8f6ff',.4)}}
   for(const c of v.wl||[]){
-    if(c.t==='jelly'){const s=jellyS(c.i),pu=Math.sin(c.ph*2.2),X=Math.round(c.x+sx),Y=Math.round(c.y+sy);x.globalAlpha=.75;
-      for(let t=0;t<3;t++)for(let j=1;j<6;j++){const o=sOff(-2+t*2+Math.round(Math.sin(tm*2+j*.8+t+c.ph)*.7),1+j+(pu>0?0:-1));x.fillStyle=s.col[j<3?0:2];x.fillRect(X+o.x,Y+o.y,1,1)}
-      x.drawImage(s.c,X-3,Y-3+(pu>.6?1:0));x.globalAlpha=1}
+    if(c.t==='jelly'){const s=jellyS(c.i),pu=Math.sin(c.ph*2.2),X=Math.round(c.x+sx),Y=Math.round(c.y+sy);x.globalAlpha=.9;wring(x,X,Y+1,5+Math.sin(tm*1.6+c.ph),'#e8faff',.25);
+      for(let t=0;t<4;t++)for(let j=2;j<8;j++){const o=sOff(-3+t*2+Math.round(Math.sin(tm*2+j*.8+t+c.ph)*.7),1+j+(pu>0?0:-1));x.fillStyle=s.col[j<3?0:2];x.fillRect(X+o.x,Y+o.y,1,1)}
+      x.drawImage(s.c,X-4,Y-4+(pu>.6?1:0));x.globalAlpha=1}
     else if(c.t==='turt'){const sub=c.dv>0;x.globalAlpha=sub?.45:1;put(turtTS(por,c.fl,Math.floor(tm*2.4+c.ph)%2),c.x+sx,c.y+sy);x.globalAlpha=1;if(!sub&&Math.floor(tm*2+c.ph)%4===0){const o=sOff(c.fl?6:-6,0);x.fillStyle='#e8f8ff';x.globalAlpha=.6;x.fillRect(Math.round(c.x+sx+o.x),Math.round(c.y+sy+o.y),1,1);x.globalAlpha=1}}
     else if(c.t==='heron'){const strike=c.st>0&&c.st<.55;put(heronS(por,c.fl,strike?1:0),c.x+sx,c.y+sy);
       const r=sOff(0,0);wring(x,c.x+sx+r.x,c.y+sy+r.y,3+Math.sin(tm*1.5+c.ph),'#e8f6ff',.35);
