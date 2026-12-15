@@ -117,7 +117,7 @@ Aberto pela Tela de Início, o jogo ocupa a tela inteira, sem a barra do Safari,
 
 ## Jogar sem internet
 
-Todos os jogos do M Games (o Fortim e o Turbo Kart) funcionam sem internet. Basta abrir o jogo uma vez com internet: o aparelho guarda os arquivos de todos os jogos, e daí em diante eles abrem mesmo sem conexão. Quem joga pela Tela de Início precisa abrir o ícone uma vez com internet, porque no iPad e no iPhone a Tela de Início guarda os arquivos separado do Safari. Com internet, cada vez que o jogo abre ele busca a versão mais nova.
+Todos os jogos do M Games (o Fortim e o Turbo Kart) funcionam sem internet. Basta abrir o jogo uma vez com internet: o aparelho guarda os arquivos de todos os jogos, e daí em diante eles abrem mesmo sem conexão. Quem joga pela Tela de Início precisa abrir o ícone uma vez com internet, porque no iPad e no iPhone a Tela de Início guarda os arquivos separado do Safari. Quando tudo estiver guardado aparece o aviso “✓ Pronto para jogar sem internet”; só depois disso dá para desligar a internet. Se um jogo ainda não foi guardado, ele mostra uma tela “Sem internet” explicando isso. Com internet, cada vez que o jogo abre ele busca a versão mais nova.
 
 No computador: Espaço pausa, Esc cancela a seleção e as teclas 1 a 6 constroem a torre escolhida.
 
