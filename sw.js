@@ -13,6 +13,8 @@ function fresh(req,ms){return new Promise((ok,no)=>{const t=setTimeout(()=>no(ne
 self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET'||!req.url.startsWith(BASE))return;
   const k=key(req.url),page=req.mode==='navigate'||k.endsWith('/')||k.endsWith('.html');
   if(page){
+    // ?swoff=1 acts as if the network were down, to check that a page opens from the saved copy
+    if(new URL(req.url).searchParams.has('swoff')){e.respondWith(caches.open(V).then(c=>c.match(k)).then(m=>m||new Response('Sem cópia guardada',{status:503,headers:{'content-type':'text/plain; charset=utf-8'}})));return}
     // a page: the newest copy when the network answers in time, the saved copy otherwise
     e.respondWith(caches.open(V).then(c=>fresh(req,4000).then(r=>{if(r.ok)c.put(k,r.clone());return r}).catch(()=>c.match(k).then(m=>m||c.match(k.endsWith('/')?k+'index.html':k.replace(/index\.html$/,''))).then(m=>m||fetch(req)))));
     return}
